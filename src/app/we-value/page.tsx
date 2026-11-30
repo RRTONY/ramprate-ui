@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import ValueExperience from "./ValueExperience";
 
 export const metadata: Metadata = {
-  title: "What Becomes Possible With Us | RampRate",
+  title: "What Becomes Possible With Us",
   description:
     "Choose an outcome, see how RampRate builds durable value, explore an illustrative case, and start a private conversation.",
   robots: {
