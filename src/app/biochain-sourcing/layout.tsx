@@ -41,6 +41,8 @@ export const metadata: Metadata = {
     description:
       "Verified sourcing intelligence for peptides, exosomes, stem cells, and regenerative biologics.",
     url: "https://ramprate.com/biochain-sourcing",
+    type: "website",
+    images: ["/og.png"],
   },
 };
 

@@ -35,6 +35,8 @@ export const metadata: Metadata = {
     title: "Supplier Intake - Peptide Supply Partner Application | RampRate",
     description: `RampRate's quick, ${STAGE1_TOTAL_FIELD_COUNT}-field first-touch application for peptide supply partners.`,
     url: "https://ramprate.com/biochain/supplier-intake",
+    type: "website",
+    images: ["/og.png"],
   },
 };
 

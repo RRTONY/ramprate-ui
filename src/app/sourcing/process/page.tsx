@@ -22,6 +22,8 @@ export const metadata: Metadata = {
     description:
       "From first audit to signed contract in 90 days - stack, spend, leverage.",
     url: "https://ramprate.com/sourcing/process",
+    type: "website",
+    images: ["/og.png"],
   },
 };
 
