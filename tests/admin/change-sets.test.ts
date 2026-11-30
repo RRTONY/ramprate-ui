@@ -188,15 +188,17 @@ vi.mock("@/lib/admin/github-client", async (importOriginal) => ({
 }));
 
 // The server's own lint run; tests choose its outcome.
-const lint = { couldNotRun: null as string | null, errors: 0, warnings: 0 };
+const lint = { couldNotRun: null as string | null, errors: 0, warnings: 0, delayMs: 0 };
 vi.mock("@/lib/admin/code-check", () => ({
-  lintChangedFiles: async (files: Array<{ path: string }>) =>
-    files.map((f) => ({
+  lintChangedFiles: async (files: Array<{ path: string }>) => {
+    if (lint.delayMs) await new Promise((r) => setTimeout(r, lint.delayMs));
+    return files.map((f) => ({
       path: f.path,
       errors: lint.errors,
       warnings: lint.warnings,
       couldNotRun: lint.couldNotRun,
-    })),
+    }));
+  },
 }));
 
 // The real waitForChecks polls for up to 20s while checks are pending.
@@ -260,6 +262,8 @@ beforeEach(() => {
   lint.couldNotRun = null;
   lint.errors = 0;
   lint.warnings = 0;
+  lint.delayMs = 0;
+  cs.reviewTiming.lintBudgetMs = 8_000;
   ci.state = null;
   ci.waiting = [];
   ci.failing = [];
@@ -762,6 +766,24 @@ describe("one clear status and next step", () => {
     const r = await review(c.key);
     expect(r.checks.find((x) => x.key === "lint")!.state).toBe("passed");
     expect((await cs.getChangeSet(c.key))!.lint!.headSha).toBe("head-later");
+  });
+
+  it("a slow lint doesn't hold up the review card: it shows Checking, then the result", async () => {
+    const c = await codeChange("Nav", ["src/app/page.tsx"]);
+    await cs.submitForReview(c, "x", []);
+    gh.prs.get(c.prNumber!)!.head = "head-slow";
+    lint.delayMs = 120;
+    cs.reviewTiming.lintBudgetMs = 20;
+    const started = Date.now();
+    const r = await review(c.key);
+    expect(Date.now() - started).toBeLessThan(110);
+    expect(r.checks.find((x) => x.key === "lint")!.state).toBe("not_run");
+    expect(r.state).toBe("checking");
+    // The lint keeps running after the reply and is saved for the next look.
+    await new Promise((res) => setTimeout(res, 200));
+    expect((await cs.getChangeSet(c.key))!.lint!.headSha).toBe("head-slow");
+    const again = await review(c.key);
+    expect(again.checks.find((x) => x.key === "lint")!.state).toBe("passed");
   });
 
   it("what will go live ends with what is NOT included, and where it applies", async () => {

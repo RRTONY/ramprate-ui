@@ -1,4 +1,5 @@
 import { randomUUID } from "crypto";
+import { after } from "next/server";
 import { writeClient } from "@/lib/sanity/write-client";
 import * as gh from "@/lib/admin/github-client";
 import { ADMIN_BRANCH_PREFIX } from "@/lib/admin/guardrails";
@@ -412,6 +413,63 @@ async function reviewContent(change: ChangeSet): Promise<ContentReview[]> {
 // Everything the person needs to decide: what will go live (pages and
 // content, in plain words), before/after, the site check, preview links,
 // and a fingerprint (reviewToken) that Publish must echo back.
+// The review card has to answer inside the AI client's patience (ChatGPT and
+// Claude give up on a tool call after roughly 30s and show "rrai timed out",
+// seen 2026-11-30 when a review took 38s: a 20s checks wait plus an ESLint
+// run). So the card waits only briefly for GitHub checks (check_pr_status is
+// the tool that waits longer), and gives lint a short budget: a lint that
+// finishes in time shows straight away, a slower one keeps running after the
+// reply and the card shows Lint as "not run yet" (state "checking", look
+// again). Publish still requires a fresh lint for the exact version.
+export const reviewTiming = { checkWaitMs: 6_000, lintBudgetMs: 8_000 };
+const lintRunning = new Set<string>();
+
+async function lintForReview(
+  change: ChangeSet,
+  headSha: string,
+  files: Array<{ path: string; status: string }>,
+): Promise<LintRecord | null> {
+  const run = (async () => {
+    try {
+      const lint = await lintAt(headSha, files);
+      await patchChangeSet(change.key, { lint });
+      return lint;
+    } catch (err) {
+      const lint: LintRecord = {
+        headSha,
+        files: [
+          {
+            path: "(all files)",
+            errors: 0,
+            warnings: 0,
+            couldNotRun: String(err).slice(0, 200),
+          },
+        ],
+      };
+      await patchChangeSet(change.key, { lint }).catch(() => {});
+      return lint;
+    } finally {
+      lintRunning.delete(`${change.key}@${headSha}`);
+    }
+  })();
+  lintRunning.add(`${change.key}@${headSha}`);
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  const timeout = new Promise<null>((resolve) => {
+    timer = setTimeout(() => resolve(null), reviewTiming.lintBudgetMs);
+  });
+  const result = await Promise.race([run, timeout]);
+  clearTimeout(timer);
+  if (result === null) {
+    // Keep the serverless function alive until the lint is saved.
+    try {
+      after(() => run.then(() => undefined));
+    } catch {
+      // Outside a request (tests): the promise simply finishes on its own.
+    }
+  }
+  return result;
+}
+
 export async function buildReview(
   change: ChangeSet,
   otherPendingCount: number,
@@ -424,7 +482,7 @@ export async function buildReview(
     const [compare, sha, detail] = await Promise.all([
       gh.compareToDefaultBranch(branchForChange(change.key)),
       gh.getPRHeadSha(change.prNumber),
-      waitForChecks(change.prNumber),
+      waitForChecks(change.prNumber, reviewTiming.checkWaitMs),
     ]);
     files = compare.files.map((f) => ({ path: f.path, status: f.status }));
     headSha = sha;
@@ -443,24 +501,10 @@ export async function buildReview(
     isOpen(change) &&
     change.status === "ready_for_review" &&
     headSha &&
-    lint?.headSha !== headSha
+    lint?.headSha !== headSha &&
+    !lintRunning.has(`${change.key}@${headSha}`)
   ) {
-    try {
-      lint = await lintAt(headSha, files);
-      await patchChangeSet(change.key, { lint });
-    } catch (err) {
-      lint = {
-        headSha,
-        files: [
-          {
-            path: "(all files)",
-            errors: 0,
-            warnings: 0,
-            couldNotRun: String(err).slice(0, 200),
-          },
-        ],
-      };
-    }
+    lint = (await lintForReview(change, headSha, files)) ?? lint;
   }
 
   const content = isOpen(change) ? await reviewContent(change) : [];
