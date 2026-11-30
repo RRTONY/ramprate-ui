@@ -391,6 +391,8 @@ When adding a new practice page, always:
 - **oklch colors everywhere** - match the existing design system. No raw hex except for the CSS variable definitions.
 - **No `framer-motion` on the main marketing site** (practice pages, `src/components/sections`, homepage, etc.) - it's a heavy dependency (~140KB), don't add new usage there. **It IS used extensively by the separate `/flow` product** (~38 files under `src/app/flow/` and `src/components/flow/`) - that's a real, active dependency for that product, not dead code; don't remove those imports.
 - **Images: use `<Image>` from `next/image`**, not `<img>`, for anything user-visible.
+- **A page's own `openGraph` block must list `images` (at least `["/og.png"]`) and `type: "website"`.** Next.js replaces the root layout's whole `openGraph` object, not field by field, so a page that sets only title/description/url ships with no share image. This hit 6 BioChain/process pages (found 2026-12-01).
+- **Text on white needs 4.5:1 contrast** (3:1 for 24px+ or 18.7px+ bold). `var(--gold)` is only 2.2:1 on white, so don't use it for text there; use `oklch(0.52 0.12 70)`. `text-ink-mid` at less than full opacity fails for small text.
 - **`global-error.tsx` is the one exception** to the Tailwind rule - it renders its own document outside the root layout, so `globals.css` never loads there. It must stay hardcoded inline styles.
 
 ---

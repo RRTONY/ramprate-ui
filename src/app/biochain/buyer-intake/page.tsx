@@ -33,6 +33,8 @@ export const metadata: Metadata = {
     title: "Client Intake Application - BioChain Sourcing | RampRate",
     description: `RampRate BioChain Sourcing's ${TOTAL_FIELD_COUNT}-field client intake for clinics and healthcare organizations sourcing peptides, exosomes, stem cells, and NAD+.`,
     url: "https://ramprate.com/biochain/buyer-intake",
+    type: "website",
+    images: ["/og.png"],
   },
 };
 

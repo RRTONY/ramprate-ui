@@ -184,7 +184,9 @@ const brands = [
       "IT infrastructure and enterprise sourcing advisory - cutting cost and risk out of technology procurement decisions.",
     href: "/sourcing",
     iconKind: "sourcing" as const,
-    accentColor: "var(--gold)",
+    // Deeper gold than var(--gold): the accent colors the tag and link text on white, and
+    // var(--gold) is only 2.2:1 there. oklch(0.52 0.12 70) is the documented gold/amber accent.
+    accentColor: "oklch(0.52 0.12 70)",
   },
   {
     name: "BioChain",
@@ -358,7 +360,7 @@ export default function HomeContent() {
                 className="group relative block rounded-xl border p-8 transition-all duration-300 bg-white border-black/5 hover:border-[color-mix(in_oklch,var(--accent)_45%,transparent)] hover:-translate-y-1"
                 style={{ "--accent": brand.accentColor } as CSSProperties}
               >
-                <span className="font-mono absolute top-8 right-8 text-[11px] tracking-[0.2em] text-ink-mid/60">
+                <span className="font-mono absolute top-8 right-8 text-[11px] tracking-[0.2em] text-ink-mid">
                   {String(i + 1).padStart(2, "0")}
                 </span>
 
@@ -504,7 +506,7 @@ export default function HomeContent() {
                   <div className="w-12 h-12 rounded-lg flex items-center justify-center bg-gold/10">
                     <step.Icon size={22} className="text-rust" />
                   </div>
-                  <span className="font-mono text-3xl font-bold text-ink-mid/40">
+                  <span className="font-mono text-3xl font-bold text-ink-mid/80">
                     {step.num}
                   </span>
                 </div>

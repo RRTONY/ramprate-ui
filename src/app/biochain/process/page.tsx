@@ -18,6 +18,8 @@ export const metadata: Metadata = {
     description:
       "From first call to verified supplier in 90 days - compound, standard, supply.",
     url: "https://ramprate.com/biochain/process",
+    type: "website",
+    images: ["/og.png"],
   },
 };
 
