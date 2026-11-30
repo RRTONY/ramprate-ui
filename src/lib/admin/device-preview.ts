@@ -33,12 +33,15 @@ export interface DeviceShot {
 
 const PREVIEW_ORIGIN = /^https:\/\/deploy-preview-\d+--ramprate\.netlify\.app$/;
 const LIVE_ORIGIN = "https://ramprate.com";
-// Google can take 15-30s per page (measured 2026-10-06: ~26s every time for
-// a laptop-size run of the preview home page, cached or not). Netlify's
-// synchronous function limit is 60s (it used to be 26s, which is where an
-// older 22s cap came from), so 45s leaves room to answer with a clear
-// "try again" instead of a dead request.
-const TIMEOUT_MS = 45_000;
+// Google can take 15-30s per page (measured 2026-10-06: ~26s for a laptop
+// run of the preview home page; 2026-11-30: 18s for a phone run of the live
+// home page, with the API key). The cap is NOT Netlify's 60s limit but the
+// AI client's: ChatGPT and Claude give up on a tool call after roughly 30s
+// and show "rrai timed out" even when the server later finishes (seen
+// 2026-11-30). So 20s per picture, then the reply goes out with whatever
+// arrived; the server re-takes the missing ones in the background (after the
+// reply) so Google has them cached and Retry comes back in seconds.
+export const TIMEOUT_MS = 20_000;
 // Background warm-up runs after the reply, so it can wait longer.
 const WARM_TIMEOUT_MS = 55_000;
 

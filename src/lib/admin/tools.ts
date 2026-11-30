@@ -780,12 +780,13 @@ const CHECK_POLL_INTERVAL_MS = 3_000;
 
 export async function waitForChecks(
   prNumber: number,
+  budgetMs: number = CHECK_WAIT_BUDGET_MS,
 ): Promise<gh.PRChecksDetail & { note?: string }> {
   const start = Date.now();
   let detail = await gh.getPRChecksDetail(prNumber);
   while (
     detail.status === "pending" &&
-    Date.now() - start < CHECK_WAIT_BUDGET_MS
+    Date.now() - start < budgetMs
   ) {
     await sleep(CHECK_POLL_INTERVAL_MS);
     detail = await gh.getPRChecksDetail(prNumber);

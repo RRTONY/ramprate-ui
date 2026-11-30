@@ -931,6 +931,15 @@ export function createAdminMcpServer(
         : ["phone", "laptop"];
       const devices: Device[] = wanted.length ? wanted : ["phone", "laptop"];
       const shots = await captureDevices(url, liveTarget(path), devices);
+      // Any picture that ran out of time is taken again in the background
+      // (after this reply), so Google has it cached and Retry is quick.
+      if (shots.some((s) => s.timedOut)) {
+        try {
+          after(() => warmDevices(url, liveTarget(path)).catch(() => {}));
+        } catch {
+          // Outside a request (tests): skip.
+        }
+      }
 
       // Keep the earlier result for a device that wasn't re-taken.
       const prev =
