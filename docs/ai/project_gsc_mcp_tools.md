@@ -46,4 +46,6 @@ only `sitemap.xml`. Deleting worked with the account's **Full** permission, so "
   plain links under the explorer. After it's live, Request indexing on `/charity-scorecard`.
 - Plausible on ramprate.com: plausible.io serves its own scripts fine but returns 404 for our
   per-site script (`pa-...js`), so the site was removed from the account or the plan lapsed. No
-  Plausible key exists in either repo; needs a login to plausible.io, not a code change.
+  Plausible key exists in either repo. **Removed from the site 2026-12-01** (layout script + the
+  `trackEvent` branch), since it only caused a console 404; GA4 remains the analytics. To bring it
+  back, re-add the site in plausible.io first, then the script.
