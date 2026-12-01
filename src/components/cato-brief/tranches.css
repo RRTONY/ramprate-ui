@@ -1,0 +1,48 @@
+/* Page 3 box 1 of the Cato briefs: three funding cards (Dec 1, 2026). */
+.cato-d .cs-tr-kpis {
+  margin: 6px 0 14px !important;
+  gap: 10px !important;
+}
+
+.cato-d .cs-tr-closed {
+  border-left: 3px solid var(--accent) !important;
+}
+
+.cato-d .cs-tr-pending {
+  border-style: dashed !important;
+}
+
+.cato-d .cs-tr-k {
+  font: 600 12.88px var(--mono) !important;
+  letter-spacing: 0.06em !important;
+  text-transform: uppercase !important;
+  color: var(--accent) !important;
+}
+
+.cato-d .cs-tr-big {
+  font-size: 35.84px !important;
+  margin-top: 5px !important;
+}
+
+.cato-d .cs-tr-p {
+  font-size: 15.68px !important;
+}
+
+.cato-d .cs-tr-buys {
+  margin-top: 12px !important;
+  font-size: 14px !important;
+  line-height: 1.5 !important;
+}
+
+.cato-d .cs-tr-cap {
+  font-size: 12.32px !important;
+  margin-top: 12px !important;
+}
+
+.cato-m .cs-tr-mk {
+  margin: 0 0 2px !important;
+  font: 600 12px var(--mono) !important;
+  letter-spacing: 0.06em !important;
+  text-transform: uppercase !important;
+  color: var(--accent) !important;
+}
