@@ -102,6 +102,10 @@ Follow the patterns already in the codebase before inventing new ones. Specific 
   the env var name only.
 - New env var: add it to `.env` locally **and** Netlify's dashboard, and list it in this file.
 - Sanity content edits via the MCP server are always drafts (`drafts.<id>`), never direct to published.
+- **Netlify scheduled functions (`netlify/functions/*.mts`) are cut off at ~30s and then run again.**
+  Anything they trigger that emails or writes must be safe to run twice: the daily/weekly reports
+  send at most once per Pacific day via `src/lib/reports/send-once.ts` (fixed id per period). Before
+  that, Tony got the 7am daily report twice (2026-12-01).
 - Keep one feature's logic in one deployed place. Don't split it across a script plus a separately
   deployed service that must be kept in sync by hand.
 

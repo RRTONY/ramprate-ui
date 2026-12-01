@@ -10,7 +10,11 @@ const PAGE_TIMEOUT_MS = 12_000;
 const ASSET_TIMEOUT_MS = 10_000;
 const MAX_ASSETS_PER_PAGE = 15;
 const ASSET_CONCURRENCY = 5;
-const PAGE_CONCURRENCY = 3;
+// 8 pages at a time: at 3, checking all ~150 pages took 11 to 31s on Netlify
+// and the scheduled functions that wait for it are cut off at ~30s (then
+// re-run). Timed 2026-12-02 against live: 3 at a time 48s, 8 at a time 18s
+// from the same machine, no false failures.
+const PAGE_CONCURRENCY = 8;
 
 export interface AssetCheckResult {
   url: string;
@@ -42,7 +46,11 @@ async function fetchWithTimeout(
     // memoization semantics to outbound fetches. Confirmed live: identical
     // HEAD requests that succeed instantly from a plain Node script came
     // back as failures from inside the route handler without this.
-    return await fetch(url, { ...options, signal: controller.signal, cache: "no-store" });
+    return await fetch(url, {
+      ...options,
+      signal: controller.signal,
+      cache: "no-store",
+    });
   } finally {
     clearTimeout(timeout);
   }
@@ -87,7 +95,11 @@ function extractSameOriginAssetUrls(html: string, baseUrl: string): string[] {
 
 async function checkAsset(url: string): Promise<AssetCheckResult> {
   try {
-    const res = await fetchWithTimeout(url, { method: "HEAD" }, ASSET_TIMEOUT_MS);
+    const res = await fetchWithTimeout(
+      url,
+      { method: "HEAD" },
+      ASSET_TIMEOUT_MS,
+    );
     return { url, ok: res.ok, status: res.status };
   } catch (err) {
     return {
@@ -121,7 +133,9 @@ async function checkAssetsWithConcurrency(
   const results: AssetCheckResult[] = [];
   for (let i = 0; i < urls.length; i += ASSET_CONCURRENCY) {
     const batch = urls.slice(i, i + ASSET_CONCURRENCY);
-    results.push(...(await Promise.all(batch.map((u) => checkAssetCached(u, cache)))));
+    results.push(
+      ...(await Promise.all(batch.map((u) => checkAssetCached(u, cache)))),
+    );
   }
   return results;
 }
@@ -133,12 +147,18 @@ export async function checkPageUptime(
 ): Promise<PageUptimeResult> {
   const start = Date.now();
   try {
-    const res = await fetchWithTimeout(absoluteUrl, { method: "GET" }, PAGE_TIMEOUT_MS);
+    const res = await fetchWithTimeout(
+      absoluteUrl,
+      { method: "GET" },
+      PAGE_TIMEOUT_MS,
+    );
     const latencyMs = Date.now() - start;
     const html = res.ok ? await res.text() : "";
     const assetUrls = html ? extractSameOriginAssetUrls(html, absoluteUrl) : [];
     const brokenAssets = assetUrls.length
-      ? (await checkAssetsWithConcurrency(assetUrls, assetCache)).filter((a) => !a.ok)
+      ? (await checkAssetsWithConcurrency(assetUrls, assetCache)).filter(
+          (a) => !a.ok,
+        )
       : [];
     return {
       path,
