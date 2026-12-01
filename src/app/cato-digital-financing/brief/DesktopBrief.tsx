@@ -1,10 +1,12 @@
 // Desktop layout of the Cato Digital original financing brief, converted from Alex's HTML
-// (#webmaster, Nov 2026). Server component: it is only rendered after the
+// (#webmaster, Nov 2026); page 3 box 1 and the five-step graphic updated
+// Dec 1, 2026. Server component: it is only rendered after the
 // password check (CatoBriefPage), so the brief never ships in public
 // JavaScript. Edit the wording here directly. Styles and behaviour:
 // src/components/cato-brief (scoped to .cato-d); images: src/lib/cato-brief/media.
 import Image from "next/image";
 import { ViewToggle } from "@/components/cato-brief/BriefViewer";
+import "@/components/cato-brief/tranches.css";
 
 export default function DesktopBrief() {
   return (
@@ -537,8 +539,8 @@ export default function DesktopBrief() {
               </li>
             </ol>
             <Image
-              src="/cato-digital-financing/media/9e2b8698b7d513e3.webp"
-              alt="The five opportunities: 1 debt tranche 1, $13 to 20 million; 2 SAFE, $10 million; 3 debt tranche 2, $25 to 30 million; 4 credit line, $170 million; 5 $1 billion plus diversified real estate project, 2027"
+              src="/cato-digital-financing/media/a1f5ffb4312b0c90.webp"
+              alt="The five opportunities: 1 debt tranche 1, $13 to 23 million; 2 SAFE, $10 million; 3 debt tranche 2, $25 to 30 million; 4 credit line, $170 million; 5 $1 billion plus diversified real estate project, 2027"
               width={1400}
               height={298}
               unoptimized
@@ -860,45 +862,31 @@ export default function DesktopBrief() {
               <span className="num">01</span>The first opportunity: debt tranche
               1
             </h2>
-            <div className="stat cs-15c21a9f">
-              <div className="big">$3.6M</div>
-              <p>
-                <b>Bridge closing in the next two weeks.</b>
-              </p>
+            <div className="kpis cs-tr-kpis">
+              <div className="kpi cs-tr-closed">
+                <span className="k cs-tr-k">Closed</span>
+                <div className="big cs-tr-big">$3.6M</div>
+                <p className="cs-tr-p">Bridge funding secured.</p>
+              </div>
+              <div className="kpi">
+                <span className="k cs-tr-k">Closing Dec 7</span>
+                <div className="big cs-tr-big">$9.7M</div>
+                <p className="cs-tr-p">Next tranche, closing December 7.</p>
+              </div>
+              <div className="kpi cs-tr-pending">
+                <span className="k cs-tr-k">Pending</span>
+                <div className="big cs-tr-big">~$10M</div>
+                <p className="cs-tr-p">
+                  Expected next month: 18 nodes at ~$550K each.
+                </p>
+              </div>
             </div>
-            <div className="stat cs-06615130">
-              <div className="big">$13–20M</div>
-              <p>
-                Now to December 2026, for the 22 contracted B300s and the next
-                customers ready to sign. Subject to diligence of those
-                customers.
-              </p>
-            </div>
-            <table className="t">
-              <tbody>
-                <tr>
-                  <th>Use</th>
-                  <th className="r">Servers</th>
-                  <th className="r">At ~$621K each</th>
-                </tr>
-                <tr>
-                  <td>Contracted: 16 GMI, 6 Tinfoil</td>
-                  <td className="r">22</td>
-                  <td className="r">$13.7M</td>
-                </tr>
-                <tr>
-                  <td>Next customers ready to sign</td>
-                  <td className="r">up to ~10</td>
-                  <td className="r">to ~$20M total</td>
-                </tr>
-              </tbody>
-            </table>
-            <p className="cs-a7cc0fd8">
+            <p className="cs-tr-buys">
               <b>What the capital buys.</b> Servers, InfiniBand networking and
               site build-out for contracted customers. Customer prepayments of
               ~19% of contract value already fund the equity slice.
             </p>
-            <p className="cap">
+            <p className="cap cs-tr-cap">
               Indicative sizing from management, subject to diligence. This is
               an opportunity, not a lender commitment.
             </p>
