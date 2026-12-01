@@ -35,6 +35,15 @@ export const SITE_PAGES: SitePage[] = [
       "A challenge to data center developers: put community prosperity, real decision rights, and your reputation inside the deal.",
   },
   {
+    title: "Data Centers Have a Heart. Can We Put It in the Contract?",
+    path: "/blog/who-gets-to-plug-in",
+    type: "blog",
+    keywords:
+      "YOTTA Tony Greenberg data centers community benefits conscious compute iMasons shared ownership",
+    description:
+      "Who gets to plug in? A look at the humans behind the AI boom, and the communities that deserve a share of its future.",
+  },
+  {
     title: "Sourcing - Enterprise IT Advisory",
     path: "/sourcing",
     type: "practice",
