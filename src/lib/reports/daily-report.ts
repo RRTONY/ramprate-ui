@@ -1,4 +1,8 @@
-import { getReportableRoutes, routeUrl, type RegisteredRoute } from "@/lib/registered-urls";
+import {
+  getReportableRoutes,
+  routeUrl,
+  type RegisteredRoute,
+} from "@/lib/registered-urls";
 import {
   DATE_RANGES,
   getPageMetrics,
@@ -20,7 +24,7 @@ import {
 } from "./alerts";
 import { REPORT_RECIPIENTS } from "./constants";
 import { sendEmail } from "@/lib/admin/resend-client";
-import { writeClient } from "@/lib/sanity/write-client";
+import { reportAlreadySent, reportRunId, sendReportOnce } from "./send-once";
 import {
   badge,
   escapeHtml,
@@ -30,7 +34,8 @@ import {
   wrapEmail,
 } from "./email-template";
 
-const NOT_CONNECTED = "Analytics not connected. Traffic cannot yet be verified.";
+const NOT_CONNECTED =
+  "Analytics not connected. Traffic cannot yet be verified.";
 
 function normalizePath(pagePath: string): string {
   const path = pagePath.split("?")[0];
@@ -78,15 +83,21 @@ interface Ga4Data {
 
 async function fetchGa4Data(): Promise<Ga4Data | null> {
   try {
-    const [todayRows, prevDayRows, sameDayLastWeekRows, sources, devices, regions] =
-      await Promise.all([
-        getPageMetrics(DATE_RANGES.yesterday),
-        getPageMetrics(DATE_RANGES.dayBeforeYesterday),
-        getPageMetrics(DATE_RANGES.sameDayLastWeek),
-        getTrafficSources(DATE_RANGES.yesterday),
-        getDeviceBrowserSummary(DATE_RANGES.yesterday),
-        getRegionSummary(DATE_RANGES.yesterday),
-      ]);
+    const [
+      todayRows,
+      prevDayRows,
+      sameDayLastWeekRows,
+      sources,
+      devices,
+      regions,
+    ] = await Promise.all([
+      getPageMetrics(DATE_RANGES.yesterday),
+      getPageMetrics(DATE_RANGES.dayBeforeYesterday),
+      getPageMetrics(DATE_RANGES.sameDayLastWeek),
+      getTrafficSources(DATE_RANGES.yesterday),
+      getDeviceBrowserSummary(DATE_RANGES.yesterday),
+      getRegionSummary(DATE_RANGES.yesterday),
+    ]);
     return {
       today: toMetricsMap(todayRows),
       prevDay: toSessionsMap(prevDayRows),
@@ -111,7 +122,9 @@ function buildDailyBody(
   const dateLabel = new Date().toISOString().slice(0, 10);
 
   lines.push("RampRate Daily Traffic Report");
-  lines.push(`Covering the prior 24 hours, reported ${dateLabel} 7:00am Pacific`);
+  lines.push(
+    `Covering the prior 24 hours, reported ${dateLabel} 7:00am Pacific`,
+  );
   lines.push("");
 
   lines.push("Per-URL summary (pageviews / unique visitors / sessions):");
@@ -232,13 +245,23 @@ function buildDailyHtml(
       badge(alertLabel(a), alertTone(a)),
       escapeHtml(a.message),
     ]);
-    sections.push(renderSection("Notes", renderTable(["Type", "Detail"], rows)));
+    sections.push(
+      renderSection("Notes", renderTable(["Type", "Detail"], rows)),
+    );
   }
 
   if (!ga4) {
     sections.push(renderSection("Per-URL summary", renderNotConnectedNote()));
   } else {
-    const withActivity: { route: RegisteredRoute; sessions: number; pv: number; uv: number; prev: number; lastWeek: number; up: PageUptimeResult | undefined }[] = [];
+    const withActivity: {
+      route: RegisteredRoute;
+      sessions: number;
+      pv: number;
+      uv: number;
+      prev: number;
+      lastWeek: number;
+      up: PageUptimeResult | undefined;
+    }[] = [];
     const noActivity: RegisteredRoute[] = [];
     for (const route of routes) {
       const m = ga4.today.get(route.path);
@@ -247,27 +270,47 @@ function buildDailyHtml(
       const lastWeek = ga4.sameDayLastWeek.get(route.path) ?? 0;
       const up = uptime.find((u) => u.path === route.path);
       if (sessions > 0 || prev > 0 || lastWeek > 0) {
-        withActivity.push({ route, sessions, pv: m?.pageviews ?? 0, uv: m?.uniqueVisitors ?? 0, prev, lastWeek, up });
+        withActivity.push({
+          route,
+          sessions,
+          pv: m?.pageviews ?? 0,
+          uv: m?.uniqueVisitors ?? 0,
+          prev,
+          lastWeek,
+          up,
+        });
       } else {
         noActivity.push(route);
       }
     }
     withActivity.sort((a, b) => b.sessions - a.sessions);
 
-    const rows = withActivity.map(({ route, sessions, pv, uv, prev, lastWeek, up }) => [
-      `<strong>${escapeHtml(route.path)}</strong>`,
-      escapeHtml(pv),
-      escapeHtml(uv),
-      escapeHtml(sessions),
-      changeBadge(pctChange(sessions, prev)),
-      changeBadge(pctChange(sessions, lastWeek)),
-      up?.ok ? badge(`OK ${up.latencyMs}ms`, "ok") : badge("DOWN", "critical"),
-    ]);
+    const rows = withActivity.map(
+      ({ route, sessions, pv, uv, prev, lastWeek, up }) => [
+        `<strong>${escapeHtml(route.path)}</strong>`,
+        escapeHtml(pv),
+        escapeHtml(uv),
+        escapeHtml(sessions),
+        changeBadge(pctChange(sessions, prev)),
+        changeBadge(pctChange(sessions, lastWeek)),
+        up?.ok
+          ? badge(`OK ${up.latencyMs}ms`, "ok")
+          : badge("DOWN", "critical"),
+      ],
+    );
     sections.push(
       renderSection(
         "Per-URL summary (pages with recorded activity)",
         renderTable(
-          ["URL", "Pageviews", "Unique visitors", "Sessions", "vs prev day", "vs same day last wk", "Status"],
+          [
+            "URL",
+            "Pageviews",
+            "Unique visitors",
+            "Sessions",
+            "vs prev day",
+            "vs same day last wk",
+            "Status",
+          ],
           rows,
         ),
       ),
@@ -289,7 +332,13 @@ function buildDailyHtml(
       ga4
         ? renderTable(
             ["Channel", "Source", "Sessions"],
-            ga4.sources.slice(0, 10).map((s) => [escapeHtml(s.channel), escapeHtml(s.source), escapeHtml(s.sessions)]),
+            ga4.sources
+              .slice(0, 10)
+              .map((s) => [
+                escapeHtml(s.channel),
+                escapeHtml(s.source),
+                escapeHtml(s.sessions),
+              ]),
           )
         : renderNotConnectedNote(),
     ),
@@ -301,7 +350,13 @@ function buildDailyHtml(
       ga4
         ? renderTable(
             ["Device", "Browser", "Sessions"],
-            ga4.devices.slice(0, 10).map((d) => [escapeHtml(d.deviceCategory), escapeHtml(d.browser), escapeHtml(d.sessions)]),
+            ga4.devices
+              .slice(0, 10)
+              .map((d) => [
+                escapeHtml(d.deviceCategory),
+                escapeHtml(d.browser),
+                escapeHtml(d.sessions),
+              ]),
           )
         : renderNotConnectedNote(),
     ),
@@ -313,7 +368,13 @@ function buildDailyHtml(
       ga4
         ? renderTable(
             ["Country", "Region", "Sessions"],
-            ga4.regions.slice(0, 10).map((r) => [escapeHtml(r.country), escapeHtml(r.region || "unknown"), escapeHtml(r.sessions)]),
+            ga4.regions
+              .slice(0, 10)
+              .map((r) => [
+                escapeHtml(r.country),
+                escapeHtml(r.region || "unknown"),
+                escapeHtml(r.sessions),
+              ]),
           )
         : renderNotConnectedNote(),
     ),
@@ -359,7 +420,11 @@ export interface DailyReportResult {
   reportRunId: string;
 }
 
-export async function generateDailyReport(): Promise<DailyReportResult> {
+// Returns null when this period's report already went out (see send-once.ts).
+export async function generateDailyReport(): Promise<DailyReportResult | null> {
+  const runId = reportRunId("daily");
+  if (await reportAlreadySent(runId)) return null;
+
   const routes = await getReportableRoutes();
   const ga4 = await fetchGa4Data();
   const uptime = await checkAllPages(
@@ -372,8 +437,12 @@ export async function generateDailyReport(): Promise<DailyReportResult> {
   // alerts for pages that were never actually part of the current site.
   const trafficAlerts = ga4
     ? detectTrafficDropAlerts(
-        new Map(routes.map((r) => [r.path, ga4.today.get(r.path)?.sessions ?? 0])),
-        new Map(routes.map((r) => [r.path, ga4.sameDayLastWeek.get(r.path) ?? 0])),
+        new Map(
+          routes.map((r) => [r.path, ga4.today.get(r.path)?.sessions ?? 0]),
+        ),
+        new Map(
+          routes.map((r) => [r.path, ga4.sameDayLastWeek.get(r.path) ?? 0]),
+        ),
       )
     : [];
   const brokenAlerts = detectBrokenElementAlerts(uptime);
@@ -382,23 +451,26 @@ export async function generateDailyReport(): Promise<DailyReportResult> {
   const body = buildDailyBody(routes, ga4, uptime, alerts);
   const html = buildDailyHtml(routes, ga4, uptime, alerts);
 
-  const { id: emailId } = await sendEmail({
-    to: REPORT_RECIPIENTS,
-    subject: `RampRate Daily Traffic Report - ${new Date().toISOString().slice(0, 10)}`,
-    text: body,
-    html,
-  });
+  const sent = await sendReportOnce(
+    runId,
+    {
+      _type: "reportRun",
+      type: "daily",
+      periodLabel: "yesterday",
+      generatedAt: new Date().toISOString(),
+      summary: body,
+      alertsTriggered: alerts.map((a) => a.key),
+      emailedTo: REPORT_RECIPIENTS,
+    },
+    () =>
+      sendEmail({
+        to: REPORT_RECIPIENTS,
+        subject: `RampRate Daily Traffic Report - ${new Date().toISOString().slice(0, 10)}`,
+        text: body,
+        html,
+      }),
+  );
+  if (!sent) return null;
 
-  const reportRunDoc = await writeClient.create({
-    _type: "reportRun",
-    type: "daily",
-    periodLabel: "yesterday",
-    generatedAt: new Date().toISOString(),
-    summary: body,
-    alertsTriggered: alerts.map((a) => a.key),
-    emailedTo: REPORT_RECIPIENTS,
-    emailIds: [emailId],
-  });
-
-  return { body, alerts, emailId, reportRunId: reportRunDoc._id };
+  return { body, alerts, emailId: sent.emailId, reportRunId: sent.reportRunId };
 }

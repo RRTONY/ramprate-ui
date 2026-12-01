@@ -9,6 +9,12 @@ export async function GET(req: Request) {
 
   try {
     const result = await generateDailyReport();
+    if (!result) {
+      return NextResponse.json({
+        ok: true,
+        skipped: "already sent for this period",
+      });
+    }
     return NextResponse.json({
       ok: true,
       emailId: result.emailId,
@@ -18,7 +24,9 @@ export async function GET(req: Request) {
   } catch (err) {
     console.error("cron/daily-report failed:", err);
     return NextResponse.json(
-      { error: err instanceof Error ? err.message : "Report generation failed" },
+      {
+        error: err instanceof Error ? err.message : "Report generation failed",
+      },
       { status: 500 },
     );
   }

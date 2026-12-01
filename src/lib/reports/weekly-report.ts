@@ -1,4 +1,8 @@
-import { getReportableRoutes, routeUrl, type RegisteredRoute } from "@/lib/registered-urls";
+import {
+  getReportableRoutes,
+  routeUrl,
+  type RegisteredRoute,
+} from "@/lib/registered-urls";
 import {
   DATE_RANGES,
   getPageMetrics,
@@ -11,7 +15,7 @@ import { detectBrokenElementAlerts, type TrafficAlert } from "./alerts";
 import { REPORT_RECIPIENTS } from "./constants";
 import { sendEmail } from "@/lib/admin/resend-client";
 import { client } from "@/lib/sanity/client";
-import { writeClient } from "@/lib/sanity/write-client";
+import { reportAlreadySent, reportRunId, sendReportOnce } from "./send-once";
 import {
   badge,
   escapeHtml,
@@ -21,7 +25,8 @@ import {
   wrapEmail,
 } from "./email-template";
 
-const NOT_CONNECTED = "Analytics not connected. Traffic cannot yet be verified.";
+const NOT_CONNECTED =
+  "Analytics not connected. Traffic cannot yet be verified.";
 
 function normalizePath(pagePath: string): string {
   return pagePath.split("?")[0] || "/";
@@ -73,7 +78,9 @@ async function getPreviousWeekRegisteredPaths(): Promise<string[] | null> {
 }
 
 function recommendedOwner(alert: TrafficAlert): string {
-  return alert.severity === "broken" ? "webmaster (web.master@ramprate.com)" : "Tony";
+  return alert.severity === "broken"
+    ? "webmaster (web.master@ramprate.com)"
+    : "Tony";
 }
 
 function buildWeeklyBody(
@@ -87,7 +94,9 @@ function buildWeeklyBody(
   const dateLabel = new Date().toISOString().slice(0, 10);
 
   lines.push("RampRate Weekly Traffic Report");
-  lines.push(`Trailing 7 days vs prior 7 days, reported ${dateLabel} 7:00am Pacific (Monday)`);
+  lines.push(
+    `Trailing 7 days vs prior 7 days, reported ${dateLabel} 7:00am Pacific (Monday)`,
+  );
   lines.push("");
 
   lines.push("Seven-day traffic by URL (sessions, week-over-week change):");
@@ -98,7 +107,11 @@ function buildWeeklyBody(
     for (const route of routes) {
       const sessions = ga4.current.get(route.path) ?? 0;
       const prior = ga4.prior.get(route.path) ?? 0;
-      rows.push({ path: route.path, sessions, change: pctChange(sessions, prior) });
+      rows.push({
+        path: route.path,
+        sessions,
+        change: pctChange(sessions, prior),
+      });
     }
     for (const r of rows) {
       lines.push(
@@ -128,7 +141,8 @@ function buildWeeklyBody(
     if (declining.length === 0) {
       lines.push("  None.");
     } else {
-      for (const r of declining) lines.push(`  ${r.path}: ${r.change.toFixed(0)}%`);
+      for (const r of declining)
+        lines.push(`  ${r.path}: ${r.change.toFixed(0)}%`);
     }
     lines.push("");
   }
@@ -145,7 +159,9 @@ function buildWeeklyBody(
   }
   lines.push("");
 
-  lines.push("Conversions (form completions, prototype generation, copy-button use):");
+  lines.push(
+    "Conversions (form completions, prototype generation, copy-button use):",
+  );
   lines.push(`  ${NOT_CONNECTED}`);
   lines.push("");
 
@@ -169,7 +185,9 @@ function buildWeeklyBody(
 
   lines.push("New URLs since last week's report:");
   if (newPaths === null) {
-    lines.push("  No prior weekly report to compare against (this is the first run).");
+    lines.push(
+      "  No prior weekly report to compare against (this is the first run).",
+    );
   } else {
     const currentPaths = new Set(routes.map((r) => r.path));
     const added = routes
@@ -217,13 +235,19 @@ function buildWeeklyHtml(
   const sections: string[] = [];
 
   if (!ga4) {
-    sections.push(renderSection("Seven-day traffic by URL", renderNotConnectedNote()));
+    sections.push(
+      renderSection("Seven-day traffic by URL", renderNotConnectedNote()),
+    );
   } else {
     const rows = routes
       .map((route) => {
         const sessions = ga4.current.get(route.path) ?? 0;
         const prior = ga4.prior.get(route.path) ?? 0;
-        return { path: route.path, sessions, change: pctChange(sessions, prior) };
+        return {
+          path: route.path,
+          sessions,
+          change: pctChange(sessions, prior),
+        };
       })
       .filter((r) => r.sessions > 0 || r.change !== null)
       .sort((a, b) => b.sessions - a.sessions);
@@ -233,19 +257,33 @@ function buildWeeklyHtml(
         "Seven-day traffic by URL",
         renderTable(
           ["URL", "Sessions (7d)", "WoW change"],
-          rows.map((r) => [`<strong>${escapeHtml(r.path)}</strong>`, escapeHtml(r.sessions), wowBadge(r.change)]),
+          rows.map((r) => [
+            `<strong>${escapeHtml(r.path)}</strong>`,
+            escapeHtml(r.sessions),
+            wowBadge(r.change),
+          ]),
         ),
       ),
     );
 
-    const withChange = rows.filter((r) => r.change !== null) as { path: string; sessions: number; change: number }[];
+    const withChange = rows.filter((r) => r.change !== null) as {
+      path: string;
+      sessions: number;
+      change: number;
+    }[];
     const top = [...withChange].sort((a, b) => b.change - a.change).slice(0, 5);
-    const declining = [...withChange].sort((a, b) => a.change - b.change).slice(0, 5).filter((r) => r.change < 0);
+    const declining = [...withChange]
+      .sort((a, b) => a.change - b.change)
+      .slice(0, 5)
+      .filter((r) => r.change < 0);
 
     sections.push(
       renderSection(
         "Top URLs (largest WoW gain)",
-        renderTable(["URL", "Change"], top.map((r) => [escapeHtml(r.path), wowBadge(r.change)])),
+        renderTable(
+          ["URL", "Change"],
+          top.map((r) => [escapeHtml(r.path), wowBadge(r.change)]),
+        ),
       ),
     );
     sections.push(
@@ -253,7 +291,10 @@ function buildWeeklyHtml(
         "Declining URLs (largest WoW drop)",
         declining.length === 0
           ? `<p style="font-family:Arial,Helvetica,sans-serif; font-size:13px; color:#1e7a3d;">None.</p>`
-          : renderTable(["URL", "Change"], declining.map((r) => [escapeHtml(r.path), wowBadge(r.change)])),
+          : renderTable(
+              ["URL", "Change"],
+              declining.map((r) => [escapeHtml(r.path), wowBadge(r.change)]),
+            ),
       ),
     );
   }
@@ -264,7 +305,13 @@ function buildWeeklyHtml(
       ga4
         ? renderTable(
             ["Channel", "Source", "Sessions"],
-            ga4.sources.slice(0, 10).map((s) => [escapeHtml(s.channel), escapeHtml(s.source), escapeHtml(s.sessions)]),
+            ga4.sources
+              .slice(0, 10)
+              .map((s) => [
+                escapeHtml(s.channel),
+                escapeHtml(s.source),
+                escapeHtml(s.sessions),
+              ]),
           )
         : renderNotConnectedNote(),
     ),
@@ -287,7 +334,9 @@ function buildWeeklyHtml(
             ["URL", "Issue"],
             brokenPages.map((p) => [
               escapeHtml(p.path),
-              !p.ok ? `Page request failed${p.status ? ` (HTTP ${p.status})` : ""}` : `${p.brokenAssets.length} broken asset(s)`,
+              !p.ok
+                ? `Page request failed${p.status ? ` (HTTP ${p.status})` : ""}`
+                : `${p.brokenAssets.length} broken asset(s)`,
             ]),
           ),
     ),
@@ -298,14 +347,18 @@ function buildWeeklyHtml(
     newUrlsHtml = `<p style="font-family:Arial,Helvetica,sans-serif; font-size:13px; color:#6b5e52;">No prior weekly report to compare against (this is the first run).</p>`;
   } else {
     const currentPaths = new Set(routes.map((r) => r.path));
-    const added = routes.map((r) => r.path).filter((p) => !newPaths.includes(p));
+    const added = routes
+      .map((r) => r.path)
+      .filter((p) => !newPaths.includes(p));
     const removed = newPaths.filter((p) => !currentPaths.has(p));
     newUrlsHtml =
       added.length === 0 && removed.length === 0
         ? `<p style="font-family:Arial,Helvetica,sans-serif; font-size:13px; color:#6b5e52;">None.</p>`
         : `<p style="font-family:Arial,Helvetica,sans-serif; font-size:13px; color:#2a1f14;">${added.length > 0 ? `<strong>Added:</strong> ${escapeHtml(added.join(", "))}<br/>` : ""}${removed.length > 0 ? `<strong>Removed:</strong> ${escapeHtml(removed.join(", "))}` : ""}</p>`;
   }
-  sections.push(renderSection("New URLs since last week's report", newUrlsHtml));
+  sections.push(
+    renderSection("New URLs since last week's report", newUrlsHtml),
+  );
 
   sections.push(
     renderSection(
@@ -314,7 +367,10 @@ function buildWeeklyHtml(
         ? `<p style="font-family:Arial,Helvetica,sans-serif; font-size:13px; color:#1e7a3d;">No urgent action items from this week's data.</p>`
         : renderTable(
             ["Action", "Owner"],
-            brokenAlerts.map((a) => [escapeHtml(a.message), escapeHtml(recommendedOwner(a))]),
+            brokenAlerts.map((a) => [
+              escapeHtml(a.message),
+              escapeHtml(recommendedOwner(a)),
+            ]),
           ),
     ),
   );
@@ -332,7 +388,11 @@ export interface WeeklyReportResult {
   reportRunId: string;
 }
 
-export async function generateWeeklyReport(): Promise<WeeklyReportResult> {
+// Returns null when this period's report already went out (see send-once.ts).
+export async function generateWeeklyReport(): Promise<WeeklyReportResult | null> {
+  const runId = reportRunId("weekly");
+  if (await reportAlreadySent(runId)) return null;
+
   const routes = await getReportableRoutes();
   const ga4 = await fetchGa4WeeklyData();
   const uptime = await checkAllPages(
@@ -341,27 +401,42 @@ export async function generateWeeklyReport(): Promise<WeeklyReportResult> {
   const brokenAlerts = detectBrokenElementAlerts(uptime);
   const previousPaths = await getPreviousWeekRegisteredPaths();
 
-  const body = buildWeeklyBody(routes, ga4, uptime, brokenAlerts, previousPaths);
-  const html = buildWeeklyHtml(routes, ga4, uptime, brokenAlerts, previousPaths);
+  const body = buildWeeklyBody(
+    routes,
+    ga4,
+    uptime,
+    brokenAlerts,
+    previousPaths,
+  );
+  const html = buildWeeklyHtml(
+    routes,
+    ga4,
+    uptime,
+    brokenAlerts,
+    previousPaths,
+  );
 
-  const { id: emailId } = await sendEmail({
-    to: REPORT_RECIPIENTS,
-    subject: `RampRate Weekly Traffic Report - week ending ${new Date().toISOString().slice(0, 10)}`,
-    text: body,
-    html,
-  });
+  const sent = await sendReportOnce(
+    runId,
+    {
+      _type: "reportRun",
+      type: "weekly",
+      periodLabel: "trailing 7 days",
+      generatedAt: new Date().toISOString(),
+      summary: body,
+      alertsTriggered: brokenAlerts.map((a) => a.key),
+      emailedTo: REPORT_RECIPIENTS,
+      registeredPaths: routes.map((r) => r.path),
+    },
+    () =>
+      sendEmail({
+        to: REPORT_RECIPIENTS,
+        subject: `RampRate Weekly Traffic Report - week ending ${new Date().toISOString().slice(0, 10)}`,
+        text: body,
+        html,
+      }),
+  );
+  if (!sent) return null;
 
-  const reportRunDoc = await writeClient.create({
-    _type: "reportRun",
-    type: "weekly",
-    periodLabel: "trailing 7 days",
-    generatedAt: new Date().toISOString(),
-    summary: body,
-    alertsTriggered: brokenAlerts.map((a) => a.key),
-    emailedTo: REPORT_RECIPIENTS,
-    emailIds: [emailId],
-    registeredPaths: routes.map((r) => r.path),
-  });
-
-  return { body, emailId, reportRunId: reportRunDoc._id };
+  return { body, emailId: sent.emailId, reportRunId: sent.reportRunId };
 }
