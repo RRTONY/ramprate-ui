@@ -5,13 +5,7 @@ import { urlFor } from "@/lib/sanity/image";
 export const BASE_URL = "https://ramprate.com";
 
 export type ChangeFrequency =
-  | "always"
-  | "hourly"
-  | "daily"
-  | "weekly"
-  | "monthly"
-  | "yearly"
-  | "never";
+  "always" | "hourly" | "daily" | "weekly" | "monthly" | "yearly" | "never";
 
 export interface RegisteredRoute {
   path: string; // e.g. "/kumbaya", "/" for home
@@ -54,6 +48,13 @@ const STATIC_ROUTES: RegisteredRoute[] = [
   { path: "/values", changeFrequency: "monthly", priority: 0.6 },
   { path: "/web3", changeFrequency: "monthly", priority: 0.6 },
   { path: "/torque", changeFrequency: "monthly", priority: 0.7 },
+  // Hand-built Yotta article (src/app/blog/who-gets-to-plug-in/route.ts) with
+  // no Sanity post record, so it isn't picked up by the posts query below.
+  {
+    path: "/blog/who-gets-to-plug-in",
+    changeFrequency: "monthly",
+    priority: 0.6,
+  },
   {
     path: "/service-provider-intelligence-index",
     changeFrequency: "monthly",
