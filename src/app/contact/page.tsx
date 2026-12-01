@@ -41,7 +41,7 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 const offices = [
-  { city: "Santa Monica, CA", role: "US Headquarters" },
+  { city: "Cheyenne, WY", role: "US Headquarters" },
   { city: "Ibiza, Spain", role: "EU Headquarters" },
   { city: "Massachusetts", role: "East Coast" },
   { city: "North Carolina", role: "Southeast" },
