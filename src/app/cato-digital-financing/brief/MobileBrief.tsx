@@ -1,10 +1,12 @@
 // Phone layout of the Cato Digital original financing brief, converted from Alex's HTML
-// (#webmaster, Nov 2026). Server component: it is only rendered after the
+// (#webmaster, Nov 2026); page 3 box 1 and the five-step graphic updated
+// Dec 1, 2026. Server component: it is only rendered after the
 // password check (CatoBriefPage), so the brief never ships in public
 // JavaScript. Edit the wording here directly. Styles and behaviour:
 // src/components/cato-brief (scoped to .cato-m); images: src/lib/cato-brief/media.
 import Image from "next/image";
 import MobileNav from "@/components/cato-brief/MobileNav";
+import "@/components/cato-brief/tranches.css";
 
 export default function MobileBrief() {
   return (
@@ -665,7 +667,7 @@ export default function MobileBrief() {
                 <b>1</b>
                 <span>
                   Debt tranche 1<br />
-                  <b className="cs-5f664feb">$13–20M</b>
+                  <b className="cs-5f664feb">$13–23M</b>
                 </span>
               </li>
               <li>
@@ -1100,38 +1102,20 @@ export default function MobileBrief() {
               1
             </h2>
             <div className="stat">
+              <p className="cs-tr-mk">Closed</p>
               <div className="big">$3.6M</div>
-              <p>
-                <b>Bridge closing in the next two weeks.</b>
-              </p>
+              <p>Bridge funding secured.</p>
             </div>
             <div className="stat cs-45b242c3">
-              <div className="big">$13–20M</div>
-              <p>
-                Now to December 2026, for the 22 contracted B300s and the next
-                customers ready to sign. Subject to diligence of those
-                customers.
-              </p>
+              <p className="cs-tr-mk">Closing Dec 7</p>
+              <div className="big">$9.7M</div>
+              <p>Next tranche, closing December 7.</p>
             </div>
-            <table className="t">
-              <tbody>
-                <tr>
-                  <th>Use</th>
-                  <th className="r">Servers</th>
-                  <th className="r">At ~$621K</th>
-                </tr>
-                <tr>
-                  <td>Contracted: 16 GMI, 6 Tinfoil</td>
-                  <td className="r">22</td>
-                  <td className="r">$13.7M</td>
-                </tr>
-                <tr>
-                  <td>Next customers ready to sign</td>
-                  <td className="r">up to ~10</td>
-                  <td className="r">to ~$20M total</td>
-                </tr>
-              </tbody>
-            </table>
+            <div className="stat cs-45b242c3">
+              <p className="cs-tr-mk">Pending</p>
+              <div className="big">~$10M</div>
+              <p>Expected next month: 18 nodes at ~$550K each.</p>
+            </div>
             <p className="cs-d7f998d8">
               <b>What the capital buys.</b> Servers, InfiniBand networking and
               site build-out for contracted customers. Customer prepayments of

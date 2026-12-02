@@ -14,13 +14,19 @@ const read = (route: string, file: string) =>
   readFileSync(`src/app/${route}/brief/${file}`, "utf8");
 
 describe("Cato financing briefs", () => {
-  it("strategic brief carries Alex's Nov 24 wording in both layouts", () => {
-    for (const layout of ["DesktopBrief.tsx", "MobileBrief.tsx"]) {
-      const tsx = read("cato-brief-strategic", layout);
-      expect(tsx).toContain(
-        "Bridge funding secured, closing anticipated in next 2 weeks",
-      );
-      expect(tsx).not.toContain("Bridge closing in the next two weeks");
+  it("both briefs show the three funding cards in both layouts", () => {
+    for (const route of ["cato-brief-strategic", "cato-digital-financing"]) {
+      for (const layout of ["DesktopBrief.tsx", "MobileBrief.tsx"]) {
+        const tsx = read(route, layout);
+        expect(tsx).toContain("Bridge funding secured.");
+        expect(tsx).toContain("$3.6M");
+        expect(tsx).toContain("Closing Dec 7");
+        expect(tsx).toContain("$9.7M");
+        expect(tsx).toContain("~$10M");
+        expect(tsx).toContain("18 nodes at ~$550K each");
+        expect(tsx).not.toContain("$13–20M");
+        expect(tsx).not.toContain("Bridge closing in the next two weeks");
+      }
     }
   });
 
