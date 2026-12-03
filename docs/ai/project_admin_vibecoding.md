@@ -413,7 +413,7 @@ points, ranked; all addressed in one change (details in AGENTS.md, "One status, 
    available.
 3. One status instead of "Ready for review" + "Site check still running" + "Not ready to
    publish" at once: `reviewOutcome()` in `change-describe.ts` decides it on the server.
-4. Failed or incomplete checks shown as such: Build, Type check, Lint, Phone and laptop preview,
+4. Failed or incomplete checks shown as such: Build, Type check, Lint (Phone and laptop preview removed 2026-12-03),
    each Passed / Running / Not run yet / Timed out / Failed / Could not run. Publish blocked until
    the required ones finish. The live "Lint: could not run because fast-glob is missing" was a
    real bundling bug, now fixed (AGENTS.md, "Lint inside the MCP function").

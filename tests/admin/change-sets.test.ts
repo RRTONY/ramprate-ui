@@ -188,7 +188,12 @@ vi.mock("@/lib/admin/github-client", async (importOriginal) => ({
 }));
 
 // The server's own lint run; tests choose its outcome.
-const lint = { couldNotRun: null as string | null, errors: 0, warnings: 0, delayMs: 0 };
+const lint = {
+  couldNotRun: null as string | null,
+  errors: 0,
+  warnings: 0,
+  delayMs: 0,
+};
 vi.mock("@/lib/admin/code-check", () => ({
   lintChangedFiles: async (files: Array<{ path: string }>) => {
     if (lint.delayMs) await new Promise((r) => setTimeout(r, lint.delayMs));
@@ -201,7 +206,7 @@ vi.mock("@/lib/admin/code-check", () => ({
   },
 }));
 
-// The real waitForChecks polls for up to 20s while checks are pending.
+// The real waitForChecks polls for up to 12s while checks are pending.
 // `ci` lets a test set GitHub Actions apart from Netlify's build.
 const ci = {
   state: null as string | null,
@@ -658,7 +663,6 @@ describe("one clear status and next step", () => {
       ["typecheck", "passed"],
       ["lint", "passed"],
       ["ci", "not_needed"],
-      ["devices", "not_run"],
     ]);
     expect(r.canPublish).toBe(true);
   });

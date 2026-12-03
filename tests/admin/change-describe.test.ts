@@ -201,7 +201,6 @@ describe("one status for content-only and finished changes", async () => {
     buildStuck: false,
     headSha: null,
     lint: null,
-    devices: null,
   });
 
   it("content-only changes need no build, so they can be ready at once", () => {
@@ -275,7 +274,6 @@ describe("plain wording found in the live test (2026-10-06)", async () => {
       buildStuck: false,
       headSha: "h",
       lint: { headSha: "h", files: [] },
-      devices: null,
     });
     const building = reviewOutcome({
       status: "ready_for_review",

@@ -775,7 +775,9 @@ function sleep(ms: number): Promise<void> {
 // Bounded well under Netlify's synchronous function timeout (worst case,
 // free-tier: 10s; this repo's actual plan has handled longer single calls
 // already, but there's no reason to push that margin for a status check).
-const CHECK_WAIT_BUDGET_MS = 20_000;
+// 12s, not 20s: ChatGPT gives up on a tool call after roughly 30s, and a
+// 20s wait plus GitHub's own response time came to 22s on 2026-12-03.
+const CHECK_WAIT_BUDGET_MS = 12_000;
 const CHECK_POLL_INTERVAL_MS = 3_000;
 
 export async function waitForChecks(
@@ -784,10 +786,7 @@ export async function waitForChecks(
 ): Promise<gh.PRChecksDetail & { note?: string }> {
   const start = Date.now();
   let detail = await gh.getPRChecksDetail(prNumber);
-  while (
-    detail.status === "pending" &&
-    Date.now() - start < budgetMs
-  ) {
+  while (detail.status === "pending" && Date.now() - start < budgetMs) {
     await sleep(CHECK_POLL_INTERVAL_MS);
     detail = await gh.getPRChecksDetail(prNumber);
   }
