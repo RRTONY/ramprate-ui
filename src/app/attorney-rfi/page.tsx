@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import { submitNetlifyForm } from "@/lib/netlify-form";
 
 const practiceAreas = [
   "Startup / Entrepreneur Law",
@@ -123,6 +124,7 @@ const valueProps = [
 
 export default function AttorneyRFIPage() {
   const [submitted, setSubmitted] = useState(false);
+  const [failed, setFailed] = useState(false);
   const [selectedPracticeAreas, setSelectedPracticeAreas] = useState<string[]>(
     [],
   );
@@ -149,13 +151,10 @@ export default function AttorneyRFIPage() {
     // Append multi-select values
     selectedPracticeAreas.forEach((a) => data.append("practice-areas", a));
     selectedInterests.forEach((i) => data.append("interests", i));
-    fetch("/", {
-      method: "POST",
-      headers: { "Content-Type": "application/x-www-form-urlencoded" },
-      body: new URLSearchParams(data as any).toString(),
-    })
+    setFailed(false);
+    submitNetlifyForm(data)
       .then(() => setSubmitted(true))
-      .catch(() => setSubmitted(true));
+      .catch(() => setFailed(true));
   };
 
   return (
@@ -757,6 +756,15 @@ export default function AttorneyRFIPage() {
                     </svg>
                     Submit Application
                   </button>
+                  {failed && (
+                    <p
+                      role="alert"
+                      className="font-body mt-4 text-sm text-[oklch(0.55_0.18_25)]"
+                    >
+                      Sorry, your application didn&apos;t send. Please try again
+                      in a moment.
+                    </p>
+                  )}
                 </form>
               )}
             </div>
