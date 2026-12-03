@@ -20,3 +20,50 @@ describe("/proof confidential infrastructure case", () => {
     expect(src).not.toMatch(/24 years|300%/);
   });
 });
+
+describe("/proof structure (Tony's brief, 2026-12-04 pass)", () => {
+  it("leads with three cases that each answer the same four questions", () => {
+    const lead = src.slice(
+      src.indexOf("const LEAD_CASES"),
+      src.indexOf("const MORE_CASES"),
+    );
+    for (const field of [
+      "problem:",
+      "did:",
+      "result:",
+      "confidential:",
+      "stage:",
+    ]) {
+      expect(lead.split(field).length - 1).toBe(3);
+    }
+    for (const label of [
+      "The problem",
+      "What RampRate did",
+      "Result to date",
+      "What stays confidential",
+    ]) {
+      expect(src).toContain(label);
+    }
+  });
+
+  it("every other case still names its stage", () => {
+    const more = src.slice(
+      src.indexOf("const MORE_CASES"),
+      src.indexOf("const LEGACY_RESULTS"),
+    );
+    expect(more.split("stage:").length - 1).toBe(3);
+  });
+
+  it("shows the B Impact Score once, in the B Lab section", () => {
+    expect(src.match(/115\.6/g)?.length).toBe(1);
+  });
+
+  it("no longer explains the practices (the practice pages do)", () => {
+    expect(src).not.toContain("What the work actually takes");
+  });
+
+  it("asks for the hero picture first and keeps it light", () => {
+    expect(src).toMatch(/fetchPriority="high"/);
+    expect(src).toMatch(/quality=\{45\}/);
+  });
+});
