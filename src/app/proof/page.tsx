@@ -189,11 +189,6 @@ const WORK_NOTES = [
   },
 ];
 
-const CONFIDENTIAL_WORK_NOTE = {
-  title: "Distributed infrastructure · confidential",
-  desc: "An advisory relationship supported a distributed data-center venture with board positioning, partner alignment and market entry. The business was later sold. Its identity and sale terms remain confidential; RampRate does not claim to have brokered the transaction.",
-};
-
 const LEGACY_RESULTS = [
   {
     value: "$13M saved",
@@ -540,14 +535,6 @@ export default function ProofPage() {
                   </p>
                 </div>
               ))}
-              <div className="grid sm:grid-cols-[27%_1fr] gap-2 sm:gap-8 py-5 mt-1 px-4 -mx-4 bg-[oklch(0.43_0.14_298)]/5 border-t border-[oklch(0.43_0.14_298)]">
-                <h4 className="text-xs font-bold uppercase tracking-wide text-[oklch(0.43_0.14_298)] font-mono">
-                  {CONFIDENTIAL_WORK_NOTE.title}
-                </h4>
-                <p className="text-sm leading-relaxed text-[oklch(0.24_0.02_172)] font-body">
-                  {CONFIDENTIAL_WORK_NOTE.desc}
-                </p>
-              </div>
             </div>
           </div>
         </div>
