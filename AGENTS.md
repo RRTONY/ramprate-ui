@@ -397,6 +397,7 @@ When adding a new practice page, always:
 - **Images: use `<Image>` from `next/image`**, not `<img>`, for anything user-visible.
 - **A page's own `openGraph` block must list `images` (at least `["/og.png"]`) and `type: "website"`.** Next.js replaces the root layout's whole `openGraph` object, not field by field, so a page that sets only title/description/url ships with no share image. This hit 6 BioChain/process pages (found 2026-12-01).
 - **Text on white needs 4.5:1 contrast** (3:1 for 24px+ or 18.7px+ bold). `var(--gold)` is only 2.2:1 on white, so don't use it for text there; use `oklch(0.52 0.12 70)`. `text-ink-mid` at less than full opacity fails for small text.
+- **Blog text must not leave one word alone on the last line, or scroll sideways, at 375px.** Paragraphs and list items in `src/lib/sanity/portable-text.tsx` use `text-pretty` plus `noWidow()` (joins the last two words with a non-breaking space, for older iPhones), and the blog body wrapper has `break-words` so long web addresses wrap. Tony and Darryl found both on the Plan B post (2026-12-03). Check a post at phone width before calling it done.
 - **`global-error.tsx` is the one exception** to the Tailwind rule - it renders its own document outside the root layout, so `globals.css` never loads there. It must stay hardcoded inline styles.
 
 ---

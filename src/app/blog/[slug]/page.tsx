@@ -246,7 +246,7 @@ export default async function BlogPostPage({
 
         {/* Body */}
         {post.body && (
-          <div className="max-w-none">
+          <div className="max-w-none break-words">
             <PortableText
               value={post.body}
               components={portableTextComponents}
