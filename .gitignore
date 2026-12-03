@@ -43,6 +43,8 @@ yarn-error.log*
 # the source design for the MCP create_report tool.
 /scripts/*
 !/scripts/report-template/
+# Rebuilds the rrai review card's built-in runtime (AGENTS.md).
+!/scripts/build-mcp-card-runtime.mjs
 
 # typescript
 *.tsbuildinfo
