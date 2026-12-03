@@ -6,7 +6,7 @@ import JsonLd, { breadcrumbJsonLd } from "@/components/shared/JsonLd";
 
 const TITLE = "Proof of Judgment Under Pressure | RampRate";
 const DESCRIPTION =
-  "RampRate proof: recent confidential use cases, measurable outcomes, client testimony and 25 years of solving high-stakes problems.";
+  "Selected RampRate work in governance, recovery, infrastructure and regenerative health, with clear outcomes and engagement status since 2000.";
 
 const FALLBACK_METADATA: Metadata = {
   title: { absolute: TITLE },
@@ -60,36 +60,21 @@ const CASES = [
     desc: "A fast-moving critical situation crossed governance, token economics, compliance, institutional relationships and stakeholder trust. RampRate assembled the decision structure, exposed the failure modes and mapped the people capable of changing the outcome.",
     tags: ["Confidential", "TORQUE", "Governance"],
     status:
-      "Results to date: 20-person decision-maker map, governance findings, relationship activation and an active resolution workstream. Full case study will publish when permissions allow.",
+      "Delivered: a 20-person decision-maker map and governance findings. Resolution work remains active; no settlement is claimed.",
   },
   {
     num: "02",
-    image: "/proof/case-xprize.webp",
-    alt: "Water is carefully distributed across seeds, prototypes and living projects on a worktable.",
-    title: "XPRIZE and DEVxDAO: designing capital for breakthrough work",
-    link: { href: "https://www.xprize.org/", label: "XPRIZE", external: true },
-    desc: "Innovation funding can drown in fragmented review, opaque governance and grants that reward applications instead of outcomes. RampRate helped connect mission, community and funding architecture so capital could reach builders and measurable work.",
-    tags: [
-      "Public relationship",
-      "Grant architecture",
-      "Decentralized governance",
-    ],
+    image: "/proof/case-torque.webp",
+    alt: "Frayed ropes enter a rope-making machine and emerge as one load-bearing line.",
+    title: "TORQUE: turning a legal crisis into recovery architecture",
+    link: { href: "/torque", label: "TORQUE" },
+    desc: "A high-value dispute required more than litigation. It required the right counsel, financial analysis, claims strategy, evidence discipline and aligned incentives. RampRate turned a fragmented problem into an accountable recovery program with senior coordination across every specialty.",
+    tags: ["Confidential", "Critical issue management", "Recovery"],
     status:
-      "Public record: more than $3 million in grant funding managed, with the broader program described across RampRate and ImpactSoul's public history.",
+      "Signed engagement: specialists and recovery economics are aligned. Recovery is pending; no cash outcome is claimed.",
   },
   {
     num: "03",
-    image: "/proof/case-infrastructure.webp",
-    alt: "Engineers integrate a mature bridge span into a larger working rail network.",
-    title: "Confidential infrastructure company: building enterprise gravity",
-    link: null,
-    desc: "RampRate served as a long-term strategic advisor, investor and relationship activator, helping an ambitious infrastructure platform mature toward the institutional market. The company was later acquired. Confidentiality obligations prevent us from naming the business or disclosing the engagement details.",
-    tags: ["Confidential", "Acquired", "Enterprise activation"],
-    status:
-      "What we can say: sustained strategic work helped strengthen the company's path to enterprise relevance and a successful acquisition outcome.",
-  },
-  {
-    num: "04",
     image: "/proof/case-biochain.webp",
     alt: "A botanical source moves through a visible chain of inspection into a protected shipment.",
     title: "BioChain: building trust into regenerative-health supply chains",
@@ -101,44 +86,71 @@ const CASES = [
       "Regenerative health",
     ],
     status:
-      "Results to date: qualification framework, international supplier relationships, product pathways and a live reseller pilot. Additional client cases will publish as approvals clear.",
+      "Live pilot: supplier qualification framework, international relationships and reseller pathway. Commercial results will follow verified transactions.",
+  },
+  {
+    num: "04",
+    image: "/proof/case-xprize.webp",
+    alt: "Water is carefully distributed across seeds, prototypes and living projects on a worktable.",
+    title: "XPRIZE and DEVxDAO: convening a grant collaboration",
+    link: { href: "/blog/devxdao-xprize-grant", label: "XPRIZE" },
+    desc: "A January 2023 collaboration brought DEVxDAO, XPRIZE and partners together around decentralized community governance. RampRate's published role was convening and coordinating partners, impact strategy and ecosystem development.",
+    tags: [
+      "Public relationship",
+      "Grant architecture",
+      "Decentralized governance",
+    ],
+    status:
+      "Public announcement: a grant in excess of €3 million was announced. The linked article documents RampRate's role; it does not establish that those funds were disbursed.",
   },
   {
     num: "05",
-    image: "/proof/case-torque.webp",
-    alt: "Frayed ropes enter a rope-making machine and emerge as one load-bearing line.",
-    title: "TORQUE: turning a legal crisis into recovery architecture",
-    link: { href: "/torque", label: "TORQUE" },
-    desc: "A high-value dispute required more than litigation. It required the right counsel, financial analysis, claims strategy, evidence discipline and aligned incentives. RampRate turned a fragmented problem into an accountable recovery program with senior coordination across every specialty.",
-    tags: ["Confidential", "Critical issue management", "Recovery"],
+    image: "/proof/case-infrastructure.webp",
+    alt: "Engineers integrate a mature bridge span into a larger working rail network.",
+    title:
+      "Confidential infrastructure company: entering the enterprise market",
+    link: null,
+    desc: "RampRate advised a distributed infrastructure platform on enterprise positioning and relationships. The company was later acquired; the buyer, terms and our advisory scope remain confidential.",
+    tags: ["Confidential", "Acquired", "Enterprise activation"],
     status:
-      "Results to date: engagement signed, specialist architecture established and recovery economics aligned to outcome. Public case study will follow client and counsel approval.",
+      "Completed: long-term advisory and relationship work. Subsequent acquisition is a company milestone, not an outcome we attribute to RampRate.",
   },
   {
     num: "06",
     image: "/proof/case-impactsoul.webp",
     alt: "A circular watershed nourishes wetlands, orchards, workshops and homes before returning to the river.",
-    title: "ImpactSoul: making regenerative value economically legible",
+    title: "ImpactSoul: building a regenerative platform",
     link: {
       href: "https://impactsoul.is/",
       label: "ImpactSoul",
       external: true,
     },
-    desc: "Impact work is often treated as a cost center or a donation request. ImpactSoul brings asset design, community economics, verifiable outcomes and RampRate's relationship engine together so purpose can attract capital without surrendering its soul.",
+    desc: "A public platform for asset design, community economics and regenerative capital. RampRate's relationship network helps connect prospective partners; individual project outcomes will be reported when verified.",
     tags: [
       "Live public platform",
       "Regenerative capital",
       "Asset-backed impact",
     ],
     status:
-      "Results to date: public platform launched, partner ecosystem assembled and confidential asset and movement structures in development. Individual cases will publish as permissions clear.",
+      "Platform milestone: public site launched and partners assembled. This is a venture build, not a completed client outcome.",
   },
 ];
 
 const WORK_NOTES = [
   {
     title: "Advisory boards & partners",
-    desc: "Clarify which expertise and decision rights are missing, prepare a credible proposition for prospective advisors, and align the people who must carry it into the market. An introduction is a starting point; the terms, roles and follow-through make it useful.",
+    desc: (
+      <>
+        Define missing expertise and decision rights, prepare advisors for the
+        opportunity, and follow through on roles and terms. For NOIA, RampRate
+        publicly reports four years of advisory and substantial board and
+        investor recruitment.{" "}
+        <Link href="/" className="underline underline-offset-2">
+          See the historical example
+        </Link>
+        .
+      </>
+    ),
   },
   {
     title: "Disputes & governance",
@@ -179,41 +191,13 @@ const WORK_NOTES = [
 
 const CONFIDENTIAL_WORK_NOTE = {
   title: "Distributed infrastructure · confidential",
-  desc: "A further advisory relationship supported a distributed data-center venture through board-level positioning, partner alignment and a route to market. The business was subsequently sold. Its identity, transaction terms and our precise contribution to the sale remain confidential; this is not a claim that RampRate brokered or caused the sale.",
+  desc: "An advisory relationship supported a distributed data-center venture with board positioning, partner alignment and market entry. The business was later sold. Its identity and sale terms remain confidential; RampRate does not claim to have brokered the transaction.",
 };
-
-const METHOD_STEPS = [
-  {
-    n: "01 / RESEARCH",
-    title: "Find the real problem",
-    desc: "Interview the people who know, interrogate the data, expose hidden incentives and separate the symptom from the leverage point.",
-    image: "/proof/case-meridian.webp",
-    alt: "Wild streams guided through a working lock into one navigable channel.",
-  },
-  {
-    n: "02 / BLUEPRINT",
-    title: "Design the path",
-    desc: "Structure the economics, decision rights, partners, risk gates and sequence required to move without pretending uncertainty has disappeared.",
-    image: "/proof/case-xprize.webp",
-    alt: "Resources distributed deliberately across promising seeds and working prototypes.",
-  },
-  {
-    n: "03 / ACTIVATE",
-    title: "Move trusted people",
-    desc: "Deploy relationships, specialists and senior judgment. The deliverable is not the deck. It is the changed trajectory.",
-    image: "/proof/case-torque.webp",
-    alt: "Many frayed lines becoming one load-bearing rope.",
-  },
-];
 
 const LEGACY_RESULTS = [
   {
     value: "$13M saved",
     desc: "Seven data centers, cloud and managed services benchmarked. Costs reduced 26% and SLAs improved 74%.",
-  },
-  {
-    value: "358 vendors analyzed",
-    desc: "Full SPY Index review. Costs reduced 34%, service levels improved 21% and chargeback architecture reworked.",
   },
   {
     value: "50+ Microsoft studies",
@@ -222,10 +206,6 @@ const LEGACY_RESULTS = [
   {
     value: "27% savings at eBay",
     desc: "Contract economics improved while strategic supplier relationships became stronger.",
-  },
-  {
-    value: "16-year continuity",
-    desc: "Institutional intelligence maintained across leadership changes and mission-critical media infrastructure decisions.",
   },
   {
     value: "40% saved under urgency",
@@ -242,25 +222,25 @@ const LOGOS = [
   { name: "PayPal", file: "paypal.svg" },
   { name: "Verizon", file: "verizon.svg" },
   { name: "AT&T", file: "at-t.png" },
-  { name: "Citigroup", file: "citigroup.png" },
   { name: "eBay", file: "ebay.png" },
   { name: "Accenture", file: "accenture.png" },
-  { name: "Bain & Company", file: "bain.png" },
-  { name: "McKinsey & Company", file: "mckinsey.png" },
-  { name: "Bridgewater", file: "bridgewater.png" },
-  { name: "Broadcom", file: "broadcom.png" },
-  { name: "Blizzard Entertainment", file: "blizzard.png" },
-  { name: "Audible", file: "audible.png" },
-  { name: "Expedia", file: "expedia.png" },
   { name: "JPMorgan Chase", file: "jpmorgan.png" },
-  { name: "Fidelity", file: "fidelity.png" },
-  { name: "FOX", file: "fox.svg" },
   { name: "NBC", file: "nbc.svg" },
-  { name: "Yahoo", file: "yahoo.png" },
-  { name: "Vodafone", file: "vodafone.svg" },
 ];
 
 const NAME_CLOUD = [
+  "Citigroup",
+  "Bain & Company",
+  "McKinsey & Company",
+  "Bridgewater",
+  "Broadcom",
+  "Blizzard Entertainment",
+  "Audible",
+  "Expedia",
+  "Fidelity",
+  "FOX",
+  "Yahoo",
+  "Vodafone",
   "AOL",
   "Aon",
   "Arch",
@@ -315,54 +295,6 @@ const VOICES = [
     name: "Paul Santana",
     role: "Manager of Data Center Operations, eBay",
     link: { href: "/sourcing", label: "Public testimonial" },
-  },
-];
-
-const PROOF_NOTES = [
-  {
-    title: "Founder growth",
-    desc: (
-      <>
-        Four-plus years of advisory for NOIA, including enterprise partnerships
-        and board and investor recruitment.{" "}
-        <Link
-          href="/"
-          className="text-[oklch(0.43_0.14_298)] hover:text-[oklch(0.53_0.14_298)] underline underline-offset-2"
-        >
-          See public record
-        </Link>
-        .
-      </>
-    ),
-  },
-  {
-    title: "Open-source funding",
-    desc: (
-      <>
-        RampRate publicly reports managing more than $3 million in grant funding
-        for XPRIZE.{" "}
-        <Link
-          href="/"
-          className="text-[oklch(0.43_0.14_298)] hover:text-[oklch(0.53_0.14_298)] underline underline-offset-2"
-        >
-          See public record
-        </Link>
-        .
-      </>
-    ),
-  },
-  {
-    title: "Impact accountability",
-    desc: (
-      <a
-        href="https://www.bcorporation.net/en-us/find-a-b-corp/company/ramp-rate-a-team-inc/"
-        target="_blank"
-        rel="noopener noreferrer"
-        className="text-[oklch(0.43_0.14_298)] hover:text-[oklch(0.53_0.14_298)] underline underline-offset-2"
-      >
-        B Lab lists RampRate&apos;s 115.6 B Impact Score, up from 84.3 in 2022.
-      </a>
-    ),
   },
 ];
 
@@ -464,7 +396,7 @@ export default function ProofPage() {
                 href="#recent"
                 className="inline-flex items-center gap-2 px-7 py-3.5 rounded-md text-sm font-semibold bg-[oklch(0.88_0.08_162)] text-[oklch(0.28_0.04_178)] hover:bg-[oklch(0.94_0.05_162)] transition-all font-body"
               >
-                See Recent Use Cases
+                See the Work
               </a>
               <Link
                 href="/contact"
@@ -513,25 +445,24 @@ export default function ProofPage() {
       {/* Recent Use Cases */}
       <section
         id="recent"
-        className="relative overflow-hidden py-20 sm:py-28 bg-[oklch(0.96_0.01_80)]"
+        className="relative overflow-hidden py-14 sm:py-20 bg-[oklch(0.96_0.01_80)]"
       >
         <div className="relative z-10 max-w-[1180px] mx-auto px-5 sm:px-8">
           <div className="max-w-3xl mb-6">
-            <span className={eyebrowClass}>Recent Use Cases</span>
+            <span className={eyebrowClass}>Selected Work</span>
             <h2 className="mt-4 text-3xl sm:text-4xl font-bold tracking-tight font-display text-[oklch(0.24_0.02_172)]">
-              The last year was not a return to sourcing. It was a return to
-              solving consequential problems.
+              Different problems. The same judgment under pressure.
             </h2>
           </div>
           <p className="pb-6 mb-10 border-y border-[oklch(0.88_0.01_117)] py-4 text-sm text-[oklch(0.42_0.02_168)] font-body">
             <strong className="text-[oklch(0.24_0.02_172)]">
-              Confidential engagements.
+              Confidentiality protects our partners.
             </strong>{" "}
-            Names and full case records will be published as permissions clear.
-            &ldquo;Results to date&rdquo; means completed work and verified
-            operating milestones, never speculative outcomes.
+            Each example names its actual stage: completed program, active
+            engagement, live pilot or platform build. A signed mandate is not a
+            recovered dollar.
           </p>
-          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-14">
+          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-10">
             {CASES.map((c, i) => (
               <article
                 key={c.num}
@@ -541,7 +472,7 @@ export default function ProofPage() {
                     : ""
                 }
               >
-                <div className="relative aspect-[3/2] mb-5 rounded-lg overflow-hidden bg-[oklch(0.28_0.04_178)]">
+                <div className="relative aspect-[16/10] mb-4 rounded-lg overflow-hidden bg-[oklch(0.28_0.04_178)]">
                   <Image
                     src={c.image}
                     alt={c.alt}
@@ -558,7 +489,7 @@ export default function ProofPage() {
                     <h3 className="text-xl sm:text-2xl font-bold leading-snug font-display text-[oklch(0.24_0.02_172)]">
                       <CaseLink link={c.link}>{c.title}</CaseLink>
                     </h3>
-                    <p className="mt-3 text-sm leading-relaxed text-[oklch(0.42_0.02_168)] font-body">
+                    <p className="mt-3 text-base leading-relaxed text-[oklch(0.42_0.02_168)] font-body">
                       {c.desc}
                     </p>
                     <div className="flex flex-wrap gap-2 mt-4">
@@ -571,7 +502,7 @@ export default function ProofPage() {
                         </span>
                       ))}
                     </div>
-                    <p className="mt-4 text-[13px] font-semibold text-[oklch(0.24_0.02_172)] font-body">
+                    <p className="mt-4 text-sm leading-relaxed font-semibold text-[oklch(0.24_0.02_172)] font-body">
                       <span
                         className="text-[oklch(0.69_0.15_160)] mr-2"
                         aria-hidden="true"
@@ -587,14 +518,13 @@ export default function ProofPage() {
           </div>
 
           {/* Work behind the headline */}
-          <div className="mt-20 pt-10 border-t-2 border-[oklch(0.28_0.04_178)]">
+          <div className="mt-14 pt-8 border-t-2 border-[oklch(0.28_0.04_178)]">
             <h3 className="text-2xl sm:text-3xl font-bold font-display text-[oklch(0.24_0.02_172)]">
-              The work behind the headline
+              What the work actually takes
             </h3>
             <p className="mt-3 max-w-2xl text-sm leading-relaxed text-[oklch(0.42_0.02_168)] font-body">
-              The outcomes come from decisions made before an introduction, and
-              work carried through after it. Recent engagements draw on the same
-              disciplines documented in our advisory practice.
+              We diagnose the decision, bring the right expertise into the room,
+              and stay through the terms and follow-through.
             </p>
             <div className="mt-6">
               {WORK_NOTES.map((note) => (
@@ -623,52 +553,6 @@ export default function ProofPage() {
         </div>
       </section>
 
-      {/* Method */}
-      <section className="relative overflow-hidden py-20 sm:py-28 bg-[oklch(0.28_0.04_178)]">
-        <div className="relative z-10 max-w-[1180px] mx-auto px-5 sm:px-8">
-          <span className="text-xs font-semibold tracking-[0.2em] uppercase text-[oklch(0.88_0.08_162)] font-body">
-            One Method, Several Practices
-          </span>
-          <h2 className="mt-4 text-3xl sm:text-4xl font-bold text-white font-display">
-            Research. Blueprint. Activate.
-          </h2>
-          <p className="mt-6 max-w-2xl text-base leading-relaxed text-white/70 font-body">
-            We do not sell a generic consulting product. We build the
-            configuration the problem requires, then stay close enough to make
-            the result real.
-          </p>
-          <div className="mt-12 grid sm:grid-cols-3 gap-4">
-            {METHOD_STEPS.map((step) => (
-              <div
-                key={step.n}
-                className="rounded-xl overflow-hidden bg-[oklch(0.33_0.05_177)]"
-              >
-                <div className="relative h-44">
-                  <Image
-                    src={step.image}
-                    alt={step.alt}
-                    fill
-                    sizes="(min-width: 640px) 33vw, 100vw"
-                    className="object-cover"
-                  />
-                </div>
-                <div className="p-6">
-                  <div className="text-xs font-bold tracking-[0.12em] text-[oklch(0.88_0.08_162)] font-mono">
-                    {step.n}
-                  </div>
-                  <h3 className="mt-3 text-xl font-bold text-white font-display">
-                    {step.title}
-                  </h3>
-                  <p className="mt-2 text-sm leading-relaxed text-white/80 font-body">
-                    {step.desc}
-                  </p>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
       {/* 25-Year Foundation */}
       <section className="relative overflow-hidden py-20 sm:py-28 bg-[oklch(0.96_0.01_80)]">
         <div className="relative z-10 max-w-[1180px] mx-auto px-5 sm:px-8">
@@ -680,7 +564,7 @@ export default function ProofPage() {
             The recent work is credible because it sits on decades of measurable
             results inside complex enterprises.
           </p>
-          <div className="mt-12 grid sm:grid-cols-2 lg:grid-cols-6 border-t border-[oklch(0.88_0.01_117)]">
+          <div className="mt-8 grid sm:grid-cols-2 lg:grid-cols-4 border-t border-[oklch(0.88_0.01_117)]">
             {LEGACY_RESULTS.map((r, i) => (
               <div
                 key={r.value}
@@ -703,7 +587,7 @@ export default function ProofPage() {
       {/* Client Trust Wall */}
       <section
         id="clients"
-        className="relative py-20 sm:py-28 bg-[oklch(0.98_0.01_81)]"
+        className="relative py-14 sm:py-20 bg-[oklch(0.98_0.01_81)]"
       >
         <div className="max-w-[1180px] mx-auto px-5 sm:px-8">
           <span className={eyebrowClass}>The Relationship Constellation</span>
@@ -714,7 +598,7 @@ export default function ProofPage() {
             A selection of organizations represented in RampRate&apos;s public
             client record. Logos remain the property of their respective owners.
           </p>
-          <div className="mt-12 grid grid-cols-3 sm:grid-cols-6 border-t border-l border-[oklch(0.85_0.01_100)]">
+          <div className="mt-8 grid grid-cols-3 sm:grid-cols-6 border-t border-l border-[oklch(0.85_0.01_100)]">
             {LOGOS.map((logo) => (
               <div
                 key={logo.name}
@@ -758,7 +642,7 @@ export default function ProofPage() {
       {/* Voices */}
       <section
         id="voices"
-        className="relative py-20 sm:py-28 bg-[oklch(0.96_0.01_80)]"
+        className="relative py-14 sm:py-20 bg-[oklch(0.96_0.01_80)]"
       >
         <div className="max-w-[1180px] mx-auto px-5 sm:px-8">
           <span className={eyebrowClass}>The People and the Record</span>
@@ -766,12 +650,10 @@ export default function ProofPage() {
             More than a sourcing story.
           </h2>
           <p className="mt-4 max-w-2xl text-base leading-relaxed text-[oklch(0.42_0.02_168)] font-body">
-            The published voices speak to product judgment, staying power and
-            measurable economics. The newer practices have public work to show,
-            but confidential partners do not become quoted endorsers without
-            permission.
+            These are attributed voices from established engagements. We will
+            add newer client testimony only when partners approve publication.
           </p>
-          <div className="mt-12 grid sm:grid-cols-3 gap-8">
+          <div className="mt-8 grid sm:grid-cols-3 gap-8">
             {VOICES.map((v) => (
               <blockquote
                 key={v.name}
@@ -803,23 +685,6 @@ export default function ProofPage() {
               </blockquote>
             ))}
           </div>
-          <div className="mt-14 grid sm:grid-cols-3 gap-8 sm:gap-6">
-            {PROOF_NOTES.map((note) => (
-              <div key={note.title}>
-                <div className="text-base font-bold font-display text-[oklch(0.24_0.02_172)]">
-                  {note.title}
-                </div>
-                <p className="mt-2 text-sm leading-relaxed text-[oklch(0.42_0.02_168)] font-body">
-                  {note.desc}
-                </p>
-              </div>
-            ))}
-          </div>
-          <p className="mt-10 text-xs leading-relaxed text-[oklch(0.42_0.02_168)] font-body">
-            The three statements above are public work and independent
-            certification, not client testimonials. We will add attributed
-            voices from newer practices when those partners approve publication.
-          </p>
         </div>
       </section>
 
