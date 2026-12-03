@@ -203,8 +203,8 @@ the Status Report.
   `discard_change`. To reverse a published change, `undo_change` (it creates a new "Undo" change
   that is reviewed and published like any other). History: `list_change_history` (also shown
   read-only in Sanity Studio as "Website change history").
-- For anything visual (layout, images, buttons), show `preview_on_devices` so the person sees it on
-  a phone and a laptop before publishing.
+- For anything visual (layout, images, buttons), give the person the preview link (the card's
+  Preview button) so they can open it on their phone and laptop before publishing.
 - Never publish while the build check is pending or failing (`check_deploy` explains a failed
   Netlify build).
 
@@ -632,17 +632,16 @@ infrastructure to maintain.
   `tests/admin/change-sets.test.ts` (fake Sanity + GitHub), `tests/admin/change-describe.test.ts`.
   Verified live 2026-10-02 (start → edit → submit → review → stale-token publish refused →
   discard), not just by inspection. Publish and undo were tested against fakes only so far.
-- **Phone + laptop screenshots (`preview_on_devices`, added 2026-10-02, before/after 2026-10-06):**
-  screenshots of the top of a page at phone and laptop size, **before** (live ramprate.com) and
-  **after** (the change's preview), side by side in the card (`src/lib/admin/device-preview.ts`,
-  Google PageSpeed `final-screenshot`, same `GOOGLE_API_KEY`). Only
-  `deploy-preview-N--ramprate.netlify.app` and `ramprate.com` addresses are accepted. Images
-  travel in the result's `_meta` (card-only), never the model's text. Google's first run on a page
-  can take ~26s (laptop size), so the cap is 45s (Netlify functions may run 60s; the old 22s cap dated from its former 26s limit); later runs are often quicker because Google caches the page. So once a change's Build
-  check passes, `list_pending_changes` warms Google up in the background with Next's `after()`
-  (once per code version, `warmedSha` on the record), and the card's Retry re-takes only the
-  missing device (`devices` param). The result is saved on the record (`devices`) and shown as the
-  optional "Phone and laptop preview" check.
+- **Phone + laptop screenshots (`preview_on_devices`): removed 2026-12-03.** It waited on Google
+  PageSpeed (20s+ per picture, plus a 55s background warm-up after every review) and ChatGPT
+  showed "This app timed out". Use the Preview link instead. Don't bring it back without a way to
+  answer in a few seconds.
+- **Review card code is built in (2026-12-03):** the card's runtime
+  (`@modelcontextprotocol/ext-apps`, pinned dev dependency) is bundled into the card HTML from
+  `src/lib/admin/mcp-card-runtime.generated.ts`. It used to load from esm.sh, which once took 75s,
+  and ChatGPT then showed "Couldn't open app / This app timed out". After changing the pinned
+  version run `node scripts/build-mcp-card-runtime.mjs` and bump `PENDING_CHANGES_UI_URI`. The
+  card must load nothing from other sites (tested in `tests/admin/mcp-widget.test.ts`).
 - **Change history in Sanity Studio (added 2026-10-02):** the `adminChange` schema
   (`src/sanity/schemas/adminChange.ts`) shows the records as "Website change history" at the bottom
   of Studio, newest first. Read-only: `sanity.config.ts` removes every document action and the

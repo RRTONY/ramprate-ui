@@ -3,7 +3,7 @@ import { Client } from "@modelcontextprotocol/sdk/client/index.js";
 import { InMemoryTransport } from "@modelcontextprotocol/sdk/inMemory.js";
 import type { McpUser } from "@/lib/admin/mcp-auth";
 
-const URI = "ui://ramprate-admin/pending-changes-v5.html";
+const URI = "ui://ramprate-admin/pending-changes-v6.html";
 const KEY = "20261002-abc123";
 
 vi.mock("@/lib/admin/github-client", async (importOriginal) => ({
@@ -46,7 +46,6 @@ const confirmChange = vi.fn(async () => ({
   changeId: KEY,
   appliesTo: "mobile",
 }));
-const recordDevices = vi.fn(async () => {});
 const WAITING = "20261002-wait01";
 
 vi.mock("@/lib/admin/change-sets", async (importOriginal) => ({
@@ -99,34 +98,8 @@ vi.mock("@/lib/admin/change-sets", async (importOriginal) => ({
   discardChange: (...a: unknown[]) => discardChange(...(a as [])),
   createChangeSet: (...a: unknown[]) => createChangeSet(...(a as [])),
   confirmChange: (...a: unknown[]) => confirmChange(...(a as [])),
-  recordDevices: (...a: unknown[]) => recordDevices(...(a as [])),
   reconcileWithGitHub: vi.fn(async (open: unknown[]) => open),
   markEdited: vi.fn(async () => {}),
-}));
-
-vi.mock("@/lib/admin/device-preview", async (importOriginal) => ({
-  ...(await importOriginal<typeof import("@/lib/admin/device-preview")>()),
-  captureDevices: vi.fn(
-    async (_url: string, _live: string, devices = ["phone", "laptop"]) =>
-      [
-        {
-          device: "phone",
-          version: "after",
-          image: "data:image/jpeg;base64,PHONE",
-          width: 412,
-          height: 823,
-        },
-        {
-          device: "laptop",
-          version: "after",
-          image: null,
-          timedOut: true,
-          width: null,
-          height: null,
-          error: "Took too long",
-        },
-      ].filter((s) => (devices as string[]).includes(s.device)),
-  ),
 }));
 
 async function connect(user: McpUser) {
@@ -365,39 +338,13 @@ describe("review card (ChatGPT / MCP Apps)", () => {
     await client.close();
   });
 
-  it("phone and laptop screenshots go to the card only, never into the model's text", async () => {
-    const client = await connect(READER);
-    const res = await client.callTool({
-      name: "preview_on_devices",
-      arguments: { change_id: KEY },
-    });
-    expect(res.isError).toBeFalsy();
-    const sc = res.structuredContent as Record<string, unknown>;
-    expect(sc.view).toBe("devices");
-    expect(sc.page).toBe("/about");
-    const shots = (res._meta as { shots: Array<{ image: string }> }).shots;
-    expect(shots.map((s) => s.image)).toEqual([
-      "data:image/jpeg;base64,PHONE",
-      null,
-    ]);
-    expect(JSON.stringify(res.content)).not.toContain("base64");
-    expect(sc.missing).toEqual(["laptop"]);
-    expect(recordDevices).toHaveBeenLastCalledWith(KEY, {
-      headSha: "head41",
-      phone: "ok",
-      laptop: "timed_out",
-    });
-    await client.close();
-  });
-
-  it("Retry re-takes only the missing device", async () => {
-    const client = await connect(READER);
-    const res = await client.callTool({
-      name: "preview_on_devices",
-      arguments: { change_id: KEY, devices: ["laptop"] },
-    });
-    const sc = res.structuredContent as Record<string, unknown>;
-    expect(sc.retaken).toEqual(["laptop"]);
+  it("no screenshot tool: it waited on Google and timed out in ChatGPT (removed 2026-12-03)", async () => {
+    const client = await connect(WRITER);
+    const { tools } = await client.listTools();
+    expect(tools.map((t) => t.name)).not.toContain("preview_on_devices");
+    const { PENDING_CHANGES_HTML } = await import("@/lib/admin/mcp-ui-widgets");
+    expect(PENDING_CHANGES_HTML).not.toContain("preview_on_devices");
+    expect(PENDING_CHANGES_HTML).not.toContain("Taking screenshots");
     await client.close();
   });
 
@@ -415,7 +362,7 @@ describe("review card (ChatGPT / MCP Apps)", () => {
       csp: { resourceDomains: string[] };
     };
     expect(ui.prefersBorder).toBe(true);
-    expect(ui.csp.resourceDomains).toEqual(["https://esm.sh"]);
+    expect(ui.csp.resourceDomains).toEqual([]);
     expect(content.text).toContain("rules_version: rulesVersion");
     expect(content.text).toContain("args.review_token = data.reviewToken");
     expect(content.text).toContain('" to the live RampRate website.');
@@ -672,6 +619,52 @@ describe("card script", () => {
     expect(() =>
       execFileSync(process.execPath, ["--check", file], { stdio: "pipe" }),
     ).not.toThrow();
+  });
+});
+
+describe("card opens without the network (2026-12-03: esm.sh took 75s, ChatGPT showed 'This app timed out')", () => {
+  it("loads nothing from other sites", async () => {
+    const { PENDING_CHANGES_HTML } = await import("@/lib/admin/mcp-ui-widgets");
+    expect(PENDING_CHANGES_HTML).not.toContain("esm.sh");
+    expect(PENDING_CHANGES_HTML).not.toMatch(/<script[^>]+src=/);
+    expect(PENDING_CHANGES_HTML).not.toMatch(/import[^;]*from\s*["']https?:/);
+    expect(PENDING_CHANGES_HTML).not.toMatch(/import\(\s*["']https?:/);
+  });
+
+  it("the built-in runtime gives the card App and the theme helpers", async () => {
+    const { EXT_APPS_RUNTIME_JS, EXT_APPS_VERSION } =
+      await import("@/lib/admin/mcp-card-runtime.generated");
+    const { readFileSync } = await import("fs");
+    const pkg = JSON.parse(
+      readFileSync(
+        "node_modules/@modelcontextprotocol/ext-apps/package.json",
+        "utf8",
+      ),
+    ) as { version: string };
+    expect(EXT_APPS_VERSION).toBe(pkg.version);
+    // It sits inside a <script> tag, so it must never close one.
+    expect(EXT_APPS_RUNTIME_JS).not.toMatch(/<\/script/i);
+    const { runInNewContext } = await import("vm");
+    const sandbox: Record<string, unknown> = {};
+    runInNewContext(`${EXT_APPS_RUNTIME_JS};this.out=McpExtApps;`, sandbox);
+    const api = sandbox.out as Record<string, unknown>;
+    for (const name of [
+      "App",
+      "applyDocumentTheme",
+      "applyHostStyleVariables",
+      "applyHostFonts",
+    ]) {
+      expect(typeof api[name]).toBe("function");
+    }
+  });
+
+  it("the card is filled in with the runtime before its own script runs", async () => {
+    const { PENDING_CHANGES_HTML } = await import("@/lib/admin/mcp-ui-widgets");
+    const runtimeAt = PENDING_CHANGES_HTML.indexOf("var McpExtApps=");
+    const cardAt = PENDING_CHANGES_HTML.indexOf('<script type="module">');
+    expect(runtimeAt).toBeGreaterThan(-1);
+    expect(runtimeAt).toBeLessThan(cardAt);
+    expect(PENDING_CHANGES_HTML).toContain("window.McpExtApps");
   });
 });
 
