@@ -44,6 +44,10 @@ export async function generateStaticParams() {
           "shared-ownership",
           "data-centers-have-a-heart",
           "the-cloud-gets-rich",
+          // Static page (route.ts) with a Sanity record only for the /blog list.
+          // Building it here too breaks every deploy ("Expected an HTML size
+          // for prerendered app route", 2026-12-05).
+          "who-gets-to-plug-in",
         ].includes(post.slug.current),
     )
     .map((post: { slug: { current: string } }) => ({
