@@ -110,6 +110,7 @@ Follow the patterns already in the codebase before inventing new ones. Specific 
   deployed service that must be kept in sync by hand.
 
 **Forms**
+- **Netlify Forms posts go through `submitNetlifyForm()` (`src/lib/netlify-form.ts`), which posts to `/netlify-forms.html`.** A post to `/` reaches Next.js, comes back 200 with the homepage, and nothing is stored: every contact, newsletter and attorney RFI entry was lost this way until 2026-12-03 (0 submissions since April). Every new form must be declared in `public/netlify-forms.html`, and must show an error when the post fails, never "thank you".
 - Form fields are driven by a field-schema file (e.g. `src/lib/supplier-intake-fields.ts`) plus shared
   renderers in `src/components/supplier/formShared.tsx`. Add fields there, not by hand in the JSX.
 - Optional fields with a Yup validator must accept an empty string (`.test()` with an `!v ||` guard).

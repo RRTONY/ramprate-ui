@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { trackEvent } from "@/lib/analytics/track";
+import { submitNetlifyForm } from "@/lib/netlify-form";
 
 const inquiryTypes = [
   { label: "IT Sourcing / Cost Optimization", value: "sourcing" },
@@ -30,14 +31,7 @@ export default function ContactForm({ email }: { email: string }) {
     const data = new FormData(e.currentTarget);
     setStatus("sending");
     try {
-      const res = await fetch("/", {
-        method: "POST",
-        headers: { "Content-Type": "application/x-www-form-urlencoded" },
-        body: new URLSearchParams(
-          data as unknown as Record<string, string>,
-        ).toString(),
-      });
-      if (!res.ok) throw new Error(`Form post failed: ${res.status}`);
+      await submitNetlifyForm(data);
       trackEvent("form_complete", { form: "contact" });
       setStatus("sent");
     } catch {

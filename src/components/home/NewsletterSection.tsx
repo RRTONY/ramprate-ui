@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { submitNetlifyForm } from "@/lib/netlify-form";
 
 export default function NewsletterSection() {
   const [email, setEmail] = useState("");
@@ -15,13 +16,7 @@ export default function NewsletterSection() {
     const data = new FormData();
     data.append("form-name", "newsletter");
     data.append("email", email);
-    fetch("/", {
-      method: "POST",
-      headers: { "Content-Type": "application/x-www-form-urlencoded" },
-      body: new URLSearchParams(
-        data as unknown as Record<string, string>,
-      ).toString(),
-    })
+    submitNetlifyForm(data)
       .then(() => {
         setStatus("done");
         setEmail("");
