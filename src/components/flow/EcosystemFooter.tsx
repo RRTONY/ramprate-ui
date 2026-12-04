@@ -53,7 +53,8 @@ export default function EcosystemFooter() {
             The Greenberg Ecosystem
           </p>
           <p className="text-sm text-white/50 max-w-lg mx-auto">
-            Five portals. One mission. Help humans find themselves before the machines do it for them.
+            Five portals. One mission. Help humans find themselves before the
+            machines do it for them.
           </p>
         </div>
 
@@ -89,16 +90,32 @@ export default function EcosystemFooter() {
         {/* Bottom */}
         <div className="flex flex-col md:flex-row items-center justify-between gap-4 pt-6 border-t border-white/5">
           <p className="text-xs text-white/30">
-            &copy; {new Date().getFullYear()} Tony Greenberg. All rights reserved.
+            &copy; {new Date().getFullYear()} Tony Greenberg. All rights
+            reserved.
           </p>
           <div className="flex gap-6">
-            <a href="https://www.linkedin.com/in/tonygreenberg/" target="_blank" rel="noopener noreferrer" className="text-xs text-white/30 hover:text-white/60 transition-colors">
+            <a
+              href="https://www.linkedin.com/in/tonygreenberg/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-xs text-white/30 hover:text-white/60 transition-colors"
+            >
               LinkedIn
             </a>
-            <a href="https://tonygreenberg.com" target="_blank" rel="noopener noreferrer" className="text-xs text-white/30 hover:text-white/60 transition-colors">
+            <a
+              href="https://tonygreenberg.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-xs text-white/30 hover:text-white/60 transition-colors"
+            >
               Blog
             </a>
-            <a href="https://clariceabelardi.com" target="_blank" rel="noopener noreferrer" className="text-xs text-white/30 hover:text-white/60 transition-colors">
+            <a
+              href="https://clarisseartist.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-xs text-white/30 hover:text-white/60 transition-colors"
+            >
               The Muse
             </a>
           </div>

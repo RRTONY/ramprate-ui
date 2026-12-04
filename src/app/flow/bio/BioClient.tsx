@@ -171,7 +171,7 @@ export default function BioClient() {
               variant="outline"
               className="text-lg h-14"
               onClick={() =>
-                window.open("https://clariceabelardi.com", "_blank")
+                window.open("https://clarisseartist.com", "_blank")
               }
             >
               <Heart className="mr-2 h-5 w-5 text-pink-500" />
