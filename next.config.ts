@@ -75,6 +75,33 @@ const nextConfig: NextConfig = {
   },
   async redirects() {
     return [
+      // Old WordPress-era addresses still linked from posts (site-wide link
+      // check, 2026-12-05). Each goes to the same post's current address.
+      ...[
+        [
+          "/ramprate-is-b-certified-corp-the-accolade-is-a-clear-sign-our-business-is-on-the-right-track",
+          "/blog/b-corp-certified",
+        ],
+        ["/flow/origin", "/flow/origin-story"],
+        [
+          "/if-cloud-is-mainstream-2",
+          "/blog/if-cloud-is-mainstream-2-existing-cloud",
+        ],
+        [
+          "/from-supply-chain-to-blockchain-heal-the-body-mind-and-earth",
+          "/blog/supply-chain-blockchain-heal",
+        ],
+        ["/tonys", "/blog/supply-chain-blockchain-heal"],
+        [
+          "/the-ball-and-blockchain-obstacles-to-a-world-changing-trajectory",
+          "/thinking/ball-and-blockchain",
+        ],
+        ["/ramprate", "/"],
+      ].map(([source, destination]) => ({
+        source,
+        destination,
+        permanent: true,
+      })),
       {
         source: "/bio",
         destination: "/biochain",
