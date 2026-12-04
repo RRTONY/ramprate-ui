@@ -391,7 +391,7 @@ export default function HowWeWorkTabs() {
               psychedelics, natural wellness, and healthcare infrastructure -
               with an LP position in{" "}
               <a
-                href="https://wavemakerhealthandwellness.com"
+                href="https://wavemaker360.com"
                 target="_blank"
                 rel="noreferrer"
                 className="font-semibold hover:opacity-80 transition-opacity text-amber"
