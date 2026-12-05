@@ -14,6 +14,7 @@ import artifact from "./artifact";
 import kumbayaSubmission from "./kumbayaSubmission";
 import reportRun from "./reportRun";
 import adminChange from "./adminChange";
+import catoPortalItem from "./catoPortalItem";
 
 export const schemaTypes = [
   siteSettings,
@@ -32,4 +33,5 @@ export const schemaTypes = [
   kumbayaSubmission,
   reportRun,
   adminChange,
+  catoPortalItem,
 ];
