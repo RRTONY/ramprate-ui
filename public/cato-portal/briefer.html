@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="robots" content="noindex,nofollow" />
+    <title>Briefer</title>
+    <link rel="stylesheet" href="/cato-portal/portal.css" />
+    <style>
+      html,
+      body {
+        height: 100%;
+      }
+      body {
+        max-width: none;
+        padding: 0;
+        display: flex;
+        flex-direction: column;
+      }
+      .sub {
+        margin: 0;
+        padding: 6px 20px 0;
+      }
+      iframe {
+        flex: 1;
+        width: 100%;
+        border: 0;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="sub" id="tabs"></div>
+    <iframe id="fr" title="Briefer"></iframe>
+    <script>
+      var T = [
+        ["Staging", "staging"],
+        ["Live", "live"],
+      ];
+      var tabs = document.getElementById("tabs");
+      T.forEach(function (t, n) {
+        var b = document.createElement("button");
+        b.textContent = t[0];
+        b.onclick = function () {
+          Array.prototype.forEach.call(tabs.children, function (x) {
+            x.className = "";
+          });
+          b.className = "on";
+          document.getElementById("fr").src =
+            "/cato-portal/briefer-frame.html?v=" + t[1];
+        };
+        tabs.appendChild(b);
+        if (n === 0) b.onclick();
+      });
+    </script>
+  </body>
+</html>
