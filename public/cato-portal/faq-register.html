@@ -1,0 +1,879 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="robots" content="noindex,nofollow" />
+    <title>Cato Master FAQ: Internal Source Register</title>
+    <link rel="stylesheet" href="/cato-portal/portal.css" />
+  </head>
+  <body>
+    <div id="logos"></div>
+    <h1>Cato Master FAQ: Internal Source Register</h1>
+    <p class="mono">
+      Internal working draft, as of 4 Dec 2026. Alex Veytsel. For RampRate and
+      Cato only, not for lenders or other third parties. Read only.
+    </p>
+    <h2>TL;DR: what needs doing</h2>
+    <ol>
+      <li>
+        <p>
+          Get updated info from Colin to improve our understanding of the deal
+          and publish final external FAQ
+        </p>
+      </li>
+      <li>
+        <p>
+          Message discipline - NVIDIA-backed is fine; NVIDIA backstop is
+          unsupported. It comes from Tony's 2 Nov note alone, so this is for us
+          to correct, not Cato
+        </p>
+      </li>
+      <li>
+        <p>
+          Message discipline for both us and Cato: stop describing the 19.44%
+          GMI prepayment as a "deposit" or "first-loss cushion"; the contract
+          calls it an amortizing advance payment, refundable if delivery slips
+          past the long-stop date (Q8).
+        </p>
+      </li>
+    </ol>
+    <h2>How to read this register</h2>
+    <p>
+      Each entry shows who asked, their words where we have them, our current
+      answer, where the answer came from, and how far it can be trusted. Sources
+      link to the Fireflies moment, Gmail thread or Slack message so each quote
+      can be checked.
+    </p>
+    <p>
+      <strong>Certainty rating.</strong> A: executed document or data room
+      record. B: management-reported and consistent across two or more sources.
+      C: single source, or sources conflict. D: assumption, illustration or
+      unknown.
+    </p>
+    <p>
+      <strong>Publish call.</strong> Publish: safe as written. Publish with
+      wording: safe if phrased as in the External FAQ. Verify first: hold until
+      Cato confirms. Do not publish: internal context only.
+    </p>
+    <p>
+      <strong>External ref.</strong> The matching section number in the public
+      Lender FAQ (for example 3.2). Q numbers in this register are its own and
+      differ from the Item numbers in the Clarification List.
+    </p>
+    <p>
+      The Point72 call on 1 Dec was Zoom-only with no notetaker, so those
+      questions come from Alex's same-day summary in the ext-cato Slack channel
+      rather than a transcript. Cristina Ventura's 23 Nov call produced no
+      lender questions (it covered how a list owner is compensated), and George
+      Rockett, Exurgy and DecentraNet calls were not mined for questions.
+    </p>
+    <h2>Part 1. Question register</h2>
+    <h3>A. The deal and the capital stack</h3>
+    <h4>Q1. What is the ask, and how much is already funded?</h4>
+    <p>
+      <strong>Asked by:</strong> Alexander Simpson, Paragon, 30 Nov: "Are you
+      looking for debt or what are you looking for? Exactly?" and "Just
+      something for X amount. This is a collateral, this is the payback." (<a
+        href="https://app.fireflies.ai/view/01M8Q3DY2CB2VYM614EZKXE9B1?t=569"
+        target="_blank"
+        rel="noopener"
+        >Fireflies 9:29, 10:58</a
+      >). Same ask from Gary Silverman before introducing lenders.
+    </p>
+    <p>
+      <strong>Answer now:</strong> Cato is seeking equipment debt for B300
+      servers already under contract: about $9M to $10M for the next deployment,
+      a takeout for the temporary bridges, and a scalable facility up to $200M
+      drawn against approved orders (Alex to Simpson: "anywhere from like 10
+      million to 200 million depending on the timing"). Roughly $4M of the first
+      deployment was covered by supplier credit at no fee (Dean, Nov 24 weekly;
+      Colin).
+    </p>
+    <p>
+      <strong>Sources:</strong>
+      <a
+        href="https://app.fireflies.ai/view/01M8FWD47TX1RNRZ5Z8NF3REX3?t=269"
+        target="_blank"
+        rel="noopener"
+        >Weekly review 30 Nov, 4:29 to 7:09</a
+      >;
+      <a
+        href="https://mail.google.com/mail/u/0/#all/1a20edf8f49d958b"
+        target="_blank"
+        rel="noopener"
+        >Colin, 25 Nov email</a
+      >;
+      <a
+        href="https://ramprate.slack.com/archives/C0C2LKK0Y1L/p1796187436859569"
+        target="_blank"
+        rel="noopener"
+        >Colin, 1 Dec Slack</a
+      >.
+    </p>
+    <p>
+      <strong>Certainty:</strong> C. Amounts differ by source ($3M, $3.6M, $9M
+      to $10M, "$12+ million we are bridge financing").
+      <strong>Publish:</strong> Publish with wording (ranges, no "closed").
+      <strong>External:</strong> 2.1
+    </p>
+    <h4>
+      Q2. Why a credit line for several deals instead of one loan against one
+      offtaker?
+    </h4>
+    <p>
+      <strong>Asked by:</strong> Point72 (Alex Greeley, Todd Hirsch, Jack
+      Aroesty), 1 Dec. Alex's note: "they find the mechanism of a credit line
+      for multiple deals unusual. They prefer a single offtaker to do due
+      diligence once." Star Mountain declined on 1 Dec for three reasons per
+      Tony: too much data center exposure, "a delayed draw that they can only
+      include next to a term loan funded at close," and collateral "that looked
+      like equipment finance instead of cash flow lending." Todd Hirsch's stated
+      preference, from Darryl's brief: "shorter duration, amortizing, senior
+      secured."
+    </p>
+    <p>
+      <strong>Answer now:</strong> Colin (1 Dec): some funders are open to a
+      credit line, Cato "could agree to limit the number of offtakers," and
+      otherwise would consider "a standard loan arrangement term sheet." Tony's
+      2 Dec draft statement proposes a funded term loan first, sized to the
+      servers under contract, with a line for later orders second. Cato has not
+      confirmed the amount or schedule.
+    </p>
+    <p>
+      <strong>Sources:</strong>
+      <a
+        href="https://ramprate.slack.com/archives/C0C2LKK0Y1L/p1796162361316519"
+        target="_blank"
+        rel="noopener"
+        >Alex, ext-cato 1 Dec</a
+      >;
+      <a
+        href="https://ramprate.slack.com/archives/C0C2LKK0Y1L/p1796187436859569"
+        target="_blank"
+        rel="noopener"
+        >Colin reply</a
+      >;
+      <a
+        href="https://ramprate.slack.com/archives/C0C2LKK0Y1L/p1796228664795879"
+        target="_blank"
+        rel="noopener"
+        >Tony, Star Mountain statement, 2 Dec</a
+      >;
+      <a
+        href="https://ramprate.slack.com/archives/C0ATVM60CAK/p1796138052710319"
+        target="_blank"
+        rel="noopener"
+        >Darryl, Point72 brief</a
+      >.
+    </p>
+    <p>
+      <strong>Certainty:</strong> C. <strong>Publish:</strong> Verify first.
+      <strong>External:</strong> 2.2
+    </p>
+    <h4>Q3. Is the bridge closed? What is its tenor and how is it repaid?</h4>
+    <p>
+      <strong>Asked by:</strong> Gary Silverman (via Alex, 24 Nov: Gary worried
+      $3.6M "in a week or two is too fast"); Dean ("I don't know who Gary is or
+      where 'the bridge is closed' came from"); Darryl's 30 Nov summary
+      ("nothing I found confirms a close").
+    </p>
+    <p>
+      <strong>Answer now:</strong> Colin, 25 Nov: two tranches, $3.6M for
+      Tinfoil servers and $9.7M for GMI, four-month terms extendable for a fee,
+      closing the $3.6M on 26 Nov and the $9.7M on 7 Dec. Alex's 3 Dec brief
+      edit already moved $3.6M to "closed" and $9.7M to "pending by Dec 7" on
+      the strength of that plan. Tony's rule (24 Nov): name the tranche and use
+      only the status Dean has confirmed.
+    </p>
+    <p>
+      <strong>Sources:</strong>
+      <a
+        href="https://mail.google.com/mail/u/0/#all/1a20edf8f49d958b"
+        target="_blank"
+        rel="noopener"
+        >Colin email 25 Nov</a
+      >;
+      <a
+        href="https://ramprate.slack.com/archives/C0C2LKK0Y1L/p1796283213546539"
+        target="_blank"
+        rel="noopener"
+        >Alex, ext-cato 3 Dec</a
+      >;
+      <a
+        href="https://ramprate.slack.com/archives/C0C26DRJEUX/p1796072774550929"
+        target="_blank"
+        rel="noopener"
+        >Darryl 30 Nov</a
+      >. No loan agreement is in the data room.
+    </p>
+    <p>
+      <strong>Certainty:</strong> C. <strong>Publish:</strong> Verify first. The
+      live brief now says "closed" without a Dean confirmation on file.
+      <strong>External:</strong> 2.1
+    </p>
+    <h4>Q4. What does "$200M" mean, and can a pooled facility reduce risk?</h4>
+    <p>
+      <strong>Asked by:</strong> Nikhil Kalghatgi, 24 Nov: "if you spend $200
+      million on new chips and then the projects for all those new chips go
+      away, can the lender get ... will Cato be able to pay back its lender
+      based upon selling new chips at used chip pricing?" (<a
+        href="https://app.fireflies.ai/view/01M84HB4NSREVTK83QJTAEMA5W?t=1496"
+        target="_blank"
+        rel="noopener"
+        >Fireflies 24:56</a
+      >). Houlihan Lokey saw $20M as small; Point72's range is $50M to $350M.
+    </p>
+    <p>
+      <strong>Answer now:</strong> A target facility drawn order by order
+      against approved customers, assets and borrowing-base tests; first draw
+      around 10% in 2026. Dean's illustration is ten $20M buckets, nine
+      contracted and one flexible. Pooling is a structure proposal, not a
+      cross-guarantee.
+    </p>
+    <p>
+      <strong>Sources:</strong>
+      <a
+        href="https://app.fireflies.ai/view/01M8FWD47TX1RNRZ5Z8NF3REX3?t=3106"
+        target="_blank"
+        rel="noopener"
+        >Nov 30 weekly, 51:46 to 1:14:08</a
+      >; Tony's
+      <a
+        href="https://mail.google.com/mail/u/0/#all/1a1fc1c9da005d77"
+        target="_blank"
+        rel="noopener"
+        >Nov 20 teaser email</a
+      >; Alex's Slack note "$200M was always a Phase 4 footnote."
+    </p>
+    <p>
+      <strong>Certainty:</strong> B for the target, D for pooling mechanics.
+      <strong>Publish:</strong> Publish with wording.
+      <strong>External:</strong> 2.3
+    </p>
+    <h4>Q5. How real is the pipeline beyond signed contracts?</h4>
+    <p>
+      <strong>Asked by:</strong> Nikhil ("are they pre selling?",
+      <a
+        href="https://app.fireflies.ai/view/01M84HB4NSREVTK83QJTAEMA5W?t=801"
+        target="_blank"
+        rel="noopener"
+        >13:21</a
+      >); Point72 (sweet spot); Houlihan.
+    </p>
+    <p>
+      <strong>Answer now:</strong> About $20.3M signed across GMI Cloud, Tinfoil
+      and Milestone with $2.2M prepaid (Darryl's 30 Nov tally). Data room
+      confirms GMI at $14,430,873.60 (signed 18 and 19 Oct), Tinfoil at
+      $1,930,003.20 and $3,775,910.40, and Milestone at $143,565 (two A100s, one
+      year). GMI plus Tinfoil is $20.14M, so "more than $20M" holds without
+      Milestone. Beyond that, the figures moved three times: "$54M deal, at
+      least 18 nodes ~$17M" (Colin, 30 Nov); "54 nodes ... $35 million funding
+      need and a TCV of $53.2 million" (Colin, 1 Dec); and "two more customers,
+      each wanting a minimum of 18 nodes (11 mil each)" (Colin, 25 Nov).
+      Unsigned pipeline of $85M cited on 24 Nov.
+    </p>
+    <p>
+      <strong>Certainty:</strong> A for GMI and Tinfoil, C for everything
+      unsigned. <strong>Publish:</strong> Publish signed totals only; pipeline
+      Verify first. <strong>External:</strong> 3.1
+    </p>
+    <h4>Q6. Is equity part of this (SAFE terms, equity kicker)?</h4>
+    <p>
+      <strong>Asked by:</strong> Roman Pacewicz, 24 Nov: "What's the discount on
+      the SAFE?" (<a
+        href="https://app.fireflies.ai/view/01M87159QJV1F3T0V0NM6D0E2A?t=2224"
+        target="_blank"
+        rel="noopener"
+        >Fireflies 37:04</a
+      >). Mitchell Brady, CIV: "we can make a little chip of equity that goes
+      with it ... the little warrant" (<a
+        href="https://mail.google.com/mail/u/0/#all/1a1fc1c9da005d77"
+        target="_blank"
+        rel="noopener"
+        >emails</a
+      >).
+    </p>
+    <p>
+      <strong>Answer now:</strong> Parallel $10M corporate SAFE at $25M cap and
+      20% discount (Alex, 25 Nov; Colin: "mostly right on"). The investor deck
+      in the project says "Discount Rate 80%", "$6.5M committed" and a $4.5M
+      raise on another slide. Tony told lenders early funders "can negotiate
+      equity kickers, warrants or fees"; no Cato statement authorizes that.
+      Colin wants to avoid overselling the SAFE.
+    </p>
+    <p>
+      <strong>Certainty:</strong> B on terms, D on kicker.
+      <strong>Publish:</strong> SAFE Verify first; kicker Do not publish.
+      <strong>External:</strong> 2.4
+    </p>
+    <h3>B. Customers and contracts</h3>
+    <h4>Q7. Who are the customers, and is any of them investment grade?</h4>
+    <p>
+      <strong>Asked by:</strong> Nikhil, 24 Nov: "Is there an investment grade
+      counterparty in any of the deals?" (<a
+        href="https://app.fireflies.ai/view/01M84HB4NSREVTK83QJTAEMA5W?t=718"
+        target="_blank"
+        rel="noopener"
+        >11:58</a
+      >). Roman: "who's the off taker?" (<a
+        href="https://app.fireflies.ai/view/01M87159QJV1F3T0V0NM6D0E2A?t=1985"
+        target="_blank"
+        rel="noopener"
+        >33:05</a
+      >). Mitchell Brady raised sub-megawatt credit.
+    </p>
+    <p>
+      <strong>Answer now:</strong> None is investment grade. Alex's answer: "The
+      best they have is somebody that's Nvidia backed." GMI Cloud (16 B300
+      servers, $4.29 per GPU-hour, 36 months), Tinfoil ($4.49), Hyperbolic and
+      Andromeda in negotiation. Tony's 2 Nov internal note calls GMI "NVIDIA
+      backstopped"; no other source says so, and the executed GMI contract has
+      no NVIDIA guarantee, so the term is retired. Alex (3 Nov): GMI fine,
+      Hyperbolic and Tinfoil "questionable." Tony's 2 Nov model: Hyperbolic
+      without credit enhancement is "subprime risk dressed as a contract." GMI's
+      contract also forbids public statements about the relationship without
+      consent (Customer Agreement 5.4), so names stay out of the external
+      version.
+    </p>
+    <p>
+      <strong>Certainty:</strong> A on contract terms; C on NVIDIA's role.
+      <strong>Publish:</strong> Publish with wording (generic descriptions).
+      <strong>External:</strong> 3.2 and 3.3
+    </p>
+    <h4>
+      Q8. What protects the lender if a customer stops paying: prepayment,
+      deposit, guarantee, backstop, control of collections?
+    </h4>
+    <p>
+      <strong>Asked by:</strong> Tony's 24 Nov email relaying Nikhil: "Who owes
+      the customer payment, and what protection is in writing: deposit,
+      guarantee, third-party backstop or lender control over collections? What
+      capital is available to absorb the first loss?" Simpson: "like what is the
+      guarantee? What's the underlying assets and what's the amount?" (<a
+        href="https://app.fireflies.ai/view/01M8Q3DY2CB2VYM614EZKXE9B1?t=589"
+        target="_blank"
+        rel="noopener"
+        >9:49</a
+      >).
+    </p>
+    <p>
+      <strong>Answer now:</strong> Colin (25 Nov): "with the SPV, Cato Digital
+      itself serves as the guarantor. The deposit, the servers and the long
+      term, take or pay contract serve as collateral," plus a three-month SPV
+      reserve. The documents add precision. GMI's $2,886,174.72 prepayment
+      (about 19.44%) is an advance payment amortized over 36 months, not a
+      deposit; $1,443,087.36 was paid on execution (data room 5.2.2.3) and the
+      rest is due after acceptance; it is refundable if Cato misses RFS by the
+      30-day long-stop date after the 20 Dec target. Tinfoil's $734,204.80
+      deposit was paid in two halves (confirmations dated 11 and 21 Sep) and is
+      now spread across 36 months by addendum, leaving net cash of $84,491.82
+      per month on the four-server expansion. Because both prepayments amortize,
+      the cushion shrinks each month; at month six roughly one sixth is used.
+    </p>
+    <p>
+      <strong>Sources:</strong>
+      <a
+        href="https://mail.google.com/mail/u/0/#all/1a20f21dca0b2060"
+        target="_blank"
+        rel="noopener"
+        >Colin email</a
+      >; data room 5.2.2.2, 5.2.3.4, 5.2.3.6.
+    </p>
+    <p>
+      <strong>Certainty:</strong> A on prepayment mechanics, C on guarantee and
+      reserve (unexecuted, unfunded as far as we can see).
+      <strong>Publish:</strong> Publish with wording ("prepayment" not
+      "deposit"). <strong>External:</strong> 4.1 and 4.2
+    </p>
+    <h4>Q9. How concentrated is the customer base?</h4>
+    <p>
+      <strong>Asked by:</strong> Point72: "Concerned about customer
+      fragmentation" (mini-CRM) and the 1 Dec note preferring one offtaker.
+      Alex's warning on 30 Nov: many AI startups share one funding cycle.
+    </p>
+    <p>
+      <strong>Answer now:</strong> Most of the signed value sits with GMI (about
+      78% of the two contracts read). Cato's answer is diversification by
+      customer, sector and workload plus redeployment options. No concentration
+      limits are written down.
+    </p>
+    <p>
+      <strong>Certainty:</strong> C. <strong>Publish:</strong> Publish with
+      wording. <strong>External:</strong> 3.4
+    </p>
+    <h4>
+      Q10. How does Cato qualify customers and decide which orders to accept?
+    </h4>
+    <p>
+      <strong>Asked by:</strong> Tony and Dean in the 30 Nov weekly; Alex's 3
+      Nov advice that Cato is "essentially vouching for their creditworthiness
+      with future lenders."
+    </p>
+    <p>
+      <strong>Answer now:</strong> Cato is implementing a
+      financing-qualification process; quotes are contingent on financing;
+      Hyperbolic has submitted some financial statements; no credit files are in
+      the data room. A ten-item checklist exists in the control app.
+    </p>
+    <p>
+      <strong>Certainty:</strong> C. <strong>Publish:</strong> Publish with
+      wording. <strong>External:</strong> 3.5
+    </p>
+    <h4>
+      Q11. What do the contracts actually say? (anticipated; no lender has asked
+      yet)
+    </h4>
+    <p>
+      <strong>Answer now:</strong> GMI: take-or-pay for 36 months, fixed monthly
+      fee of $320,686.08 net of prepayment amortization, payment 30 days after
+      invoice, billing starts on acceptance, 99.95% availability commitment with
+      credits, customer may terminate an instance below 95% monthly
+      availability, Cato liability capped at one month's fees except refunds,
+      Delaware law and AAA arbitration. Two points cut against the lender story:
+      if GMI releases capacity Cato must re-market it and credit GMI with net
+      proceeds (3.2.1), and GMI may terminate if Cato becomes insolvent
+      (3.2.2.3(b)). Contracting party is Cato Digital, Inc., not the SPV; Cato
+      may assign to an affiliate only on conditions, and GMI may assign to a
+      financing party.
+    </p>
+    <p>
+      <strong>Sources:</strong> data room 5.2.2.2.
+      <strong>Certainty:</strong> A. <strong>Publish:</strong> Publish the
+      commercial terms only. <strong>External:</strong> 3.6
+    </p>
+    <h3>C. Collateral and economics</h3>
+    <h4>Q12. What are the unit economics and payback?</h4>
+    <p>
+      <strong>Asked by:</strong> Mitchell Brady's deck list (Tony, 19 Nov):
+      "Unit economics per B300 server: capex, rate, utilization, payback, and
+      margin after debt service." Nikhil on balance sheet and returns.
+    </p>
+    <p>
+      <strong>Answer now:</strong> Alex's pitch: buy a server for about $550K,
+      rent for about $300K a year on three-year take-or-pay, "Buy for a dollar,
+      rent for two." GMI works out to $901,930 of contract value per server.
+      Tony's 2 Nov model uses a $621K node and shows gross contract revenue of
+      1.45x to 1.59x cost. Four cost bases are in circulation ($550K, $582K
+      Supermicro offer, $621K, and Amaara's invoiced $560,145 before tax and
+      shipping, about $606K with 8.25% sales tax). The 9 Nov forecast (4.1.2)
+      models $600K a server, revenue of $26,000 a server per month (the GMI
+      contract implies $25,054 gross and $20,043 net of prepayment
+      amortization), 70% financing at 12.5% over 36 months, 60-month
+      depreciation and $2,250 a server per month for colo and power; no actual
+      per-node operating cost sits in the data room. Third-party diligence
+      guidance warns the same B300 has been quoted at $460K and $550K, so
+      lenders will test the purchase price.
+    </p>
+    <p>
+      <strong>Certainty:</strong> C. <strong>Publish:</strong> Publish revenue
+      per server; margin Verify first. <strong>External:</strong> 3.7
+    </p>
+    <h4>
+      Q13. What is the collateral, the advance rate and the price of the money?
+    </h4>
+    <p><strong>Asked by:</strong> Simpson (above); Dean's 12 Nov-era deck.</p>
+    <p>
+      <strong>Answer now:</strong> Serialized servers and assigned receivables
+      in a Cato-owned SPV. Terms are not set: deck slide 13 assumes 75% LTV at
+      12.5%, slide 14 says 80%+ and under 10%, and the 9 Nov forecast models 70%
+      at 12.5% (15% on its first $8.4M loan) over 36 months. Tony's internal
+      market note (not for lenders) expects SOFR plus 2.25% to 3.0% for
+      investment-grade-backed paper and 9% to 10% fixed for unrated.
+    </p>
+    <p>
+      <strong>Certainty:</strong> D. <strong>Publish:</strong> Do not publish
+      rates. <strong>External:</strong> 2.2
+    </p>
+    <h4>Q14. Can the lender recover its money at used-GPU prices?</h4>
+    <p>
+      <strong>Asked by:</strong> Nikhil (Q4 quote). Tony's 24 Nov email also
+      asked for "a dated bid or an actual redeployment example."
+    </p>
+    <p>
+      <strong>Answer now:</strong> Dean: "the servers can be resold to pay the
+      debt while we pursue the customer take or pay settlement." Evidence
+      offered: Cato runs 10-year-old V100 systems profitably. No dated dealer
+      bid exists. Tony's 2 Dec open question 5: data from the older fleet is
+      needed before the "depreciate over three, earn for ten" claim goes in
+      writing. Industry coverage calls residual-value data thin because the
+      cycle is only three years old.
+    </p>
+    <p>
+      <strong>Certainty:</strong> D. <strong>Publish:</strong> Publish with
+      wording; no numbers. <strong>External:</strong> 4.6
+    </p>
+    <h4>Q15. Why several hardware suppliers, and is there vendor financing?</h4>
+    <p>
+      <strong>Asked by:</strong> Point72: "unusual to have 4 hardware
+      suppliers." Roman: "Or is there any kind of vendor financing or chip
+      financing?" (<a
+        href="https://app.fireflies.ai/view/01M87159QJV1F3T0V0NM6D0E2A?t=1171"
+        target="_blank"
+        rel="noopener"
+        >19:31</a
+      >).
+    </p>
+    <p>
+      <strong>Answer now:</strong> Colin (1 Dec): "pretty much exclusively going
+      with Amaara/Aivres ... We may do one other," and old quotes in the data
+      room "should be removed." Alex's Slack on 2 Dec still refers to a 4 to 5
+      supplier pool. Amaara shipped the Tinfoil order on its own credit at no
+      fee (Colin, 12 Nov).
+    </p>
+    <p>
+      <strong>Certainty:</strong> B. <strong>Publish:</strong> Publish with
+      wording. <strong>External:</strong> 5.3
+    </p>
+    <h3>D. If something goes wrong</h3>
+    <h4>Q16. What if one customer stops paying?</h4>
+    <p>
+      <strong>Asked by:</strong> Nikhil via Tony's 24 Nov email ("what would the
+      lender be owed at that point? Show us two paths"). Alexander Simpson will
+      ask the same (Tony, 2 Dec).
+    </p>
+    <p>
+      <strong>Answer now:</strong> Colin's Tinfoil example, month six: offer the
+      capacity to existing offtakers with a deposit on the new contract;
+      otherwise list on marketplace partners at roughly double the contract
+      rate; dealer sale last. Tinfoil pays about $150K a month; on-demand at 70%
+      utilization would yield $220K (Tony's draft notes 2 x $150K x 70% is
+      $210K, so the $10K gap needs reconciling). Both are gross. Dean: new
+      contract "at the same rate (or higher now) and/or ... on demand for
+      1.5-2x." Nikhil's chart of who is next in line and what liquidity backs it
+      "was not clear until I resent them" and has not been delivered (<a
+        href="https://app.fireflies.ai/view/01M8FWD47TX1RNRZ5Z8NF3REX3?t=3132"
+        target="_blank"
+        rel="noopener"
+        >weekly 52:12</a
+      >).
+    </p>
+    <p>
+      <strong>Certainty:</strong> C. <strong>Publish:</strong> Publish with
+      wording (process, no dollar claims). <strong>External:</strong> 4.3
+    </p>
+    <h4>Q17. What if Cato cannot operate?</h4>
+    <p>
+      <strong>Asked by:</strong> Nikhil via Tony: "who has the contractual right
+      to enter the facility, keep the servers running and collect the next
+      payment? Which consents are signed, and which would we still need?"
+    </p>
+    <p>
+      <strong>Answer now:</strong> Colin: "step in rights rest with the lender
+      ... The offtakers have to agree to this for us to get any loans." No
+      consent, direct agreement or landlord waiver is in the data room. The GMI
+      contract has no step-in language, gives GMI an insolvency termination
+      right, and says GMI has no physical access or property interest in the
+      servers (Service Terms 5.3).
+    </p>
+    <p>
+      <strong>Certainty:</strong> D. <strong>Publish:</strong> Publish with
+      wording ("structured to provide"). <strong>External:</strong> 4.4
+    </p>
+    <h4>Q18. What if several customers fail together?</h4>
+    <p>
+      <strong>Asked by:</strong> Nikhil's $200M stress test; Alex's 30 Nov
+      warning in the weekly; Mitchell Brady on bubbles.
+    </p>
+    <p>
+      <strong>Answer now:</strong> Alex to Nikhil: if the whole market
+      collapses, "Cato is going to be better positioned to go and sell that to
+      enterprise, to these spot markets." Tony's draft proposes stress runs of
+      10%, 20% and 40% simultaneous default, 25% to 70% resale haircuts, trapped
+      cash and draw stops. These are proposals, not executed covenants.
+    </p>
+    <p>
+      <strong>Certainty:</strong> D. <strong>Publish:</strong> Publish with
+      wording. <strong>External:</strong> 4.5
+    </p>
+    <h4>Q19. Who absorbs the first loss, and what reserve exists?</h4>
+    <p>
+      <strong>Answer now:</strong> Colin: SPV "will be building and maintaining
+      a 3 month reserve." Reserve size, funding source and timing are not
+      documented. Tony's illustration assumes a $300K reserve on a $3M loan; it
+      is not Tinfoil's actual loan.
+    </p>
+    <p>
+      <strong>Certainty:</strong> D. <strong>Publish:</strong> Verify first.
+      <strong>External:</strong> 4.4 (the reserve is no longer in the public
+      FAQ)
+    </p>
+    <h3>E. Operations and track record</h3>
+    <h4>
+      Q20. Where are the servers, how is power secured, and what does
+      co-location cost?
+    </h4>
+    <p>
+      <strong>Asked by:</strong> Point72 (first questions were about the co-lo;
+      they "want specifics"). Mitchell Brady: "talk to me about power supply"
+      (<a
+        href="https://app.fireflies.ai/view/01M7TXHAZMJV19DWY669K4S807?t=1207"
+        target="_blank"
+        rel="noopener"
+        >20:07</a
+      >). Roman: "Power off the grid or behind the meter?" (<a
+        href="https://app.fireflies.ai/view/01M87159QJV1F3T0V0NM6D0E2A?t=2543"
+        target="_blank"
+        rel="noopener"
+        >42:23</a
+      >).
+    </p>
+    <p>
+      <strong>Answer now:</strong> GMI and Tinfoil servers sit in the Aligned
+      Data Center in Plano, Texas, a Tier 3 facility (GMI contract, which also
+      bars relocation without consent); the next tranche goes to a new data
+      center near Chicago (Colin, 1 Dec). Cato leases existing metro capacity
+      (data room 5.3.x HiX and Evocative agreements). Tony's recap to CIV cites
+      5+5 year leases at about $300/kW; unverified. PO 1107 (20 servers, revised
+      2 Dec) now ships to HudsonIX at 60 Hudson St, New York, where its original
+      invoice said Plano and Colin's 1 Dec note says Chicago. PO 1109 (two
+      Quantum-X800 InfiniBand switches, $257,000) and PO 1110 (16 APC PDUs,
+      $77,175) ship to Plano.
+    </p>
+    <p>
+      <strong>Certainty:</strong> A for Plano, C for lease economics.
+      <strong>Publish:</strong> Publish Plano and Tier 3; leases Verify first.
+      <strong>External:</strong> 5.1
+    </p>
+    <h4>Q21. How is Cato different from Nscale or Fluidstack?</h4>
+    <p>
+      <strong>Asked by:</strong> Nikhil: "What is the difference between this
+      and a fluid stack or N scale?" (<a
+        href="https://app.fireflies.ai/view/01M84HB4NSREVTK83QJTAEMA5W?t=1407"
+        target="_blank"
+        rel="noopener"
+        >23:27</a
+      >).
+    </p>
+    <p>
+      <strong>Answer now:</strong> Dean (24 Nov): "a small Nscale without the
+      massive data center capex build costs"; air-cooled GPUs in existing metro
+      capacity, faster to market, smaller inference and agentic clusters.
+      Nikhil's own warning: neocloud contracts are tightening so a neocloud
+      failure cannot kill a project.
+    </p>
+    <p>
+      <strong>Certainty:</strong> B. <strong>Publish:</strong> Publish.
+      <strong>External:</strong> 5.2
+    </p>
+    <h4>Q22. What is the track record on new equipment?</h4>
+    <p>
+      <strong>Asked by:</strong> Nikhil: "Is there a track record of them buying
+      these GPUs and getting paid and paying down?" (<a
+        href="https://app.fireflies.ai/view/01M84HB4NSREVTK83QJTAEMA5W?t=765"
+        target="_blank"
+        rel="noopener"
+        >12:45</a
+      >). Tony then: "they're in installation on their first $20 million deal."
+    </p>
+    <p>
+      <strong>Answer now:</strong> Three years of second-life V100 and A100
+      hosting; the B300 deployments are the first on new hardware. GMI target
+      handover is 20 Dec; Tinfoil handover was scheduled for the week of 20 Nov.
+      Deck claim: "10x increase in ARR achieved in six weeks (10/20/2026)." No
+      acceptance certificates or collections history on B300s are on file.
+    </p>
+    <p>
+      <strong>Certainty:</strong> C. <strong>Publish:</strong> Publish with
+      wording. <strong>External:</strong> 5.4
+    </p>
+    <h4>Q23. What utilization and uptime has Cato achieved?</h4>
+    <p>
+      <strong>Asked by:</strong> Mitchell Brady's open issue "validating
+      utilization claims" (Fireflies summary). Dean: "I'm at 90% utilization."
+    </p>
+    <p>
+      <strong>Certainty:</strong> C; no utilization report in the data room.
+      <strong>Publish:</strong> Verify first. <strong>External:</strong> 5.5
+    </p>
+    <h3>F. The company</h3>
+    <h4>Q24. What has Cato been doing for 13 years, and why no profit?</h4>
+    <p>
+      <strong>Asked by:</strong> Colin, 17 Nov, passing on repeated feedback:
+      "One question that keeps coming up is what has Cato been doing for 13
+      years and why haven't you made a profit?" (<a
+        href="https://ramprate.slack.com/archives/C0C2LKK0Y1L/p1794929927645709"
+        target="_blank"
+        rel="noopener"
+        >ext-cato</a
+      >).
+    </p>
+    <p>
+      <strong>Answer now:</strong> Founded as Virtual Power Systems; about ten
+      years building patented software to use stranded data center power; three
+      years running GPU servers in that space; now moving to first-life B300s.
+      Data room holds tax returns for 2022 to 2024 (2022 filed as "formerly
+      VPS") and a 2025 extension. Alex to Nikhil: "a little bit underwater in
+      terms of profitability, but they've been steady."
+    </p>
+    <p>
+      <strong>Certainty:</strong> B. <strong>Publish:</strong> Publish with
+      wording. <strong>External:</strong> 1.1
+    </p>
+    <h4>Q25. What is Cato's balance sheet, and what other debt exists?</h4>
+    <p>
+      <strong>Asked by:</strong> Nikhil: "How much balance sheet capital do they
+      have?" (<a
+        href="https://app.fireflies.ai/view/01M84HB4NSREVTK83QJTAEMA5W?t=921"
+        target="_blank"
+        rel="noopener"
+        >15:21</a
+      >).
+    </p>
+    <p>
+      <strong>Answer now:</strong> Data room debt schedule (30 Sep) lists three
+      5% promissory notes to Jason Subotky and a family trust: $500K due 24 Jun
+      2027, $750K and $250K due 17 Aug 2027, $1,575,000 payoff including
+      interest. It predates the bridges. The three notes (4.7.1 to 4.7.3 in the
+      room) confirm those terms: unsecured, prepayable without penalty, defaults
+      limited to nonpayment and insolvency, no subordination or cross-default
+      language. The $250K note is to Jason Subotky personally and the other two
+      to the trust, and the room copies show blank signature lines. The 30 Sep
+      management model (4.1.2, 9 Nov) shows cash of $847K, notes payable of
+      $1.5M, SAFEs of $5.55M carried as liabilities, customer prepayments of
+      $742K, fixed assets of $2.07M and equity of negative $4.6M. Its year-end
+      cash of $4.8M assumes a $4.5M SAFE raise on 1 Nov; the deck shows $2.58M.
+      The August 2026 financial statements (4.1.1) remain an unread scan, and
+      the September bank statement (4.5.4) shows an ending balance of
+      $843,581.69, within $4K of the model's cash.
+    </p>
+    <p>
+      <strong>Certainty:</strong> A for the notes, B for 30 Sep cash (ties to
+      the bank statement), C for the rest of the management model.
+      <strong>Publish:</strong> Verify first. <strong>External:</strong> 1.3
+    </p>
+    <h4>Q26. Is Cato a fund or an operator, and who borrows?</h4>
+    <p>
+      <strong>Asked by:</strong> Nikhil: "Are you trying to raise a fund?" (<a
+        href="https://app.fireflies.ai/view/01M84HB4NSREVTK83QJTAEMA5W?t=650"
+        target="_blank"
+        rel="noopener"
+        >10:50</a
+      >) and "is the company managing these projects?"
+    </p>
+    <p>
+      <strong>Answer now:</strong> Cato operates; it buys servers, hosts them
+      and sets up SPVs insulated from existing operations; collateral is the
+      servers and customer receivables (Alex,
+      <a
+        href="https://app.fireflies.ai/view/01M84HB4NSREVTK83QJTAEMA5W?t=681"
+        target="_blank"
+        rel="noopener"
+        >11:21</a
+      >).
+    </p>
+    <p>
+      <strong>Certainty:</strong> B. <strong>Publish:</strong> Publish.
+      <strong>External:</strong> 2.5
+    </p>
+    <h3>G. Process</h3>
+    <h4>Q27. What can a lender see, and what happens next?</h4>
+    <p>
+      <strong>Asked by:</strong> Point72 ("The main questions were to see the
+      data room"); Simpson asked for a deal sheet; Nikhil for a diagram of cash
+      flow in a crisis.
+    </p>
+    <p>
+      <strong>Answer now:</strong> Datasite data room exists. Point72's mutual
+      NDA was countersigned by Cato's side on 3 Dec and Dean's DocuSign is
+      pending; Breanne asked Point72 for its data room invitee list. The Simpson
+      deal sheet was due 1 Dec with no completion posted. The crisis cash-flow
+      diagram is overdue.
+    </p>
+    <p>
+      <strong>Certainty:</strong> B. <strong>Publish:</strong> Publish.
+      <strong>External:</strong> 6.1
+    </p>
+    <h4>Q28. What does the lender get beyond the loan?</h4>
+    <p>
+      <strong>Asked by:</strong> Mitchell Brady ("I just don't see it as GPU
+      financing"), Houlihan (strategic framing), Nikhil's "Sherpa" exchange.
+    </p>
+    <p>
+      <strong>Answer now:</strong> Access to iMasons (20,000 members, $1.5T of
+      infrastructure), Peter Gross as chairman, George Rockett's network,
+      redeployment know-how if a loan goes bad. Tony's rule: nothing offered as
+      payment for a loan, and fee items go through Josh.
+    </p>
+    <p>
+      <strong>Certainty:</strong> B. <strong>Publish:</strong> Publish with
+      wording. <strong>External:</strong> 1.2
+    </p>
+    <h2>Appendix A. Who asked what</h2>
+    <table>
+      <tr>
+        <th>Contact</th>
+        <th>Date and channel</th>
+        <th>Questions raised</th>
+      </tr>
+      <tr>
+        <td>Nikhil Kalghatgi (Teddy Capital)</td>
+        <td>24 Nov, Fireflies</td>
+        <td>Q4, Q5, Q7, Q14, Q16, Q17, Q18, Q19, Q21, Q22, Q25, Q26</td>
+      </tr>
+      <tr>
+        <td>Point72</td>
+        <td>1 Dec, Zoom (no recording); Alex's note</td>
+        <td>Q2, Q9, Q15, Q20, Q27</td>
+      </tr>
+      <tr>
+        <td>Star Mountain</td>
+        <td>1 to 2 Dec via Gary</td>
+        <td>Q2, Q13</td>
+      </tr>
+      <tr>
+        <td>Mitchell Brady and Jeff Rosenthal (CIV)</td>
+        <td>19 Nov call; 24 Nov email</td>
+        <td>Q6, Q12, Q20, Q23, Q28; passed on investing</td>
+      </tr>
+      <tr>
+        <td>Alexander Simpson (Paragon)</td>
+        <td>30 Nov, Fireflies</td>
+        <td>Q1, Q8, Q13, Q27</td>
+      </tr>
+      <tr>
+        <td>Houlihan Lokey (Mark Goldman)</td>
+        <td>24 Nov call, not recorded</td>
+        <td>Q4 (size), Q28</td>
+      </tr>
+      <tr>
+        <td>Roman Pacewicz</td>
+        <td>24 Nov, Fireflies</td>
+        <td>Q6, Q7, Q15, Q20</td>
+      </tr>
+      <tr>
+        <td>Gary Silverman</td>
+        <td>Slack and email, 24 Nov</td>
+        <td>Q3</td>
+      </tr>
+      <tr>
+        <td>Colin Murcray (relaying)</td>
+        <td>17 Nov Slack</td>
+        <td>Q24</td>
+      </tr>
+    </table>
+    <h2>Appendix B. Sources reviewed</h2>
+    <p>
+      Fireflies: Nov 30 weekly review (01M8FWD47TX1RNRZ5Z8NF3REX3), Nikhil
+      (01M84HB4NSREVTK83QJTAEMA5W), CIV (01M7TXHAZMJV19DWY669K4S807), Simpson
+      (01M8Q3DY2CB2VYM614EZKXE9B1), Roman (01M87159QJV1F3T0V0NM6D0E2A), Cristina
+      Ventura (01M7WZSFBPN6E11HE29E1NJ7T5). Gmail: Nikhil downside thread,
+      keep-the-door-open thread, CIV thread, Point72 thread. Slack: ext-cato and
+      int-cato, #main-admin-channel Point72 brief, #business-development recaps.
+      Data room: 5.2.2.2 GMI contract, 5.2.3.4 and 5.2.3.6 Tinfoil, the debt
+      schedule (now 4.6.1 in the room), investor deck. Read on 4 Dec: 4.1.2
+      forecast, the three promissory notes (4.7.1 to 4.7.3), bylaws (5.1.1) and
+      D&amp;O quote (5.1.8) by OCR, Amaara POs 1103, 1105 and 1107 with
+      INV-011107, INV-011159, INV-011160 and the 30 Oct deposit wire, POs 1109
+      and 1110. Tony's financing FAQ draft (30 Nov) and the Cato financing
+      control app match each other and were treated as one source. Not reviewed:
+      Aug 2026 financial statements text, Hyperbolic contract, cap table
+      workbook, October and November bank statements, Houlihan and Point72 call
+      recordings (none exist), most of the 36-firm research list.
+    </p>
+    <script src="/cato-portal/common.js"></script>
+    <script>
+      document.getElementById("logos").appendChild(C.logos(true));
+    </script>
+  </body>
+</html>
