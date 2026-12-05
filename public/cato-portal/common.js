@@ -1,7 +1,18 @@
 /* Shared helpers for the Cato portal tabs. Loaded by every tab frame. */
 (function () {
-  var P =
-    window.parent && window.parent !== window ? window.parent.PORTAL : null;
+  var P = null;
+  var w = window;
+  while (w.parent && w.parent !== w) {
+    w = w.parent;
+    try {
+      if (w.PORTAL) {
+        P = w.PORTAL;
+        break;
+      }
+    } catch (e) {
+      break;
+    }
+  }
   var C = (window.C = { P: P, items: [], ready: false });
 
   C.user = function () {
@@ -99,8 +110,7 @@
         .reverse()
         .forEach(function (it) {
           any = true;
-          var t = C.el("span", "tg", C.tag(it.author, it.at));
-          box.appendChild(t);
+          box.appendChild(C.el("span", "tg", C.tag(it.author, it.at)));
           box.appendChild(document.createTextNode(" " + it.value + "\n\n"));
         });
       if (!e.replaced && base) {
@@ -189,11 +199,11 @@
     }
     var cur = C.latest(key);
     s.value = cur ? cur.value : def;
-    if (s.value !== (cur ? cur.value : def)) s.value = def;
     st.textContent = cur ? C.stampText(cur) : "";
     paint();
     s.onchange = function () {
       paint();
+      st.className = "stamp";
       st.textContent = "Saving...";
       C.save({ kind: "response", key: key, value: s.value })
         .then(function (it) {
@@ -201,8 +211,8 @@
           if (onchange) onchange(s.value);
         })
         .catch(function (er) {
-          st.textContent = er.message;
           st.className = "stamp err";
+          st.textContent = er.message;
         });
     };
     parent.appendChild(s);
@@ -212,8 +222,8 @@
 
   /* Short comment box that saves on Save and shows the latest value. */
   C.comment = function (parent, key, label) {
-    var w = C.el("div", "cm");
-    w.appendChild(C.el("label", null, label || "Comment"));
+    var w2 = C.el("div", "cm");
+    w2.appendChild(C.el("label", null, label || "Comment"));
     var ta = C.el("textarea");
     ta.style.minHeight = "56px";
     var cur = C.latest(key);
@@ -222,11 +232,11 @@
     var st = C.el("span", "stamp", cur ? C.stampText(cur) : "");
     go.onclick = function () {
       go.disabled = true;
+      st.className = "stamp";
       st.textContent = "Saving...";
       C.save({ kind: "response", key: key, value: ta.value })
         .then(function (it) {
           go.disabled = false;
-          st.className = "stamp";
           st.textContent = C.stampText(it);
         })
         .catch(function (er) {
@@ -235,11 +245,11 @@
           st.textContent = er.message;
         });
     };
-    w.appendChild(ta);
-    w.appendChild(go);
-    w.appendChild(st);
-    parent.appendChild(w);
-    return w;
+    w2.appendChild(ta);
+    w2.appendChild(go);
+    w2.appendChild(st);
+    parent.appendChild(w2);
+    return w2;
   };
 
   C.logos = function (both) {
