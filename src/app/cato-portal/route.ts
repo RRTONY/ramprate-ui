@@ -78,6 +78,7 @@ function login(name,pw,silent){
 $("go").onclick=function(){$("msg").textContent="";login($("nm").value,$("pw").value,false)};
 $("nm").onkeydown=$("pw").onkeydown=function(e){if(e.key==="Enter")$("go").click()};
 $("out").onclick=function(){try{localStorage.removeItem("cato_user");sessionStorage.removeItem("cato_pw")}catch(e){}P.user=null;P.password=null;$("nm").value="";ask()};
+window.onhashchange=function(){if(P.user)show((location.hash||"").replace("#","")||"agenda")};
 var saved=null;try{saved=localStorage.getItem("cato_user")}catch(e){}
 if(saved){login(saved,P.password,true).then(function(ok){if(!ok)ask()})}else{ask()}
 })();
