@@ -18,7 +18,7 @@
         flex-direction: column;
       }
       #top {
-        padding: 8px 20px;
+        padding: 10px 20px;
         border-bottom: 1px solid var(--rule);
         background: var(--paper);
         font-size: 13px;
@@ -28,16 +28,40 @@
         gap: 10px;
         align-items: center;
         flex-wrap: wrap;
-        margin: 2px 0;
+        margin: 4px 0;
       }
       #top input[type="text"] {
         flex: 1;
         min-width: 200px;
-        padding: 4px 8px;
+        padding: 6px 10px;
+        border-radius: 999px;
       }
       #top button {
-        padding: 3px 10px;
+        padding: 4px 12px;
         font-size: 12px;
+      }
+      #chg {
+        margin: 6px 0;
+        padding: 10px 14px;
+        background: var(--page);
+        border: 1px solid var(--rule);
+        border-radius: 12px;
+        font-size: 13px;
+      }
+      #chg .h {
+        font-family: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+        font-size: 11px;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+        color: var(--muted);
+        margin-bottom: 4px;
+      }
+      #chg ul {
+        margin: 4px 0 0;
+        padding-left: 20px;
+      }
+      #chg li {
+        margin: 3px 0;
       }
       #log {
         max-height: 110px;
@@ -57,16 +81,17 @@
         border: 0;
         background: var(--page);
       }
+      @media (max-width: 640px) {
+        #top {
+          padding: 8px 12px;
+        }
+      }
     </style>
   </head>
   <body>
     <div id="top">
-      <div class="r" id="pw">
-        <span><b>Staging password:</b> RRCato2026!</span
-        ><span class="stamp"
-          >Draft front page. Read only. Nothing here is directly editable.</span
-        >
-      </div>
+      <div class="r" id="pw"></div>
+      <div id="chg"></div>
       <div class="r">
         <input
           id="cm"
@@ -89,9 +114,39 @@
           : "staging";
       var LK = "brief:" + V + ":log",
         SK = "brief:" + V + ":signoff:";
+      var CHG = {
+        staging: {
+          h: "Changes in this staging version versus the last published version",
+          l: [
+            "12/5 - new photo for Tony on page 3",
+            "12/2 - new Page 1 summarizing strategic lender benefits in 5 areas (needs Cato / Tony approval as a major evolution)",
+          ],
+        },
+        live: {
+          h: "Changes in the live version versus the previous published version",
+          l: [
+            "12/1 - reshaped tranches on page 3 to $3.6M closed; $9.7M closing Dec 7; $10M pending next month based on Colin's comments in Slack",
+          ],
+        },
+      }[V];
+      var chg = document.getElementById("chg");
+      var hh = document.createElement("div");
+      hh.className = "h";
+      hh.textContent = CHG.h;
+      chg.appendChild(hh);
+      var ul = document.createElement("ul");
+      CHG.l.forEach(function (t) {
+        var li = document.createElement("li");
+        li.textContent = t;
+        ul.appendChild(li);
+      });
+      chg.appendChild(ul);
       if (V === "live") {
         document.getElementById("pw").innerHTML =
           '<span class="stamp">Live brief as published at ramprate.com/cato-brief-strategic. Read only.</span>';
+      } else {
+        document.getElementById("pw").innerHTML =
+          '<span><b>Staging password:</b> RRCato2026!</span><span class="stamp">Draft front page. Read only. Nothing here is directly editable.</span>';
       }
       document.getElementById("brief").src =
         V === "live"
