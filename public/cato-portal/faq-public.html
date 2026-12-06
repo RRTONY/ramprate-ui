@@ -9,36 +9,56 @@
     <style>
       .apr {
         display: flex;
-        gap: 12px;
+        gap: 12px 18px;
         align-items: center;
         flex-wrap: wrap;
-        background: var(--paper);
-        border: 1px solid var(--rule);
-        padding: 10px 14px;
-        margin: 12px 0;
+      }
+      .apr label.c {
+        display: flex;
+        gap: 6px;
+        align-items: center;
+        font-size: 14px;
       }
       .disc p {
         font-size: 13px;
         color: var(--muted);
       }
+      #logo .logos {
+        margin: 18px 0 8px;
+      }
     </style>
   </head>
   <body>
-    <div id="logos"></div>
+    <div class="note" id="intent">
+      <p>
+        We intend to have this FAQ as a companion to the briefer, describing the
+        specifics of the deal in more detail; while also leading with the
+        strategic value. Whereas the briefer is 75% marketing; 25% deal detail
+        to get to a second call; this is 10% marketing, 90% deal detail to get
+        people comfortable with the basics before they connect with you.
+      </p>
+      <p>
+        We intend the access control to be the same as the briefer - qualified
+        lenders and referral sources, non-public, password-protected. At your
+        option, we can also make this NDA-gated as part of your data room and
+        use it as an index to the data room; or make an expanded version.
+      </p>
+    </div>
     <div class="apr" id="apr">
-      <span>Draft for approval before publication with the briefer.</span>
-      <button id="ok" class="primary">Approve FAQ</button>
-      <span class="stamp" id="st"></span>
-      <span
-        >To suggest edits, use the
+      <span class="lab">Approval status</span>
+      <span id="sel"></span>
+      <label class="c"
+        ><input type="checkbox" id="ep" /> Edits pending in the
         <a
           href="https://docs.google.com/document/d/16oq2hYGEBaYbTt_lZINLezr_Qty-3SuSwdeSFzo71MQ/edit?tab=t.0#heading=h.imz77qmd89js"
           target="_blank"
           rel="noopener"
           >shared Google doc</a
-        >.</span
+        ></label
       >
+      <span class="stamp" id="eps"></span>
     </div>
+    <div id="logo"></div>
     <h1>Cato Digital: Lender FAQ</h1>
     <p>
       Answers to the questions lenders ask most about Cato's GPU equipment
@@ -327,32 +347,46 @@
     </div>
     <script src="/cato-portal/common.js"></script>
     <script>
-      document.getElementById("logos").appendChild(C.logos(false));
-      var K = "faq:public:approve";
-      function paint() {
-        var cur = C.latest(K),
-          st = document.getElementById("st"),
-          b = document.getElementById("ok");
-        if (cur && cur.value === "approved") {
-          st.textContent = "Approved by " + C.stampText(cur);
-          b.textContent = "Withdraw approval";
-        } else {
-          st.textContent = cur
-            ? "Approval withdrawn by " + C.stampText(cur)
-            : "Not yet approved";
-          b.textContent = "Approve FAQ";
-        }
+      var OPTS = [
+        "Approval pending",
+        "Approved for pre-NDA distribution",
+        "Approved only post-NDA",
+        "Approved subset for pre-NDA; full version post-NDA (see Google doc)",
+      ];
+      var TONES = {};
+      TONES[OPTS[0]] = "warn";
+      TONES[OPTS[1]] = "good";
+      TONES[OPTS[2]] = "info";
+      TONES[OPTS[3]] = "plum";
+      document.getElementById("logo").appendChild(C.logos(false));
+      function build() {
+        C.select(
+          document.getElementById("sel"),
+          "faq:public:approval",
+          OPTS,
+          OPTS[0],
+          TONES,
+        );
+        var EK = "faq:public:edits",
+          box = document.getElementById("ep"),
+          st = document.getElementById("eps");
+        var cur = C.latest(EK);
+        box.checked = cur ? cur.value === "1" : false;
+        st.textContent = cur ? C.stampText(cur) : "";
+        box.onchange = function () {
+          st.className = "stamp";
+          st.textContent = "Saving...";
+          C.save({ kind: "response", key: EK, value: box.checked ? "1" : "0" })
+            .then(function (it) {
+              st.textContent = C.stampText(it);
+            })
+            .catch(function (e) {
+              st.className = "stamp err";
+              st.textContent = e.message;
+            });
+        };
       }
-      document.getElementById("ok").onclick = function () {
-        var cur = C.latest(K),
-          next = cur && cur.value === "approved" ? "withdrawn" : "approved";
-        C.save({ kind: "response", key: K, value: next })
-          .then(paint)
-          .catch(function (e) {
-            document.getElementById("st").textContent = e.message;
-          });
-      };
-      C.load().then(paint);
+      C.load().then(build);
     </script>
   </body>
 </html>
