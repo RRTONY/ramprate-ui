@@ -23,121 +23,155 @@
       .other {
         margin-top: 6px;
       }
+      .chk li.done > div > span:first-child {
+        text-decoration: line-through;
+        color: #8a7f74;
+      }
+      .chk li.done {
+        opacity: 0.8;
+      }
+      .mv {
+        margin: 6px 0 10px;
+      }
     </style>
   </head>
   <body>
-    <div id="logos"></div>
     <h1>Cato Master FAQ: Clarification List for Cato</h1>
     <p class="mono">
       For Dean Nelson and Colin Murcray, prepared 4 Dec 2026. Internal to
       RampRate and Cato only. Not for lenders or other third parties.
     </p>
-    <div class="toc">
-      <span class="lab">Contents</span>
-      <ol>
-        <li><a href="#sec-tldr">TL;DR: what we need from you</a></li>
-        <li><a href="#sec-conflicts">Where sources conflict</a></li>
-        <li><a href="#sec-benchmark">Disclosure benchmark</a></li>
-        <li><a href="#sec-deck">Investor deck fixes flagged by Tony</a></li>
-        <li><a href="#sec-how">How to read this list</a></li>
-        <li>
-          <a href="#sec-b1">Bucket 1: important and unclear (Items 1 to 15)</a>
-        </li>
-        <li>
-          <a href="#sec-b2"
-            >Bucket 2: answer looks sound, approve together (Items 16 to 25)</a
-          >
-        </li>
-        <li><a href="#sec-b3">Bucket 3: lower priority (Items 26 to 32)</a></li>
-        <li>
-          <a href="#sec-appx">Appendix A: what lenders asked, by source</a>
-        </li>
-      </ol>
+    <div class="sub" id="st">
+      <button class="on" data-t="open">Open</button>
+      <button data-t="closed">Closed</button>
     </div>
 
-    <h2 id="sec-tldr">TL;DR: what we need from you</h2>
-    <ol class="chk" id="tldr" style="padding-left: 0"></ol>
+    <div id="closed" class="hide">
+      <div class="note">
+        As clarification tasks are completed, they will periodically be migrated
+        here
+      </div>
+      <ol class="chk" id="tldrc" style="padding-left: 0"></ol>
+    </div>
 
-    <h2 id="sec-conflicts">Where sources conflict</h2>
-    <p>
-      Each row shows the versions in circulation and how we will handle them
-      until they are resolved. Pick the version that is true, or choose Other
-      and write it in.
-    </p>
-    <div id="conf"></div>
+    <div id="open">
+      <div class="toc">
+        <span class="lab">Contents</span>
+        <ol>
+          <li><a href="#sec-tldr">TL;DR: what we need from you</a></li>
+          <li><a href="#sec-conflicts">Where sources conflict</a></li>
+          <li><a href="#sec-benchmark">Disclosure benchmark</a></li>
+          <li>
+            <a href="#sec-deck">Investor deck fixes flagged by Tony</a>
+          </li>
+          <li><a href="#sec-how">How to read this list</a></li>
+          <li>
+            <a href="#sec-b1"
+              >Bucket 1: important and unclear (Items 1 to 15)</a
+            >
+          </li>
+          <li>
+            <a href="#sec-b2"
+              >Bucket 2: answer looks sound, approve together (Items 16 to
+              25)</a
+            >
+          </li>
+          <li>
+            <a href="#sec-b3">Bucket 3: lower priority (Items 26 to 32)</a>
+          </li>
+          <li>
+            <a href="#sec-appx">Appendix A: what lenders asked, by source</a>
+          </li>
+        </ol>
+      </div>
 
-    <h2 id="sec-benchmark">
-      Disclosure benchmark: what lenders usually expect versus what is covered
-    </h2>
-    <p>
-      Public commentary on GPU financing points the same way. Lenders have
-      required an offtake contract or an investment-grade backstop before
-      funding (SemiAnalysis); the founding structure was take-or-pay cash flow
-      sized to fully amortize the loan before the chips age out (Wing VC); two
-      embedded assumptions, residual value and utilization, are both contested
-      (Quartz); weaker counterparties push more risk onto collateral; lenders
-      need clear rights over revenue accounts, collateral and material
-      contracts, with direct agreements, assignment and cure rights (BCLP); and
-      purchase price is not collateral value, so appraisals and witnessed
-      acceptance tests matter (American Compute).
-    </p>
-    <div id="bench"></div>
+      <h2 id="sec-tldr">TL;DR: what we need from you</h2>
+      <div class="mv">
+        <button id="mvb">Move completed tasks to closed tab</button>
+        <span class="stamp" id="mvs"></span>
+      </div>
+      <ol class="chk" id="tldr" style="padding-left: 0"></ol>
 
-    <h2 id="sec-deck">Investor deck fixes flagged by Tony on 19 Nov</h2>
-    <p>
-      Source: Tony's 19 Nov email to Dean after the CIV session, lightly
-      trimmed.
-    </p>
-    <div id="deck"></div>
-    <p>
-      The answer column shows what the public FAQ says today. Rows where we are
-      asking you to confirm will not be published until you reply.
-    </p>
+      <h2 id="sec-conflicts">Where sources conflict</h2>
+      <p>
+        Each row shows the versions in circulation and how we will handle them
+        until they are resolved. Pick the version that is true, or choose Other
+        and write it in.
+      </p>
+      <div id="conf"></div>
 
-    <h2 id="sec-how">How to read this list</h2>
-    <p>
-      <span class="lbl">Importance (1 to 5):</span> how often lenders raised it
-      and how material it is to a credit decision.
-      <span class="lbl">Reliability (A to D):</span> how well documents or
-      consistent statements support our current answer. A means executed
-      documents; D means assumption. In this document, Item N is a question on
-      this list and FAQ x.y is a section of the public Lender FAQ. A request to
-      add documents means the data room, except lender term sheets and offers,
-      which come to us directly.
-    </p>
+      <h2 id="sec-benchmark">
+        Disclosure benchmark: what lenders usually expect versus what is covered
+      </h2>
+      <p>
+        Public commentary on GPU financing points the same way. Lenders have
+        required an offtake contract or an investment-grade backstop before
+        funding (SemiAnalysis); the founding structure was take-or-pay cash flow
+        sized to fully amortize the loan before the chips age out (Wing VC); two
+        embedded assumptions, residual value and utilization, are both contested
+        (Quartz); weaker counterparties push more risk onto collateral; lenders
+        need clear rights over revenue accounts, collateral and material
+        contracts, with direct agreements, assignment and cure rights (BCLP);
+        and purchase price is not collateral value, so appraisals and witnessed
+        acceptance tests matter (American Compute).
+      </p>
+      <div id="bench"></div>
 
-    <h2 id="sec-b1">
-      Bucket 1. Important and unclear: please answer individually
-    </h2>
-    <div id="b1"></div>
+      <h2 id="sec-deck">Investor deck fixes flagged by Tony on 19 Nov</h2>
+      <p>
+        Source: Tony's 19 Nov email to Dean after the CIV session, lightly
+        trimmed.
+      </p>
+      <div id="deck"></div>
+      <p>
+        The answer column shows what the public FAQ says today. Rows where we
+        are asking you to confirm will not be published until you reply.
+      </p>
 
-    <h2 id="sec-b2">
-      Bucket 2. Important, answer looks sound: please scan and approve together
-    </h2>
-    <p>
-      Every row starts as Assumed. Change a row to Approved once you have
-      checked it, or to Edit required and say what to change.
-    </p>
-    <div id="b2"></div>
+      <h2 id="sec-how">How to read this list</h2>
+      <p>
+        <span class="lbl">Importance (1 to 5):</span> how often lenders raised
+        it and how material it is to a credit decision.
+        <span class="lbl">Reliability (A to D):</span> how well documents or
+        consistent statements support our current answer. A means executed
+        documents; D means assumption. In this document, Item N is a question on
+        this list and FAQ x.y is a section of the public Lender FAQ. A request
+        to add documents means the data room, except lender term sheets and
+        offers, which come to us directly.
+      </p>
 
-    <h2 id="sec-b3">
-      Bucket 3. Lower priority: omitted from the first published version
-    </h2>
-    <div id="b3"></div>
+      <h2 id="sec-b1">
+        Bucket 1. Important and unclear: please answer individually
+      </h2>
+      <div id="b1"></div>
 
-    <h2 id="sec-appx">Appendix A. What lenders asked, by source</h2>
-    <p>
-      Nikhil Kalghatgi (24 Nov): Items 1, 4, 7, 8 and 12. Point72 (1 Dec): Items
-      3, 6, 14 and 24. Star Mountain (1 to 2 Dec): Item 14. Alexander Simpson
-      (30 Nov): Items 1, 17 and 24. CIV (19 and 24 Nov): Items 9 and 20.
-      Houlihan Lokey: Items 14 and 21. RampRate holds the full quotes and
-      sources.
-    </p>
+      <h2 id="sec-b2">
+        Bucket 2. Important, answer looks sound: please scan and approve
+        together
+      </h2>
+      <p>
+        Every row starts as Assumed. Change a row to Approved once you have
+        checked it, or to Edit required and say what to change.
+      </p>
+      <div id="b2"></div>
+
+      <h2 id="sec-b3">
+        Bucket 3. Lower priority: omitted from the first published version
+      </h2>
+      <div id="b3"></div>
+
+      <h2 id="sec-appx">Appendix A. What lenders asked, by source</h2>
+      <p>
+        Nikhil Kalghatgi (24 Nov): Items 1, 4, 7, 8 and 12. Point72 (1 Dec):
+        Items 3, 6, 14 and 24. Star Mountain (1 to 2 Dec): Item 14. Alexander
+        Simpson (30 Nov): Items 1, 17 and 24. CIV (19 and 24 Nov): Items 9 and
+        20. Houlihan Lokey: Items 14 and 21. RampRate holds the full quotes and
+        sources.
+      </p>
+    </div>
 
     <script src="/cato-portal/common.js"></script>
     <script>
-      document.getElementById("logos").appendChild(C.logos(true));
-
       var TLDR = [
         [
           `Add to the data room:`,
@@ -710,20 +744,45 @@
         return td;
       }
 
+      function tab(which) {
+        var st = document.getElementById("st");
+        Array.prototype.forEach.call(st.children, function (b) {
+          b.className = b.getAttribute("data-t") === which ? "on" : "";
+        });
+        document
+          .getElementById("open")
+          .classList.toggle("hide", which !== "open");
+        document
+          .getElementById("closed")
+          .classList.toggle("hide", which !== "closed");
+      }
+      Array.prototype.forEach.call(
+        document.getElementById("st").children,
+        function (b) {
+          b.onclick = function () {
+            tab(b.getAttribute("data-t"));
+          };
+        },
+      );
+      if (location.hash === "#closed") tab("closed");
+
       function build() {
         /* TL;DR checklist */
         var ol = document.getElementById("tldr");
+        var cl = document.getElementById("tldrc");
         function chk(parent, key, text) {
           var li = E("li"),
             cb = E("input");
           cb.type = "checkbox";
           var cur = C.latest(key);
           cb.checked = !!(cur && cur.value === "1");
+          li.classList.toggle("done", cb.checked);
           var span = E("span");
           span.textContent = text;
           var st = E("span", "stamp", cur ? C.stampText(cur) : "");
           cb.onchange = function () {
             st.textContent = "Saving...";
+            li.classList.toggle("done", cb.checked);
             C.save({
               kind: "response",
               key: key,
@@ -735,6 +794,7 @@
               .catch(function (er) {
                 st.textContent = er.message;
                 cb.checked = !cb.checked;
+                li.classList.toggle("done", cb.checked);
               });
           };
           li.appendChild(cb);
@@ -745,8 +805,16 @@
           parent.appendChild(li);
           return w;
         }
+        function closedFlag(n) {
+          var c = C.latest("clar:tldr:" + n + ":closed");
+          return !!(c && c.value === "1");
+        }
         TLDR.forEach(function (t, n) {
-          var w = chk(ol, "clar:tldr:" + (n + 1), n + 1 + ". " + t[0]);
+          var w = chk(
+            closedFlag(n + 1) ? cl : ol,
+            "clar:tldr:" + (n + 1),
+            n + 1 + ". " + t[0],
+          );
           if (t[1]) {
             var sub = E("ul", "chk");
             t[1].forEach(function (x, m) {
@@ -759,6 +827,38 @@
             w.appendChild(sub);
           }
         });
+        document.getElementById("mvb").onclick = function () {
+          var btn = this,
+            ms = document.getElementById("mvs"),
+            jobs = [];
+          TLDR.forEach(function (t, n) {
+            var cur = C.latest("clar:tldr:" + (n + 1));
+            if (cur && cur.value === "1" && !closedFlag(n + 1))
+              jobs.push(
+                C.save({
+                  kind: "response",
+                  key: "clar:tldr:" + (n + 1) + ":closed",
+                  value: "1",
+                }),
+              );
+          });
+          if (!jobs.length) {
+            ms.textContent = "No completed tasks to move.";
+            return;
+          }
+          btn.disabled = true;
+          ms.textContent = "Moving...";
+          Promise.all(jobs)
+            .then(function () {
+              location.hash = "#closed";
+              location.reload();
+            })
+            .catch(function (er) {
+              btn.disabled = false;
+              ms.className = "stamp err";
+              ms.textContent = er.message;
+            });
+        };
 
         /* Conflicts */
         var cf = document.getElementById("conf");
