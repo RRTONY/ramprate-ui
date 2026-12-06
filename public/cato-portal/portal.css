@@ -393,15 +393,6 @@ details[open] > summary {
   .logos {
     display: none;
   }
-  table {
-    display: block;
-    overflow-x: auto;
-    -webkit-overflow-scrolling: touch;
-  }
-  th,
-  td {
-    min-width: 120px;
-  }
   .rec,
   .item,
   .note,
@@ -423,6 +414,56 @@ details[open] > summary {
   .filters select,
   .filters input {
     width: 100%;
+  }
+  /* Tables become stacked cards: one card per row, label above each value */
+  table {
+    display: block;
+    background: none;
+    border: 0;
+    box-shadow: none;
+    border-radius: 0;
+    margin: 6px 0;
+    overflow: visible;
+  }
+  tbody {
+    display: block;
+  }
+  tr {
+    display: block;
+    background: var(--paper);
+    border: 1px solid var(--rule);
+    border-radius: 12px;
+    box-shadow: var(--shadow);
+    padding: 8px 12px;
+    margin: 10px 0;
+  }
+  tr:has(> th) {
+    display: none;
+  }
+  td {
+    display: block;
+    border: 0;
+    padding: 5px 0;
+    min-width: 0;
+    font-size: 14px;
+    overflow-wrap: anywhere;
+  }
+  td[data-label]::before {
+    content: attr(data-label);
+    display: block;
+    font-family: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+    font-size: 10px;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 1px;
+  }
+  tr.tr-q {
+    margin-top: -6px;
+    background: var(--page);
+  }
+  td select {
+    max-width: 100%;
   }
 }
 @media print {
