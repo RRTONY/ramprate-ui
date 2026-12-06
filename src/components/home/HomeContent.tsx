@@ -551,9 +551,6 @@ export default function HomeContent() {
               <div className="flex items-start gap-4">
                 <DollarSign size={20} className="shrink-0 mt-0.5 text-rust" />
                 <div>
-                  <div className="font-display text-lg font-bold mb-1 text-ink">
-                    $15K-$50K/month
-                  </div>
                   <p className="font-body text-sm text-ink-mid">
                     Depending on scope. Equity-forward available.
                   </p>
