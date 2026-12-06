@@ -19,12 +19,17 @@
       }
       .sub {
         margin: 0;
-        padding: 6px 20px 0;
+        padding: 10px 20px 6px;
       }
       iframe {
         flex: 1;
         width: 100%;
         border: 0;
+      }
+      @media (max-width: 640px) {
+        .sub {
+          padding: 8px 12px 4px;
+        }
       }
     </style>
   </head>
@@ -34,7 +39,7 @@
     <script>
       var T = [
         ["Public FAQ", "faq-public.html"],
-        ["Internal Source Register", "faq-register.html"],
+        ["Internal Detail", "faq-detail.html"],
       ];
       var tabs = document.getElementById("tabs");
       T.forEach(function (t, n) {
