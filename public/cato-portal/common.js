@@ -266,4 +266,38 @@
     d.appendChild(b);
     return d;
   };
+
+  /* On phones, tables show as stacked cards. Each cell needs its column
+     name so it can be printed above the value. */
+  function labelCells() {
+    document.querySelectorAll("table").forEach(function (t) {
+      var heads = [];
+      var first = t.querySelector("tr");
+      if (first) {
+        first.querySelectorAll("th").forEach(function (h) {
+          heads.push(h.textContent);
+        });
+      }
+      if (!heads.length) return;
+      t.querySelectorAll("tr").forEach(function (tr) {
+        if (tr.querySelector("th")) return;
+        Array.prototype.forEach.call(tr.children, function (td, i) {
+          if (td.colSpan < 2 && heads[i] && !td.hasAttribute("data-label"))
+            td.setAttribute("data-label", heads[i]);
+        });
+      });
+    });
+  }
+  var pend = 0;
+  function sched() {
+    clearTimeout(pend);
+    pend = setTimeout(labelCells, 50);
+  }
+  document.addEventListener("DOMContentLoaded", function () {
+    sched();
+    new MutationObserver(sched).observe(document.body, {
+      childList: true,
+      subtree: true,
+    });
+  });
 })();
