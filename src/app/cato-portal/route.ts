@@ -8,25 +8,32 @@ const HTML = `<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
-<title>Cato Portal</title>
+<title>GPU Financing Portal</title>
 <link rel="stylesheet" href="/cato-portal/portal.css">
 <style>
 html,body{height:100%}
 body{max-width:none;padding:0;display:flex;flex-direction:column}
-header{display:flex;align-items:center;gap:18px;padding:10px 20px;border-bottom:1px solid var(--rule);background:var(--paper);flex-wrap:wrap}
-header .ttl{font-family:Fraunces,Georgia,serif;font-size:19px;font-weight:600}
-nav{display:flex;gap:2px;flex:1;flex-wrap:wrap}
-nav button{border:0;border-bottom:3px solid transparent;background:none;padding:8px 12px;font-weight:600;color:var(--muted)}
-nav button:hover{background:none;color:var(--ink)}
-nav button.on{color:var(--ink);border-bottom-color:var(--accent)}
-.who{font-size:13px;color:var(--muted)}
+header{display:flex;align-items:center;gap:8px 18px;padding:10px 20px;border-bottom:1px solid var(--rule);background:var(--paper);box-shadow:var(--shadow);flex-wrap:wrap;position:relative;z-index:2}
+header .ttl{font-family:Fraunces,Georgia,serif;font-size:19px;font-weight:600;white-space:nowrap}
+nav{display:flex;gap:4px;flex:1;flex-wrap:wrap}
+nav button{border:0;background:none;padding:7px 14px;font-weight:600;color:var(--muted)}
+nav button:hover{background:var(--t-neutral);color:var(--ink)}
+nav button.on{background:var(--ink);color:var(--paper)}
+.hl{display:flex;align-items:center;gap:14px}
+.hl img{height:30px;width:auto;display:block}
+.who{font-size:12px;color:var(--muted);display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.who button{padding:4px 10px;font-size:12px}
+#stage{flex:1;display:flex;justify-content:center;background:var(--page);min-height:0}
 #fr{flex:1;width:100%;border:0;background:var(--page)}
-#login{max-width:420px;margin:12vh auto;padding:28px;background:var(--paper);border:1px solid var(--rule)}
+#stage.m{padding:12px 0;background:var(--t-neutral)}
+#stage.m #fr{flex:none;width:390px;max-width:100%;border:1px solid var(--ink);border-radius:22px;box-shadow:var(--shadow)}
+#login{max-width:420px;margin:12vh auto;padding:28px;background:var(--paper);border:1px solid var(--rule);border-radius:var(--r);box-shadow:var(--shadow)}
 #login input{width:100%;margin:6px 0 12px}
 .hide{display:none!important}
+@media (max-width:760px){.hl{display:none}header{padding:8px 12px}#mob{display:none}}
 </style></head><body>
 <div id="login" class="hide">
-  <h1>Cato Portal</h1>
+  <h1>GPU Financing Portal</h1>
   <p>Please enter your first name to continue.</p>
   <label class="lab">First name</label>
   <input id="nm" type="text" autocomplete="given-name">
@@ -35,11 +42,12 @@ nav button.on{color:var(--ink);border-bottom-color:var(--accent)}
   <p id="msg" class="err"></p>
 </div>
 <header id="hd" class="hide">
-  <span class="ttl">Cato Portal</span>
+  <span class="ttl">GPU Financing Portal</span>
   <nav id="nav"></nav>
-  <span class="who"><span id="who"></span> <button id="out">Switch user</button></span>
+  <span class="hl"><img src="/cato-portal/ramprate-logo.png" alt="RampRate"><img src="/cato-portal/cato-logo.png" alt="Cato Digital"></span>
+  <span class="who"><span id="who"></span><button id="mob">Mobile view</button><button id="out">Switch user</button></span>
 </header>
-<iframe id="fr" class="hide" title="Portal"></iframe>
+<div id="stage" class="hide"><iframe id="fr" title="Portal"></iframe></div>
 <script>
 (function(){
 var TABS=[["agenda","Weekly agenda","agenda.html"],["crm","CRM","crm.html"],["clar","Clarifications","clar.html"],["faq","FAQ","faq.html"],["brief","Briefer","briefer.html"]];
@@ -52,18 +60,25 @@ function show(tab){
   $("fr").src="/cato-portal/"+t[2];
   try{history.replaceState(null,"","#"+t[0])}catch(e){}
 }
+function setMobile(on){
+  $("stage").className=on?"m":"";
+  $("mob").textContent=on?"Desktop view":"Mobile view";
+  try{localStorage.setItem("cato_mobile",on?"1":"")}catch(e){}
+}
 function enter(user){
   P.user=user;
   try{localStorage.setItem("cato_user",user)}catch(e){}
-  $("login").className="hide";$("hd").className="";$("fr").className="";
-  $("who").textContent="Signed in as "+user;
+  $("login").className="hide";$("hd").className="";$("stage").className="";
+  $("who").textContent=user;
   if(!$("nav").children.length){
     TABS.forEach(function(x){var b=document.createElement("button");b.textContent=x[1];b.setAttribute("data-t",x[0]);b.onclick=function(){show(x[0])};$("nav").appendChild(b)});
   }
+  var m=false;try{m=!!localStorage.getItem("cato_mobile")}catch(e){}
+  setMobile(m);
   show((location.hash||"").replace("#","")||"agenda");
 }
 function ask(){
-  $("hd").className="hide";$("fr").className="hide";$("login").className="";
+  $("hd").className="hide";$("stage").className="hide";$("login").className="";
   $("fr").removeAttribute("src");
   fetch("/api/cato-portal",{headers:P.password?{"x-portal-password":P.password}:{},cache:"no-store"}).then(function(r){if(r.status===401)$("pwrow").className="";});
 }
@@ -77,6 +92,7 @@ function login(name,pw,silent){
 }
 $("go").onclick=function(){$("msg").textContent="";login($("nm").value,$("pw").value,false)};
 $("nm").onkeydown=$("pw").onkeydown=function(e){if(e.key==="Enter")$("go").click()};
+$("mob").onclick=function(){setMobile($("stage").className!=="m")};
 $("out").onclick=function(){try{localStorage.removeItem("cato_user");sessionStorage.removeItem("cato_pw")}catch(e){}P.user=null;P.password=null;$("nm").value="";ask()};
 window.onhashchange=function(){if(P.user)show((location.hash||"").replace("#","")||"agenda")};
 var saved=null;try{saved=localStorage.getItem("cato_user")}catch(e){}
