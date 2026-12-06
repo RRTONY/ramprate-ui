@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="robots" content="noindex,nofollow" />
+    <title>Internal Detail</title>
+    <link rel="stylesheet" href="/cato-portal/portal.css" />
+    <style>
+      html,
+      body {
+        height: 100%;
+      }
+      body {
+        max-width: none;
+        padding: 0;
+      }
+      iframe {
+        width: 100%;
+        height: 100%;
+        border: 0;
+        background: var(--page);
+      }
+    </style>
+  </head>
+  <body>
+    <iframe id="fr" title="Internal Detail"></iframe>
+    <script src="/cato-portal/common.js"></script>
+    <script>
+      /* Shows the internal source register under its new name with a short
+         description. Gmail links only open for the mailbox owner, so they are
+         shown as plain text for everyone except Alex. */
+      var DESC =
+        "This is the internal detailed source doc that shows who's asking what questions, where we got the answers for the FAQ, and how certain we are of those answers. It is a purely internal working document for us and Cato to identify questions that are most frequent and those where our answer feels weak.";
+      var fr = document.getElementById("fr");
+      fr.onload = function () {
+        var d;
+        try {
+          d = fr.contentDocument;
+        } catch (e) {
+          return;
+        }
+        if (!d || !d.body) return;
+        d.querySelectorAll(".logos, #logos").forEach(function (n) {
+          n.remove();
+        });
+        var h = d.querySelector("h1");
+        if (h) h.textContent = "Internal Detail";
+        d.title = "Internal Detail";
+        var note = d.createElement("div");
+        note.className = "note";
+        note.textContent = DESC;
+        var anchor = h ? h.nextSibling : d.body.firstChild;
+        d.body.insertBefore(note, anchor);
+        var me = C.user();
+        if (me !== "Alex") {
+          d.querySelectorAll('a[href*="mail.google.com"]').forEach(
+            function (a) {
+              var s = d.createElement("span");
+              s.textContent = a.textContent;
+              a.parentNode.replaceChild(s, a);
+            },
+          );
+        }
+      };
+      fr.src = "/cato-portal/faq-register.html";
+    </script>
+  </body>
+</html>

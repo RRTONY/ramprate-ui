@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="robots" content="noindex,nofollow" />
+    <title>Weekly agenda</title>
+    <link rel="stylesheet" href="/cato-portal/portal.css" />
+    <style>
+      .ag ol {
+        padding-left: 26px;
+      }
+      .ag > ol > li {
+        margin: 12px 0;
+      }
+      .ag ol ol {
+        list-style: lower-alpha;
+        margin: 6px 0;
+      }
+      .ag ol ol li {
+        margin: 4px 0;
+      }
+      #ed {
+        margin: 12px 0;
+      }
+      #ed textarea {
+        min-height: 320px;
+        font-family: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+        font-size: 13px;
+      }
+      .bar {
+        display: flex;
+        gap: 8px;
+        align-items: center;
+        flex-wrap: wrap;
+        margin: 10px 0;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="top"></div>
+    <h1>Weekly agenda and to-dos</h1>
+    <div class="sub" id="tabs"></div>
+    <div class="bar">
+      <button id="edit">Edit agenda</button><button id="add">Add meeting</button
+      ><span class="stamp" id="who"></span>
+    </div>
+    <div id="ed" class="hide">
+      <p class="note">
+        One item per line. Start a line with two spaces to make it a sub-item.
+        Links: [label](https://example.com) for outside pages, or [label](#crm),
+        #clar, #faq, #brief, #agenda to jump to a tab.
+      </p>
+      <textarea id="ta"></textarea>
+      <p>
+        <button id="save" class="primary">Save agenda</button>
+        <button id="cancel">Cancel</button> <span class="stamp" id="msg"></span>
+      </p>
+    </div>
+    <div id="newm" class="hide note">
+      <label class="lab">Meeting name or date</label><br />
+      <input id="nn" type="text" placeholder="Dec 14" />
+      <button id="mk" class="primary">Create</button>
+      <button id="mkc">Cancel</button>
+    </div>
+    <div class="ag" id="view"></div>
+    <script src="/cato-portal/common.js"></script>
+    <script>
+      var BASE_KEY = "m-20261207";
+      var BASE_LABEL = "Dec 7";
+      var BASE_TEXT = [
+        "Cato (Dean and/or Colin) and Tony to sign off on the new front page for the briefer. Link: [staging version of the briefer](#brief). Reminder: the staging password is RRCato2026!",
+        "Colin to provide updated info for page 4 of the briefer if the $9.7M bridge closes Dec 7: what is next, target closing date, etc.",
+        "Colin to review the clarification requests ([Clarifications tab](#clar))",
+        "  Add requested data to the data room",
+        "  Send us in-process bridge info so we are up to speed",
+        "  Resolve inconsistencies and conflicting info in the narrative and investor deck",
+        "  Get step-in rights into contracts, as this is a gap in GMI",
+        "Colin to approve the external-facing FAQ for publication along with the briefer ([public FAQ tab](#faq)) or make edits ([Google doc](https://docs.google.com/document/d/16oq2hYGEBaYbTt_lZINLezr_Qty-3SuSwdeSFzo71MQ/edit?tab=t.0#heading=h.imz77qmd89js))",
+        "Note to both Cato and RampRate: be more precise in describing the advance payments by clients. They are not deposits, which can create some confusion with lenders.",
+        "  Note to Tony: NVIDIA backed is not the same as NVIDIA backstopped, and it matters",
+        'Colin to confirm that the lead registrations sent on Dec 2 are all accepted (the reply was "received" rather than "confirmed" on the last registration batch)',
+        "Cato team to review the CRM ([CRM tab](#crm)) and add periodic updates for any leads they are in contact with. RampRate will also maintain this as the main live repository.",
+        "Cato to invite RampRate (Alex and Tony) to meetings with lenders we bring in. If we cannot attend, do not schedule around us, but try to have notetakers present. If blocked (for example Point72), share manual notes with us promptly so we can coordinate and keep our referral sources in the loop.",
+        "RampRate is making a big push on Houlihan Lokey this week",
+        "  Discuss appetite for limited investment bank involvement: what is on the table, what is not",
+        "RampRate will continue to line up first pass lender calls and introduce those that are interested directly to Cato.",
+      ].join("\n");
+
+      var meetings = [],
+        cur = null;
+
+      function inline(parent, text) {
+        var re = /\[([^\]]+)\]\(([^)]+)\)|(https?:\/\/[^\s)]+)/g,
+          last = 0,
+          m;
+        while ((m = re.exec(text))) {
+          if (m.index > last)
+            parent.appendChild(
+              document.createTextNode(text.slice(last, m.index)),
+            );
+          var a = document.createElement("a");
+          var href = m[2] || m[3];
+          a.textContent = m[1] || m[3];
+          if (href.charAt(0) === "#") {
+            a.href = href;
+            a.onclick = (function (h) {
+              return function (e) {
+                e.preventDefault();
+                try {
+                  window.top.location.hash = h;
+                } catch (x) {}
+              };
+            })(href);
+          } else {
+            a.href = href;
+            a.target = "_blank";
+            a.rel = "noopener";
+          }
+          parent.appendChild(a);
+          last = re.lastIndex;
+        }
+        if (last < text.length)
+          parent.appendChild(document.createTextNode(text.slice(last)));
+      }
+      function renderText(text) {
+        var v = document.getElementById("view");
+        v.textContent = "";
+        var ol = document.createElement("ol"),
+          sub = null,
+          li = null;
+        text.split("\n").forEach(function (line) {
+          if (!line.trim()) return;
+          if (/^\s{2,}/.test(line) && li) {
+            if (!sub) {
+              sub = document.createElement("ol");
+              li.appendChild(sub);
+            }
+            var s = document.createElement("li");
+            inline(s, line.trim());
+            sub.appendChild(s);
+          } else {
+            li = document.createElement("li");
+            sub = null;
+            inline(li, line.trim());
+            ol.appendChild(li);
+          }
+        });
+        v.appendChild(ol);
+      }
+      function collect() {
+        var map = {};
+        C.items.forEach(function (i) {
+          if (i.kind !== "meeting") return;
+          map[i.key] = {
+            key: i.key,
+            label: i.label || i.key,
+            text: i.value,
+            by: i.author,
+            at: i.at,
+            created: map[i.key] ? map[i.key].created : i.at,
+          };
+        });
+        if (!map[BASE_KEY])
+          map[BASE_KEY] = {
+            key: BASE_KEY,
+            label: BASE_LABEL,
+            text: BASE_TEXT,
+            created: "2026-12-05T00:00:00Z",
+          };
+        meetings = Object.keys(map)
+          .map(function (k) {
+            return map[k];
+          })
+          .sort(function (a, b) {
+            return a.created < b.created ? 1 : -1;
+          });
+        if (!cur || !map[cur]) cur = meetings[0].key;
+      }
+      function draw() {
+        collect();
+        var t = document.getElementById("tabs");
+        t.textContent = "";
+        meetings.forEach(function (m) {
+          var b = C.el("button", m.key === cur ? "on" : "", m.label);
+          b.onclick = function () {
+            cur = m.key;
+            draw();
+          };
+          t.appendChild(b);
+        });
+        var m = meetings.filter(function (x) {
+          return x.key === cur;
+        })[0];
+        renderText(m.text);
+        document.getElementById("who").textContent = m.by
+          ? "Last edited by " + m.by + " " + C.md(m.at)
+          : "";
+      }
+      document.getElementById("edit").onclick = function () {
+        var m = meetings.filter(function (x) {
+          return x.key === cur;
+        })[0];
+        document.getElementById("ta").value = m.text;
+        document.getElementById("ed").classList.remove("hide");
+      };
+      document.getElementById("cancel").onclick = function () {
+        document.getElementById("ed").classList.add("hide");
+      };
+      document.getElementById("save").onclick = function () {
+        var m = meetings.filter(function (x) {
+          return x.key === cur;
+        })[0];
+        var msg = document.getElementById("msg");
+        msg.className = "stamp";
+        msg.textContent = "Saving...";
+        C.save({
+          kind: "meeting",
+          key: m.key,
+          label: m.label,
+          value: document.getElementById("ta").value,
+        })
+          .then(function () {
+            msg.textContent = "";
+            document.getElementById("ed").classList.add("hide");
+            draw();
+          })
+          .catch(function (e) {
+            msg.className = "stamp err";
+            msg.textContent = e.message;
+          });
+      };
+      document.getElementById("add").onclick = function () {
+        document.getElementById("newm").classList.remove("hide");
+        document.getElementById("nn").focus();
+      };
+      document.getElementById("mkc").onclick = function () {
+        document.getElementById("newm").classList.add("hide");
+      };
+      document.getElementById("mk").onclick = function () {
+        var n = document.getElementById("nn").value.trim();
+        if (!n) return;
+        var key = "m-" + Date.now();
+        C.save({
+          kind: "meeting",
+          key: key,
+          label: n,
+          value: "Add agenda items here",
+        })
+          .then(function () {
+            cur = key;
+            document.getElementById("newm").classList.add("hide");
+            document.getElementById("nn").value = "";
+            draw();
+          })
+          .catch(function (e) {
+            alert(e.message);
+          });
+      };
+      C.load().then(draw);
+    </script>
+  </body>
+</html>

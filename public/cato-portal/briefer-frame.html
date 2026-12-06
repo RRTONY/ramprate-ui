@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="robots" content="noindex,nofollow" />
+    <title>Briefer</title>
+    <link rel="stylesheet" href="/cato-portal/portal.css" />
+    <style>
+      html,
+      body {
+        height: 100%;
+      }
+      body {
+        max-width: none;
+        padding: 0;
+        display: flex;
+        flex-direction: column;
+      }
+      #top {
+        padding: 10px 20px;
+        border-bottom: 1px solid var(--rule);
+        background: var(--paper);
+        font-size: 13px;
+      }
+      #top .r {
+        display: flex;
+        gap: 10px;
+        align-items: center;
+        flex-wrap: wrap;
+        margin: 4px 0;
+      }
+      #top input[type="text"] {
+        flex: 1;
+        min-width: 200px;
+        padding: 6px 10px;
+        border-radius: 999px;
+      }
+      #top button {
+        padding: 4px 12px;
+        font-size: 12px;
+      }
+      #chg {
+        margin: 6px 0;
+        padding: 10px 14px;
+        background: var(--page);
+        border: 1px solid var(--rule);
+        border-radius: 12px;
+        font-size: 13px;
+      }
+      #chg .h {
+        font-family: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+        font-size: 11px;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+        color: var(--muted);
+        margin-bottom: 4px;
+      }
+      #chg ul {
+        margin: 4px 0 0;
+        padding-left: 20px;
+      }
+      #chg li {
+        margin: 3px 0;
+      }
+      #log {
+        max-height: 110px;
+        overflow: auto;
+        margin-top: 4px;
+      }
+      #log div {
+        margin: 2px 0;
+      }
+      #log .tg {
+        font-weight: 700;
+        color: var(--accent);
+      }
+      #brief {
+        flex: 1;
+        width: 100%;
+        border: 0;
+        background: var(--page);
+      }
+      @media (max-width: 640px) {
+        #top {
+          padding: 8px 12px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div id="top">
+      <div class="r" id="pw"></div>
+      <div id="chg"></div>
+      <div class="r">
+        <input
+          id="cm"
+          type="text"
+          placeholder="Add a comment on this brief"
+        /><button id="add" class="primary">Add</button>
+        <button id="so">Sign off</button><span class="stamp" id="sos"></span>
+      </div>
+      <details>
+        <summary id="sum">Comments</summary>
+        <div id="log"></div>
+      </details>
+    </div>
+    <iframe id="brief" title="Brief"></iframe>
+    <script src="/cato-portal/common.js"></script>
+    <script>
+      var V =
+        new URLSearchParams(location.search).get("v") === "live"
+          ? "live"
+          : "staging";
+      var LK = "brief:" + V + ":log",
+        SK = "brief:" + V + ":signoff:";
+      var CHG = {
+        staging: {
+          h: "Changes in this staging version versus the last published version",
+          l: [
+            "12/5 - new photo for Tony on page 3",
+            "12/2 - new Page 1 summarizing strategic lender benefits in 5 areas (needs Cato / Tony approval as a major evolution)",
+          ],
+        },
+        live: {
+          h: "Changes in the live version versus the previous published version",
+          l: [
+            "12/1 - reshaped tranches on page 3 to $3.6M closed; $9.7M closing Dec 7; $10M pending next month based on Colin's comments in Slack",
+          ],
+        },
+      }[V];
+      var chg = document.getElementById("chg");
+      var hh = document.createElement("div");
+      hh.className = "h";
+      hh.textContent = CHG.h;
+      chg.appendChild(hh);
+      var ul = document.createElement("ul");
+      CHG.l.forEach(function (t) {
+        var li = document.createElement("li");
+        li.textContent = t;
+        ul.appendChild(li);
+      });
+      chg.appendChild(ul);
+      if (V === "live") {
+        document.getElementById("pw").innerHTML =
+          '<span class="stamp">Live brief as published at ramprate.com/cato-brief-strategic. Read only.</span>';
+      } else {
+        document.getElementById("pw").innerHTML =
+          '<span><b>Staging password:</b> RRCato2026!</span><span class="stamp">Draft front page. Read only. Nothing here is directly editable.</span>';
+      }
+      document.getElementById("brief").src =
+        V === "live"
+          ? "/cato-brief-strategic"
+          : "/cato-portal/staging-brief.html";
+      function paint() {
+        var log = document.getElementById("log");
+        log.textContent = "";
+        var list = C.items
+          .filter(function (i) {
+            return i.kind === "entry" && i.key === LK;
+          })
+          .reverse();
+        document.getElementById("sum").textContent =
+          "Comments (" + list.length + ")";
+        list.forEach(function (it) {
+          var d = C.el("div");
+          d.appendChild(C.el("span", "tg", C.tag(it.author, it.at)));
+          d.appendChild(document.createTextNode(" " + it.value));
+          log.appendChild(d);
+        });
+        var names = [],
+          me = false;
+        var seen = {};
+        C.items.forEach(function (i) {
+          if (i.kind === "response" && i.key.indexOf(SK) === 0) seen[i.key] = i;
+        });
+        Object.keys(seen).forEach(function (k) {
+          var i = seen[k];
+          if (i.value === "1") {
+            names.push(i.author + " " + C.md(i.at));
+            if (i.author === C.user()) me = true;
+          }
+        });
+        document.getElementById("sos").textContent = names.length
+          ? "Signed off: " + names.join(", ")
+          : "No sign-offs yet";
+        document.getElementById("so").textContent = me
+          ? "Withdraw sign-off"
+          : "Sign off";
+        document.getElementById("so").setAttribute("data-me", me ? "1" : "");
+      }
+      document.getElementById("add").onclick = function () {
+        var v = document.getElementById("cm").value.trim();
+        if (!v) return;
+        C.save({ kind: "entry", key: LK, thread: "append", value: v })
+          .then(function () {
+            document.getElementById("cm").value = "";
+            paint();
+          })
+          .catch(function (e) {
+            document.getElementById("sos").textContent = e.message;
+          });
+      };
+      document.getElementById("cm").onkeydown = function (e) {
+        if (e.key === "Enter") document.getElementById("add").click();
+      };
+      document.getElementById("so").onclick = function () {
+        var me = document.getElementById("so").getAttribute("data-me") === "1";
+        C.save({ kind: "response", key: SK + C.user(), value: me ? "0" : "1" })
+          .then(paint)
+          .catch(function (e) {
+            document.getElementById("sos").textContent = e.message;
+          });
+      };
+      C.load().then(paint);
+    </script>
+  </body>
+</html>

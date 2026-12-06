@@ -1,0 +1,1010 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="robots" content="noindex,nofollow" />
+    <title>Clarifications</title>
+    <link rel="stylesheet" href="/cato-portal/portal.css" />
+    <style>
+      .pill {
+        display: inline-block;
+        font-family: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+        font-size: 11px;
+        color: var(--muted);
+        margin: 0 0 6px;
+      }
+      .lbl {
+        font-weight: 700;
+      }
+      .tr-q td {
+        background: var(--page);
+      }
+      .other {
+        margin-top: 6px;
+      }
+      .chk li.done > div > span:first-child {
+        text-decoration: line-through;
+        color: #8a7f74;
+      }
+      .chk li.done {
+        opacity: 0.8;
+      }
+      .mv {
+        margin: 6px 0 10px;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Cato Master FAQ: Clarification List for Cato</h1>
+    <p class="mono">
+      For Dean Nelson and Colin Murcray, prepared 4 Dec 2026. Internal to
+      RampRate and Cato only. Not for lenders or other third parties.
+    </p>
+    <div class="sub" id="st">
+      <button class="on" data-t="open">Open</button>
+      <button data-t="closed">Closed</button>
+    </div>
+
+    <div id="closed" class="hide">
+      <div class="note">
+        As clarification tasks are completed, they will periodically be migrated
+        here
+      </div>
+      <ol class="chk" id="tldrc" style="padding-left: 0"></ol>
+    </div>
+
+    <div id="open">
+      <div class="toc">
+        <span class="lab">Contents</span>
+        <ol>
+          <li><a href="#sec-tldr">TL;DR: what we need from you</a></li>
+          <li><a href="#sec-conflicts">Where sources conflict</a></li>
+          <li><a href="#sec-benchmark">Disclosure benchmark</a></li>
+          <li>
+            <a href="#sec-deck">Investor deck fixes flagged by Tony</a>
+          </li>
+          <li><a href="#sec-how">How to read this list</a></li>
+          <li>
+            <a href="#sec-b1"
+              >Bucket 1: important and unclear (Items 1 to 15)</a
+            >
+          </li>
+          <li>
+            <a href="#sec-b2"
+              >Bucket 2: answer looks sound, approve together (Items 16 to
+              25)</a
+            >
+          </li>
+          <li>
+            <a href="#sec-b3">Bucket 3: lower priority (Items 26 to 32)</a>
+          </li>
+          <li>
+            <a href="#sec-appx">Appendix A: what lenders asked, by source</a>
+          </li>
+        </ol>
+      </div>
+
+      <h2 id="sec-tldr">TL;DR: what we need from you</h2>
+      <div class="mv">
+        <button id="mvb">Move completed tasks to closed tab</button>
+        <span class="stamp" id="mvs"></span>
+      </div>
+      <ol class="chk" id="tldr" style="padding-left: 0"></ol>
+
+      <h2 id="sec-conflicts">Where sources conflict</h2>
+      <p>
+        Each row shows the versions in circulation and how we will handle them
+        until they are resolved. Pick the version that is true, or choose Other
+        and write it in.
+      </p>
+      <div id="conf"></div>
+
+      <h2 id="sec-benchmark">
+        Disclosure benchmark: what lenders usually expect versus what is covered
+      </h2>
+      <p>
+        Public commentary on GPU financing points the same way. Lenders have
+        required an offtake contract or an investment-grade backstop before
+        funding (SemiAnalysis); the founding structure was take-or-pay cash flow
+        sized to fully amortize the loan before the chips age out (Wing VC); two
+        embedded assumptions, residual value and utilization, are both contested
+        (Quartz); weaker counterparties push more risk onto collateral; lenders
+        need clear rights over revenue accounts, collateral and material
+        contracts, with direct agreements, assignment and cure rights (BCLP);
+        and purchase price is not collateral value, so appraisals and witnessed
+        acceptance tests matter (American Compute).
+      </p>
+      <div id="bench"></div>
+
+      <h2 id="sec-deck">Investor deck fixes flagged by Tony on 19 Nov</h2>
+      <p>
+        Source: Tony's 19 Nov email to Dean after the CIV session, lightly
+        trimmed.
+      </p>
+      <div id="deck"></div>
+      <p>
+        The answer column shows what the public FAQ says today. Rows where we
+        are asking you to confirm will not be published until you reply.
+      </p>
+
+      <h2 id="sec-how">How to read this list</h2>
+      <p>
+        <span class="lbl">Importance (1 to 5):</span> how often lenders raised
+        it and how material it is to a credit decision.
+        <span class="lbl">Reliability (A to D):</span> how well documents or
+        consistent statements support our current answer. A means executed
+        documents; D means assumption. In this document, Item N is a question on
+        this list and FAQ x.y is a section of the public Lender FAQ. A request
+        to add documents means the data room, except lender term sheets and
+        offers, which come to us directly.
+      </p>
+
+      <h2 id="sec-b1">
+        Bucket 1. Important and unclear: please answer individually
+      </h2>
+      <div id="b1"></div>
+
+      <h2 id="sec-b2">
+        Bucket 2. Important, answer looks sound: please scan and approve
+        together
+      </h2>
+      <p>
+        Every row starts as Assumed. Change a row to Approved once you have
+        checked it, or to Edit required and say what to change.
+      </p>
+      <div id="b2"></div>
+
+      <h2 id="sec-b3">
+        Bucket 3. Lower priority: omitted from the first published version
+      </h2>
+      <div id="b3"></div>
+
+      <h2 id="sec-appx">Appendix A. What lenders asked, by source</h2>
+      <p>
+        Nikhil Kalghatgi (24 Nov): Items 1, 4, 7, 8 and 12. Point72 (1 Dec):
+        Items 3, 6, 14 and 24. Star Mountain (1 to 2 Dec): Item 14. Alexander
+        Simpson (30 Nov): Items 1, 17 and 24. CIV (19 and 24 Nov): Items 9 and
+        20. Houlihan Lokey: Items 14 and 21. RampRate holds the full quotes and
+        sources.
+      </p>
+    </div>
+
+    <script src="/cato-portal/common.js"></script>
+    <script>
+      var TLDR = [
+        [
+          `Add to the data room:`,
+          [
+            `A dated ledger of every bridge and supplier obligation (amount, lender, close date, maturity, extension fee) that has already been executed.`,
+            `October and November bank statements (30 Sep cash in the data room forecast already ties to the September one), signed copies of the three promissory notes, and a reviewed balance sheet beyond the model (Item 4)`,
+            `Co-lo contracts showing capacity, location, and cost (Item 6)`,
+            `Whatever is signed with the data center and landlord on lender access, and tell us where nothing is signed yet (Item 7).`,
+            `Operating track record / uptime history for past 3 years (or whatever is available and going to create a positive impression), ideally showing both second life and first life equipment if you had any (Item 9).`,
+            `Signed supplier financing agreements, or Amaara's written confirmation of its credit terms (Item 3)`,
+            `Serialized equipment schedule (Item 10)`,
+            `The credit information questionnaire being sent to offtakers (Item 11)`,
+            `Offtaker credit information where collected (Item 11)`,
+            `Payment mechanics: lockbox, reserve, waterfall (Item 12)`,
+            `D&O insurance final contract (only quote in data room right now) (Item 29)`,
+            `Remarketing evidence - examples of revenues in spot markets for equipment brought on line without fixed client commitment (Items 8 and 27)`,
+            `Export control and sanctions position (Item 30)`,
+          ],
+        ],
+        [
+          `Send us any lender offers, term sheets, or other information that wouldn't be appropriate to share in the data room due to confidentiality, but is important for our understanding of what's being signed so we can state one consistent status (Items 1 to 3).`,
+        ],
+        [
+          `Add step-in rights to future contracts and if possible amend existing ones - the GMI contract has no step-in clause and lets GMI terminate if Cato becomes insolvent, which can spook lenders (Item 7).`,
+        ],
+        [
+          `Confirm which lender structure you will accept and what the order of preference is: term loan first, delayed-draw line, or a limited number of offtakers. (Items 14 and 26).`,
+        ],
+        [
+          `Tell us whether the SPV will hold a reserve and, if so, its size and funding date (Item 12).`,
+        ],
+        [
+          `Confirm the next customer's size and status, and which customer the 20-server PO 1107 is for (Item 13).`,
+        ],
+        [
+          `Confirm whether the 1 Nov $4.5M SAFE raise closed (the model's $4.8M year-end cash depends on it), and if not, update with the $10M figure and expected timing in the model (Item 4)`,
+        ],
+        [
+          `Ask the noteholders (Jason Subotky and the family trust) whether they would subordinate their three unsecured notes to the new financing, and tell us the answer (Item 5).`,
+        ],
+        [
+          `Confirm which customers the 42 Amaara servers on POs 1103, 1105 and 1107 (about $24.6M of invoices, non-cancellable) are for, since 22 are contracted, and where the 10% deposit on PO 1107 is documented (Item 13).`,
+        ],
+        [
+          `Stop describing the 19.44% GMI prepayment as a "deposit" or "first-loss cushion" (also a note to Tony). The contract calls it an amortizing advance payment: prepaid rent that is credited against the monthly fees over 36 months and is refundable if delivery slips past the long-stop date. A deposit is security held against default that stays in place while the customer pays, so a lender who hears "deposit" will assume cash sits behind the loan and may size the advance rate on it. Finding the real terms in diligence turns a small overstatement into a credibility problem (Item 15).`,
+        ],
+        [
+          `Review the conflicting-information table below (see "Where sources conflict") - let's agree on one source of truth and purge all erroneous narratives.`,
+        ],
+        [
+          `Review the disclosure benchmark table below and see where we can improve in addition to the data room additions already requested above.`,
+        ],
+        [
+          `Fix the investor deck inconsistencies Tony flagged on 19 Nov (replicated below).`,
+        ],
+      ];
+
+      var CONF = [
+        [
+          `First bridge`,
+          `Closed on 26 Nov (Alex's 3 Dec brief edit, from Colin's 25 Nov plan)`,
+          `Still open (Tony, Darryl 30 Nov)`,
+          `Covered by ~$4M supplier credit, no bridge needed (Dean, Colin 12 Nov, Nov 30 weekly)`,
+          `Amaara's invoices for PO 1103 ($3,644,641.77) and PO 1105 ($9,718,211.40) match the $3.6M and $9.7M tranche sizes, and they show PREPAY terms (10% deposit, 90% before shipment) with no credit terms. Please send the ledger (Items 1 to 3); until then we say "bridge financing in place or being finalized"`,
+        ],
+        [
+          `Down payment`,
+          `"20% down" (briefs)`,
+          `19.44% prepayment, amortizing`,
+          `"Deposit" non-refundable (Tinfoil) vs refundable advance (GMI)`,
+          `Say "about 19% to 20% prepaid" (Item 15)`,
+        ],
+        [
+          `Next customer`,
+          `18 nodes, ~$17M (30 Nov)`,
+          `54 nodes, $35M need, $53.2M TCV (1 Dec)`,
+          `2 customers x 18 nodes, $11M each (25 Nov)`,
+          `PO 1107 (20 servers, $11,221,400, revised from 18 on 2 Dec) looks like one of the 18-node orders. We will use Colin's 1 Dec figures once confirmed (Item 13)`,
+        ],
+        [
+          `Step-in`,
+          `"Rest with the lender" (Colin)`,
+          `No clause in GMI contract`,
+          `Insolvency termination right for GMI`,
+          `Seek direct agreements and contract amendments (Item 7)`,
+        ],
+        [
+          `Lender advance and rate`,
+          `75% at 12.5% (deck slide 13)`,
+          `80%+ and under 10% (slide 14)`,
+          `SOFR+225 to 300 or 9% to 10% (Tony note); 70% at 12.5%, 15% on the first loan (9 Nov forecast)`,
+          `Do not publish (Item 26)`,
+        ],
+        [
+          `SAFE`,
+          `$4.5M raise (slide 13)`,
+          `$10M, $6.5M committed (slide 14)`,
+          `$25M cap, 20% discount (Alex 25 Nov) vs "80%" (slide 14)`,
+          `Fix the deck; quote cap and discount only. The 30 Sep balance sheet carries $5.55M of SAFEs (Item 4)`,
+        ],
+        [
+          `Server count`,
+          `1,000 (deck slide 5)`,
+          `894 (slide 13)`,
+          `22 contracted now (Darryl) vs "48 by year end" vs 42 ordered from Amaara (6, 16 and 20 on POs 1103, 1105 and 1107)`,
+          `Use contracted counts only; tell us who PO 1107's 20 servers are for (Item 13)`,
+        ],
+        [
+          `Tinfoil rent`,
+          `About $150K/month (Colin)`,
+          `4-server expansion: $104,886.40 gross, $84,491.82 net cash`,
+          `Whole six-server account not tied out`,
+          `Say "gross"`,
+        ],
+      ];
+
+      var BENCH = [
+        [
+          `Borrower, SPV structure and use of proceeds`,
+          `Partial`,
+          `SPV described; Cato bylaws (adopted 2012 as Virtual Power Conversion, a/k/a Virtual Power Systems) now in the room; no entity chart or SPV formation documents`,
+        ],
+        [
+          `Sources and uses, bridge and takeout schedule`,
+          `Gap`,
+          `See Items 1 to 3`,
+        ],
+        [
+          `Serialized equipment schedule, invoices, independent appraisal`,
+          `Partial`,
+          `POs and quotes in data room (5.4, 5.5), including Amaara POs 1103, 1105 and 1107 with invoices and 10% deposit wires for the first two; no PO 1107 deposit wire, serial numbers or appraisal; mixed cost bases (Items 10 and 28)`,
+        ],
+        [
+          `Executed offtake contracts and payment evidence`,
+          `Covered`,
+          `GMI, Tinfoil, Milestone; wires and confirmations in 5.2 and 5.5`,
+        ],
+        [
+          `Offtaker credit files, financials, liens`,
+          `Gap`,
+          `Hyperbolic statements partial; none in data room (Item 11)`,
+        ],
+        [
+          `Payment mechanics: lockbox, reserve, waterfall`,
+          `Gap`,
+          `Described in drafts only (Item 12)`,
+        ],
+        [
+          `Direct agreements, assignment, step-in, landlord waivers`,
+          `Gap`,
+          `Not executed; GMI contract works against it (Item 7)`,
+        ],
+        [
+          `Cato financials, debt, tax returns, bank statements`,
+          `Partial`,
+          `Returns 2022 to 2024, bank statements through September 2026, August 2026 statements (scan), 9 Nov forecast with 30 Sep balance sheet, the three promissory notes (Item 4)`,
+        ],
+        [
+          `Insurance with lender loss payee`,
+          `Partial`,
+          `Business owners, umbrella and D&O in 5.1 (D&O is a quote summary: $500K limit, $25K retention, Scottsdale, 28 Feb 2026 to 28 Feb 2027; no binder seen); no equipment endorsement seen (Item 29)`,
+        ],
+        [
+          `Operating track record and uptime on this hardware class`,
+          `Gap`,
+          `Second-life history only (Item 9)`,
+        ],
+        [
+          `Downside model and remarketing evidence`,
+          `Gap`,
+          `Illustrative numbers only; no dated bid (Items 8 and 27)`,
+        ],
+        [
+          `Export control and sanctions position`,
+          `Gap`,
+          `GMI contract carries Cato warranties; no compliance memo (Item 30)`,
+        ],
+        [
+          `Related-party disclosure (noteholders)`,
+          `Gap`,
+          `The three notes are in the data room; no summary of noteholder terms or subordination (Item 5)`,
+        ],
+      ];
+
+      var DECK = [
+        [
+          `1`,
+          `Slide 13`,
+          `EBITDA is higher than gross profit in 2027 and 2028. The model needs fixing.`,
+        ],
+        [
+          `2`,
+          `Slides 13 and 14`,
+          `Make them match: SAFE ($4.5M vs $10M, $6.5M committed), line of credit ($6M vs $10M+), GPU financing (75% LTV / 12.5% vs 80%+ / <10%). Slide 14 lists "2027" twice; the second is probably 2028. "Discount Rate 80%" should almost certainly read 20% discount.`,
+        ],
+        [
+          `3`,
+          `Traction slide`,
+          `Customers, 3-year take-or-pay with 20% down, $4.29-$4.60/GPU-hr vs $8-$10 spot, and the ARR base behind "10x." Say "prepayment" rather than "down" or "deposit" (Item 15).`,
+        ],
+        [
+          `4`,
+          `Unit economics`,
+          `Per B300 server: capex, rate, utilization, payback, and margin after debt service.`,
+        ],
+        [
+          `5`,
+          `Credit slide`,
+          `Contracted cash flows, collateral, residual value, and remarketing if a customer fails.`,
+        ],
+        [
+          `6`,
+          `Venture-scale slide`,
+          `The inference marketplace and orchestration layer (right workload, right GPU, right place).`,
+        ],
+        [
+          `7`,
+          `Supply and sites slide`,
+          `The Sims/Meta ITAD partnership, the 1GW sub-MW analysis, and ~$300/kW 5+5 year leases.`,
+        ],
+        [
+          `8`,
+          `Team`,
+          `Team beyond the CEO, plus the iMasons Climate and Social Accords.`,
+        ],
+        [
+          `9`,
+          `Cleanup`,
+          `Fix "INFASTRUCTURE" and "INFINBAND," remove the SlidesCarnival credit, replace the 2021 VentureBeat citation with the iMasons State of the Industry report, and reconcile 1,000 vs 894 servers and "<10 weeks" vs "<4 months."`,
+        ],
+      ];
+
+      /* id, title, importance, reliability, heard, public answer, why (optional), need */
+      var B1 = [
+        [
+          1,
+          `Is the $3.6M Tinfoil bridge closed?`,
+          5,
+          `C`,
+          `Colin (25 Nov) planned to close it on 26 Nov. Dean said the first deployment was covered by about $4M of supplier credit. Our 3 Dec brief edit says initial $3.6M bridge financing closed.`,
+          `"$3.6M closed; $9.7M closing imminently; $10M next round within 30 days."`,
+          ``,
+          `closed or not, lender, date, tenor, extension fee, and whether any supplier credit is included. Please add the agreement to the data room once closed.`,
+        ],
+        [
+          2,
+          `What is the status and size of the $9.7M GMI bridge?`,
+          5,
+          `C`,
+          `Colin planned to close it on 7 Dec at four months. No loan documents are in the data room.`,
+          `"Bridge financing for the next deployment is being finalized."`,
+          ``,
+          `lender, committed amount, date, and what repays it. Please add the loan documents to the data room once signed.`,
+        ],
+        [
+          3,
+          `Which supplier credit is outstanding?`,
+          4,
+          `C`,
+          `Amaara shipped on its own credit at no fee (Colin, 12 Nov); Dean mentioned about $4M. Point72 asked why there are four suppliers; Colin says it is almost entirely Amaara and Aivres. Amaara's three invoices on file (INV-011107, INV-011159, INV-011160) all read PREPAY, with a 10% deposit on a non-cancellable PO and 90% due before shipment, and show no credit terms.`,
+          `"Primarily one server partner, which has provided supplier credit. 3-4 backup options to shorten lead times or scale volume also engaged and ready to activate"`,
+          ``,
+          `terms, balance and due dates, given that Amaara's invoices read PREPAY. FAQ 2.1 says the first deployment used supplier credit, and nothing in the data room supports that yet, so please add the credit agreement or Amaara's written confirmation. Also tell us which old quotes to remove from the data room.`,
+        ],
+        [
+          4,
+          `What is Cato's current balance sheet and total debt?`,
+          5,
+          `B`,
+          `The three 5% notes ($1.5M, due June and August 2027) are in the data room: unsecured, prepayable without penalty, and the copies show blank signature lines. The 30 Sep balance sheet in the 9 Nov forecast shows cash of $847K, which ties to the September bank statement's $843,582 ending balance within $4K, SAFEs of $5.55M and equity of negative $4.6M, with nothing for the bridges or supplier credit.`,
+          `"Existing debt is a small set of 5% notes that can be prepaid without penalty; financials are in the data room."`,
+          ``,
+          `October and November bank statements (the September one is the latest in the room, and October included the Amaara deposits and the GMI prepayment), a reviewed balance sheet beyond the model, whether the 1 Nov $4.5M SAFE raise closed (and if not, the model updated for the $10M round and its timing), signed copies of the three notes, total obligations including bridges, and any liens on the servers. Please add these to the data room, and ask the noteholders about subordination (Item 5).`,
+        ],
+        [
+          5,
+          `Would the noteholders subordinate their notes?`,
+          4,
+          `C`,
+          `The three 5% notes ($1.5M, due June and August 2027) are unsecured, prepayable without penalty, and carry no subordination or cross-default language. The $250K note is to Jason Subotky personally and the other two are to a family trust. Lenders will ask how the notes rank against new equipment debt.`,
+          `"Existing debt is a small set of 5% notes that can be prepaid without penalty" (FAQ 1.3).`,
+          ``,
+          `Please ask Jason Subotky and the trust whether they would subordinate the notes to the new financing, and tell us the answer. If not, tell us whether Cato would prepay them at closing and from what source.`,
+        ],
+        [
+          6,
+          `Which data centers hold the servers, and where will the next ones go?`,
+          4,
+          `B`,
+          `The GMI contract is for Plano, Texas (Tier 3), and POs 1109 and 1110 also ship to Plano. Colin (1 Dec) says Chicago, but PO 1107 (2 Dec) ships to HudsonIX in New York, and the original invoice for those servers shipped to Plano.`,
+          `"Tier 3 Plano, Texas; further capacity at additional metro facilities."`,
+          ``,
+          `the facility for each deployment, customer by customer, with the colocation agreement or order form for each, and which site the 20 servers on PO 1107 will go to. Please add the agreements to the data room.`,
+        ],
+        [
+          7,
+          `Who can enter the facility and run the servers if Cato cannot?`,
+          5,
+          `D`,
+          `Colin: "step in rights rest with the lender" and offtakers must agree. Nothing is signed in the data room. The GMI contract has no step-in clause and lets GMI terminate if Cato becomes insolvent.`,
+          `"Structured so the lender can step in and appoint a replacement operator. Direct step-in agreements will be negotiated once the lender is selected, so that Cato's insolvency leads to assignment to the lender's designated operator rather than termination (FAQ 4.2 and 4.4)."`,
+          ``,
+          `whether Aligned, HiX or Evocative have agreed lender access, and whether GMI and Tinfoil will sign direct agreements. The FAQ promises step-in rights by amendment once a lender is selected, but no contract in the data room contains them today. We need confirmation that Cato will seek those amendments, starting with GMI, and will add them to the data room.`,
+        ],
+        [
+          8,
+          `What is Nikhil's "who is next in line" answer?`,
+          5,
+          `D`,
+          `Nikhil asked what the lender is owed if a customer stops paying, who gets paid next and with what liquidity; Tony confirmed the written answer is still owed.`,
+          `the three-step process in FAQ 4.3 and 4.4, with no numbers: The financing is structured so the lender can step in and appoint a replacement operator. Cato is working with customers and data center providers to document these rights as part of closing, including direct agreements.`,
+          ``,
+          `one real example added to the data room (a dated dealer bid or a redeployment), evidence of spot-market revenue for capacity brought online without a fixed commitment, and the Tinfoil numbers reconciled ($220K versus $210K on demand).`,
+        ],
+        [
+          9,
+          `What utilization and uptime has Cato achieved?`,
+          4,
+          `D`,
+          `Dean: "I'm at 90% utilization." Mitchell Brady's open issue is validating utilization claims. No utilization or uptime report is on file. The FAQ describes an established operating record, which we understand also supports Cato's request for a second tranche of data center power reservation.`,
+          `"Utilization and uptime reporting is available to lenders on request" (FAQ 5.5).`,
+          ``,
+          `a utilization and uptime report for the owned fleet, by server generation and by month, with the data center's uptime records for the same period, so the operating record is documented before lenders ask. Please add it to the data room. Whatever is available that best shows the record is enough, ideally covering both second-life and new equipment.`,
+        ],
+        [
+          10,
+          `Which servers secure each financing?`,
+          4,
+          `C`,
+          `The data room holds POs and invoices for Amaara POs 1103, 1105 and 1107, but no serial numbers and no appraisal. Several cost bases are in circulation (see Item 28).`,
+          `"Secured by the serialized servers and the customer receivables they generate" (FAQ 2.2).`,
+          ``,
+          `Please add the serialized equipment schedule (serial number, PO, customer and site for each server) to the data room as units ship, and tell us whether an independent appraisal is planned.`,
+        ],
+        [
+          11,
+          `What credit information has Cato collected on each customer?`,
+          4,
+          `C`,
+          `Cato is implementing a financing-qualification process, quotes are contingent on financing, and Hyperbolic has submitted some financial statements. A credit questionnaire is being sent to offtakers, and a ten-item checklist exists in the control app. No customer credit files are in the data room.`,
+          `"Cato reviews each customer's financials and funding before accepting an order, and shares the review with lenders" (FAQ 3.5).`,
+          ``,
+          `Please add the questionnaire, and each customer's completed questionnaire and financials where collected, to the data room, since the FAQ tells lenders they can see the review.`,
+        ],
+        [
+          12,
+          `What reserve will the SPV hold, and how will payments flow?`,
+          4,
+          `D`,
+          `"3 month reserve" (Colin). No size, source or date.`,
+          `"None. The public FAQ no longer mentions a reserve."`,
+          ``,
+          `whether the SPV will hold a reserve and, if so, the amount, the source of funds and the funding date. Please add the payment mechanics (lockbox, reserve and waterfall) to the data room once drafted.`,
+        ],
+        [
+          13,
+          `Who are the next customers, and who is the 42-server Amaara order for?`,
+          4,
+          `C`,
+          `18 nodes about $17M (30 Nov); 54 nodes, $35M need, $53.2M contract value (1 Dec); two customers at 18 nodes and $11M each (25 Nov). Cato's PO 1107 to Amaara for 20 B300s ($11,221,400, revised up from 18 on 2 Dec) looks like one of those orders. Amaara POs 1103, 1105 and 1107 together cover 42 servers (about $24.6M of non-cancellable invoices), against 22 servers contracted.`,
+          `"Additional customers in late-stage negotiation."`,
+          ``,
+          `current size, signed or not, which customers the 42 servers on POs 1103, 1105 and 1107 are for (22 are contracted, 20 are on PO 1107), where its 10% deposit is documented, and what financial information each has provided.`,
+        ],
+        [
+          14,
+          `What structure will Cato accept?`,
+          5,
+          `C`,
+          `Point72 questioned a credit line spanning several deals and prefers one offtaker; Star Mountain wanted a funded term loan alongside any delayed draw. Colin said Cato could limit offtakers or take a standard term loan.`,
+          `"Delayed draw line is preferred, but Cato is flexible on structure, including term loans or other proposals."`,
+          ``,
+          `confirmation of this wording and the minimum / maximum size you would take as a term loan.`,
+        ],
+        [
+          15,
+          `Is the GMI prepayment a deposit?`,
+          5,
+          `A`,
+          `Cato's briefs and emails call the customer prepayment a "deposit", "20% down" or a "first-loss cushion", and Colin (25 Nov) listed "the deposit" among the collateral. The documents say otherwise. GMI's $2,886,174.72 prepayment (about 19.44%) is an advance payment amortized over 36 months: $1,443,087.36 was paid on execution and the rest is due after acceptance. It is refundable if Cato misses ready-for-service by the 30-day long-stop date after the 20 Dec target. Tinfoil's $734,204.80 deposit was paid in two halves (11 and 21 Sep) and is now spread across 36 months by addendum.`,
+          `"Customers prepay roughly 19% to 20% of the contract value, which is credited across the contract term" (FAQ 4.1).`,
+          `A deposit is security. It is held against default and stays in place while the customer pays. An amortizing advance payment is prepaid rent: it is credited against each monthly fee, so it shrinks to zero over the term, and until the servers are accepted it is money Cato may have to refund. A lender who hears "deposit" or "first-loss cushion" will assume cash sits behind the loan and may size the advance rate on it. Finding the real terms in diligence turns a small overstatement into a credibility problem, and could be read as a misstatement.`,
+          `Please use "prepayment" or "advance payment" in every lender-facing document, deck and email, and remove "deposit", "down" and "first-loss cushion" from the deck and briefs. Tell us if any customer has posted a refundable-on-default deposit that we have missed.`,
+        ],
+      ];
+
+      var B2 = [
+        [
+          16,
+          `How much contract value is signed, and have prepayments been received?`,
+          5,
+          `A`,
+          `More than $20M of contract value is signed, and prepayments have been received.`,
+          `GMI $14.43M (signed 18 and 19 Oct) plus Tinfoil $1.93M and $3.78M is $20.14M; Milestone adds $0.14M (two A100s, one year)`,
+        ],
+        [
+          17,
+          `How much of each contract is prepaid, and how does the prepayment work?`,
+          5,
+          `A`,
+          `About 19% to 20% of contract value is prepaid and credited against payments over the term.`,
+          `GMI contract; Tinfoil addendum`,
+        ],
+        [
+          18,
+          `What are the take-or-pay and availability terms?`,
+          4,
+          `A`,
+          `Fixed monthly fee for 36 months, with a 99.95% availability commitment.`,
+          `GMI contract`,
+        ],
+        [
+          19,
+          `What is the borrower structure?`,
+          4,
+          `B`,
+          `A Cato-owned SPV holds the servers and the receivables.`,
+          `Alex pitch; Colin`,
+        ],
+        [
+          20,
+          `How are the SAFE terms structured?`,
+          3,
+          `B`,
+          `A parallel SAFE sits at the parent company.`,
+          `Alex 25 Nov, Colin confirmed; deck has conflicts`,
+        ],
+        [
+          21,
+          `How does Cato differ from the neoclouds?`,
+          4,
+          `B`,
+          `Air-cooled systems in metro facilities, faster deployment and smaller clusters.`,
+          `Dean 24 Nov`,
+        ],
+        [
+          22,
+          `What is Cato's history?`,
+          3,
+          `B`,
+          `Cato began as Virtual Power Systems, built a supply chain of second-life hardware from hyperscalers, and has hosted GPUs on those older machines for three years.`,
+          `Tax returns 2022 to 2024; Colin`,
+        ],
+        [
+          23,
+          `What happens to the capacity if a customer leaves or stops paying?`,
+          4,
+          `C`,
+          `Offer the capacity to existing customers first, then on demand, then sell.`,
+          `Dean, Colin 24 and 25 Nov`,
+        ],
+        [
+          24,
+          `What is in the data room, and what is the process?`,
+          3,
+          `B`,
+          `NDA first, then data room access; questions answered within 48 hours.`,
+          `Point72 thread`,
+        ],
+        [
+          25,
+          `Are the customers investment grade?`,
+          5,
+          `B`,
+          `No. The near-term pipeline has no investment-grade names. Cato qualifies earlier-stage customers on operational maturity, and lenders should expect a risk premium suited to each counterparty, set by tranche.`,
+          `Alex pitch, 4 Dec; FAQ 3.3; customer financials in data room`,
+        ],
+      ];
+
+      var B3 = [
+        [
+          26,
+          `What advance rate, LTV and pricing will Cato accept?`,
+          3,
+          `D`,
+          `The deck shows 75% at 12.5% on slide 13 and 80%+ at under 10% on slide 14. The 9 Nov forecast models 70% at 12.5%, with 15% on the first $8.4M loan, over 36 months.`,
+          `None. The first published version omits pricing, advance rate and LTV.`,
+          `Lenders set these terms. The deck should carry one set of numbers before anyone new sees it.`,
+          `which set of terms is current, and the advance rate and rate range Cato would take. Send any lender term sheets or offers to us directly rather than through the data room, because each is confidential between that lender and Cato.`,
+        ],
+        [
+          27,
+          `What supports the residual value of the servers?`,
+          3,
+          `D`,
+          `"Depreciate over three, earn ten." Cato runs 10-year-old V100 systems profitably. No dated dealer bid exists, and Tony wants older-fleet data before the claim goes in writing.`,
+          `None. If raised, we would speak to the process and give no numbers.`,
+          `The claim needs older-fleet data first.`,
+          `purchase dates, ages, utilization and revenue per unit for the V100 and A100 servers, and any dated dealer bid. Please add these to the data room.`,
+        ],
+        [
+          28,
+          `What does a B300 cost Cato?`,
+          3,
+          `C`,
+          `$550K, $582K and $621K are all in circulation. Amaara's invoices are $560,145 per server before tax and shipping, and the 9 Nov forecast uses $600K.`,
+          `FAQ 3.7 gives a range of $520K to $580K per server and $300K to $320K a year in revenue, with no margin.`,
+          `One figure has to be chosen, and the Amaara invoices are the documented one.`,
+          `the cost basis Cato stands behind, and whether it includes tax, shipping and service.`,
+        ],
+        [
+          29,
+          `Will lenders be named as loss payee on Cato's insurance?`,
+          3,
+          `C`,
+          `The data room holds a business owners policy, an umbrella policy and a D&O quote ($500K limit, $25K retention, 28 Feb 2026 to 28 Feb 2027; no binder seen). We have seen no equipment endorsement.`,
+          `None. The first published version omits insurance.`,
+          `Lenders require this at closing, not at first review.`,
+          `the broker contact, whether lender loss payee and equipment coverage can be added at closing, and the D&O binder. Please add the final D&O contract to the data room, where only the quote sits now.`,
+        ],
+        [
+          30,
+          `What is Cato's export control and sanctions position?`,
+          3,
+          `D`,
+          `The only coverage is Cato's warranties in the GMI contract. No compliance memo is on file.`,
+          `None. The first published version omits it.`,
+          `Lenders will ask in diligence.`,
+          `whether any export control or sanctions review has been done on customers and destinations, and who at counsel holds it. Please add the position to the data room.`,
+        ],
+        [
+          31,
+          `What is the Austin real estate program?`,
+          1,
+          `D`,
+          `The program was mentioned at up to $1B.`,
+          `None. We would keep it out of the lender materials.`,
+          `It distracts from the equipment deal.`,
+          `confirmation that it should stay out of lender materials.`,
+        ],
+        [
+          32,
+          `Which figures in the deck are right?`,
+          3,
+          `A`,
+          `The deck says 1,000 servers on slide 5 and 894 on slide 13. It shows a SAFE of $4.5M in one place and $10M in another, and a line that reads "Discount Rate 80%".`,
+          `None. We use contracted counts only.`,
+          `The deck needs fixing before it goes to anyone new.`,
+          `the correct server count, SAFE amount and discount rate, and a corrected deck. Tony's full list from 19 Nov is above.`,
+        ],
+      ];
+
+      var ADDR = ["No", "Partial", "Complete"],
+        TADDR = { No: "bad", Partial: "warn", Complete: "good" };
+      var TSTAT = { Covered: "good", Partial: "warn", Gap: "bad" };
+      var B2S = ["Assumed", "Approved", "Edit required"],
+        TB2 = { Assumed: "neutral", Approved: "good", "Edit required": "warn" };
+      var E = C.el;
+
+      function para(parent, label, text) {
+        var p = E("p");
+        p.appendChild(E("span", "lbl", label + " "));
+        p.appendChild(document.createTextNode(text));
+        parent.appendChild(p);
+      }
+      function table(parent, heads) {
+        var t = E("table"),
+          h = E("tr");
+        heads.forEach(function (x) {
+          h.appendChild(E("th", null, x));
+        });
+        t.appendChild(h);
+        parent.appendChild(t);
+        return t;
+      }
+      function cell(tr, text) {
+        var td = E("td");
+        td.textContent = text;
+        tr.appendChild(td);
+        return td;
+      }
+
+      function tab(which) {
+        var st = document.getElementById("st");
+        Array.prototype.forEach.call(st.children, function (b) {
+          b.className = b.getAttribute("data-t") === which ? "on" : "";
+        });
+        document
+          .getElementById("open")
+          .classList.toggle("hide", which !== "open");
+        document
+          .getElementById("closed")
+          .classList.toggle("hide", which !== "closed");
+      }
+      Array.prototype.forEach.call(
+        document.getElementById("st").children,
+        function (b) {
+          b.onclick = function () {
+            tab(b.getAttribute("data-t"));
+          };
+        },
+      );
+      if (location.hash === "#closed") tab("closed");
+
+      function build() {
+        /* TL;DR checklist */
+        var ol = document.getElementById("tldr");
+        var cl = document.getElementById("tldrc");
+        function chk(parent, key, text) {
+          var li = E("li"),
+            cb = E("input");
+          cb.type = "checkbox";
+          var cur = C.latest(key);
+          cb.checked = !!(cur && cur.value === "1");
+          li.classList.toggle("done", cb.checked);
+          var span = E("span");
+          span.textContent = text;
+          var st = E("span", "stamp", cur ? C.stampText(cur) : "");
+          cb.onchange = function () {
+            st.textContent = "Saving...";
+            li.classList.toggle("done", cb.checked);
+            C.save({
+              kind: "response",
+              key: key,
+              value: cb.checked ? "1" : "0",
+            })
+              .then(function (it) {
+                st.textContent = C.stampText(it);
+              })
+              .catch(function (er) {
+                st.textContent = er.message;
+                cb.checked = !cb.checked;
+                li.classList.toggle("done", cb.checked);
+              });
+          };
+          li.appendChild(cb);
+          var w = E("div");
+          w.appendChild(span);
+          w.appendChild(st);
+          li.appendChild(w);
+          parent.appendChild(li);
+          return w;
+        }
+        function closedFlag(n) {
+          var c = C.latest("clar:tldr:" + n + ":closed");
+          return !!(c && c.value === "1");
+        }
+        TLDR.forEach(function (t, n) {
+          var w = chk(
+            closedFlag(n + 1) ? cl : ol,
+            "clar:tldr:" + (n + 1),
+            n + 1 + ". " + t[0],
+          );
+          if (t[1]) {
+            var sub = E("ul", "chk");
+            t[1].forEach(function (x, m) {
+              chk(
+                sub,
+                "clar:tldr:" + (n + 1) + "." + (m + 1),
+                String.fromCharCode(97 + m) + ". " + x,
+              );
+            });
+            w.appendChild(sub);
+          }
+        });
+        document.getElementById("mvb").onclick = function () {
+          var btn = this,
+            ms = document.getElementById("mvs"),
+            jobs = [];
+          TLDR.forEach(function (t, n) {
+            var cur = C.latest("clar:tldr:" + (n + 1));
+            if (cur && cur.value === "1" && !closedFlag(n + 1))
+              jobs.push(
+                C.save({
+                  kind: "response",
+                  key: "clar:tldr:" + (n + 1) + ":closed",
+                  value: "1",
+                }),
+              );
+          });
+          if (!jobs.length) {
+            ms.textContent = "No completed tasks to move.";
+            return;
+          }
+          btn.disabled = true;
+          ms.textContent = "Moving...";
+          Promise.all(jobs)
+            .then(function () {
+              location.hash = "#closed";
+              location.reload();
+            })
+            .catch(function (er) {
+              btn.disabled = false;
+              ms.className = "stamp err";
+              ms.textContent = er.message;
+            });
+        };
+
+        /* Conflicts */
+        var cf = document.getElementById("conf");
+        CONF.forEach(function (r, n) {
+          var t = table(cf, [
+            "Topic",
+            "Version A",
+            "Version B",
+            "Version C",
+            "Suggested handling",
+          ]);
+          var tr = E("tr");
+          r.forEach(function (x) {
+            cell(tr, x);
+          });
+          t.appendChild(tr);
+          var q = E("tr", "tr-q"),
+            td = E("td");
+          td.colSpan = 5;
+          td.appendChild(E("span", "lbl", "What is the truth? "));
+          var other = E("div", "other hide");
+          function show(v) {
+            other.classList.toggle("hide", v !== "Other");
+          }
+          C.select(
+            td,
+            "clar:cf:" + n,
+            ["Not answered", "Option A", "Option B", "Option C", "Other"],
+            "Not answered",
+            {
+              "Option A": "info",
+              "Option B": "info",
+              "Option C": "info",
+              Other: "plum",
+            },
+            show,
+          );
+          C.comment(
+            other,
+            "clar:cf:" + n + ":other",
+            "Write the correct version",
+          );
+          td.appendChild(other);
+          q.appendChild(td);
+          t.appendChild(q);
+          var cur = C.latest("clar:cf:" + n);
+          show(cur ? cur.value : "");
+        });
+
+        /* Benchmark */
+        var bt = table(document.getElementById("bench"), [
+          "Typical lender requirement",
+          "12/5 Status",
+          "Where it stands",
+          "Addressed",
+        ]);
+        BENCH.forEach(function (r, n) {
+          var tr = E("tr");
+          cell(tr, r[0]);
+          var s = cell(tr, r[1]);
+          s.setAttribute("data-s", r[1]);
+          cell(tr, r[2]);
+          var a = E("td");
+          C.select(a, "clar:bm:" + n, ADDR, "No", TADDR);
+          tr.appendChild(a);
+          bt.appendChild(tr);
+        });
+
+        /* Deck */
+        var dt = table(document.getElementById("deck"), [
+          "#",
+          "Slide or area",
+          "Fix",
+          "Addressed",
+        ]);
+        DECK.forEach(function (r, n) {
+          var tr = E("tr");
+          cell(tr, r[0]);
+          cell(tr, r[1]);
+          cell(tr, r[2]);
+          var a = E("td");
+          C.select(a, "clar:dk:" + n, ADDR, "No", TADDR);
+          tr.appendChild(a);
+          dt.appendChild(tr);
+        });
+
+        /* Bucket 1 and 3 */
+        function items(host, list) {
+          list.forEach(function (r) {
+            var d = E("div", "item");
+            d.appendChild(E("h4", null, "Item " + r[0] + ". " + r[1]));
+            d.appendChild(
+              E("p", "pill", "Importance " + r[2] + " · Reliability " + r[3]),
+            );
+            para(d, "What we heard:", r[4]);
+            para(d, "Public answer now:", r[5]);
+            if (r[6])
+              para(
+                d,
+                r.length > 7 && r[0] >= 26
+                  ? "Why it can wait:"
+                  : "Why it matters:",
+                r[6],
+              );
+            para(d, "We need:", r[7]);
+            C.comment(d, "clar:item:" + r[0], "Your answer or comment");
+            host.appendChild(d);
+          });
+        }
+        items(document.getElementById("b1"), B1);
+        items(document.getElementById("b3"), B3);
+
+        /* Bucket 2 */
+        var b2 = table(document.getElementById("b2"), [
+          "#",
+          "Question",
+          "Public answer now",
+          "Support",
+          "Status",
+        ]);
+        B2.forEach(function (r) {
+          var tr = E("tr"),
+            q = E("td");
+          q.appendChild(E("p", null, r[1]));
+          q.appendChild(
+            E("p", "pill", "Importance " + r[2] + " · Reliability " + r[3]),
+          );
+          cell(tr, String(r[0]));
+          tr.appendChild(q);
+          cell(tr, r[4]);
+          cell(tr, r[5]);
+          var s = E("td"),
+            cm = E("div", "hide");
+          function show(v) {
+            cm.classList.toggle("hide", v !== "Edit required");
+          }
+          C.select(s, "clar:b2:" + r[0], B2S, "Assumed", TB2, show);
+          C.comment(cm, "clar:b2:" + r[0] + ":comment", "What should change?");
+          s.appendChild(cm);
+          tr.appendChild(s);
+          b2.appendChild(tr);
+          var cur = C.latest("clar:b2:" + r[0]);
+          show(cur ? cur.value : "");
+        });
+      }
+      C.load().then(build);
+    </script>
+  </body>
+</html>

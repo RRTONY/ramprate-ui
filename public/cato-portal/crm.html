@@ -1,0 +1,657 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="robots" content="noindex,nofollow" />
+    <title>CRM</title>
+    <link rel="stylesheet" href="/cato-portal/portal.css" />
+  </head>
+  <body>
+    <h1>Lead registry and CRM</h1>
+    <p class="note">
+      Imported from the Cato Lead Registry on Dec 5. Change any dropdown or open
+      a box to add a note or rewrite it. Every change is tagged with your name
+      and the date. All leads are registered, confirmed against the Nov 3, Nov
+      12 and Dec 2 registration emails to Colin (a "received" reply counts as
+      confirmed).
+    </p>
+    <div class="filters">
+      <label>Priority<select id="fp"></select></label>
+      <label>Type<select id="ft"></select></label>
+      <label>Status<select id="fs"></select></label>
+      <label
+        >Search<input id="fq" type="text" placeholder="Name or note"
+      /></label>
+      <span class="stamp" id="count"></span>
+    </div>
+    <div id="list"></div>
+    <script src="/cato-portal/common.js"></script>
+    <script>
+      var REG = ["Registered", "Not registered"];
+      var PRI = ["Very High", "High", "Medium", "Low"];
+      var PFILT = [
+        ["vh", "Very High"],
+        ["h", "High / Very High"],
+        ["m", "Medium or Higher"],
+        ["all", "All Priorities"],
+      ];
+      var PCUT = { vh: 0, h: 1, m: 2, all: 3 };
+      var TYP = [
+        "Lender / investment firm",
+        "Referral source",
+        "Individual investor",
+        "Partner / Referral Source",
+      ];
+      var STA = [
+        "Pending",
+        "Contacted",
+        "Responded - scheduling",
+        "Intro call completed",
+        "Interested",
+        "Direct contact with Cato",
+        "In negotiations",
+        "Closed",
+        "Rejected",
+      ];
+      var TREG = { Registered: "good", "Not registered": "warn" };
+      var TPRI = {
+        "Very High": "plum",
+        High: "info",
+        Medium: "neutral",
+        Low: "neutral",
+      };
+      var TTYP = {
+        "Lender / investment firm": "info",
+        "Referral source": "plum",
+        "Individual investor": "warn",
+        "Partner / Referral Source": "plum",
+      };
+      var TSTA = {
+        Pending: "neutral",
+        Contacted: "info",
+        "Responded - scheduling": "info",
+        "Intro call completed": "plum",
+        Interested: "good",
+        "Direct contact with Cato": "good",
+        "In negotiations": "good",
+        Closed: "neutral",
+        Rejected: "bad",
+      };
+      var L = [
+        {
+          n: "Point72",
+          co: "Point72 Private Capital",
+          ppl: "Alex Greeley; Todd Hirsch; Jack Aroesty",
+          src: "Gary Silverman",
+          pri: "Very High",
+          typ: "Lender / investment firm",
+          st: "Direct contact with Cato",
+          int: "Main debt financing",
+          amt: "$50M-$350M",
+          next: "Direct call, access to data room.",
+          prof: "Active GPU lending practice; prefers deals of $50M-$350M.",
+          notes:
+            "Questions on co-lo and why so many hardware suppliers. Concerned about customer fragmentation. Does not like notetakers; Zoom only (call not recorded).",
+          hist: "2026-11-25 Gary introduced Alex and Tony; 2026-11-27 call set for Dec 1; 2026-12-01 intro call (Zoom, no notetaker); 2026-12-02 Jack Aroesty emailed Cato (Breanne, Colin, Dean) with Alex, Tony and Gary copied, Point72 compliance copied (NDA likely)",
+          reg: "2026-12-02",
+          own: "Alex / Tony",
+          last: "2026-12-02",
+          web: "https://www.point72.com",
+          self: "Calls itself a leading global alternative investment firm led by Steven A. Cohen, with multi-strategy investing that includes private credit and venture.",
+        },
+        {
+          n: "Houlihan Lokey",
+          co: "Houlihan Lokey",
+          ppl: "Mark Goldman",
+          src: "RampRate",
+          pri: "High",
+          typ: "Lender / investment firm",
+          st: "Intro call completed",
+          int: "Main debt financing",
+          next: "Confirm next step with Mark",
+          prof: "Investment bank / advisor; potential debt placement channel.",
+          notes:
+            "Tony is building a Houlihan narrative (Beyond Cato email). Alex's idea in the Monday review: ask Houlihan for introductions without a retainer or extra fee, and let Pura Vida interest follow.",
+          hist: "Spoke with Mark Goldman (date to confirm)",
+          reg: "2026-11-03",
+          own: "Tony",
+          web: "https://www.hl.com",
+          self: "Calls itself a leading global investment bank spanning deal-making, capital raising, restructuring and valuation advisory.",
+        },
+        {
+          n: "Top Tier Impact",
+          co: "Top Tier Impact",
+          ppl: "Alessa Berg",
+          src: "RampRate",
+          pri: "High",
+          typ: "Lender / investment firm",
+          st: "Contacted",
+          int: "Main debt financing",
+          next: "No reply yet to brief or three follow-ups; try a call or Tony direct",
+          prof: "Impact investor.",
+          hist: "2026-11-17 brief sent (Alex); 2026-11-20 follow-up (admin); 2026-11-23 follow-up (admin); 2026-11-25 call request (admin)",
+          reg: "2026-11-03",
+          own: "Alex / Tony",
+          last: "2026-11-25",
+          web: "https://www.toptierimpact.com",
+          self: "Global ecosystem of investors, entrepreneurs and corporate leaders, with an investment advisory, a corporate strategy practice and a worldwide private network.",
+        },
+        {
+          n: "Upper90",
+          co: "Upper90",
+          src: "via portfolio",
+          pri: "Low",
+          typ: "Lender / investment firm",
+          st: "Pending",
+          int: "Main debt financing",
+          next: "Confirm contact and outreach status",
+          notes:
+            "Registered in first batch; Colin said Cato had a brief exchange that went nowhere and agreed RampRate can pursue it. No outreach found in Alex's mail.",
+          reg: "2026-11-03",
+          web: "https://www.upper90.io",
+          self: "Hybrid investment firm that uses data to offer tailored debt and equity to technology companies with predictable revenue or collateral; leads with credit.",
+        },
+        {
+          n: "Victory Park",
+          co: "Victory Park Capital",
+          src: "via portfolio",
+          pri: "Medium",
+          typ: "Lender / investment firm",
+          st: "Pending",
+          int: "Main debt financing",
+          next: "Confirm contact and outreach status",
+          notes: "Registered in first batch; no outreach found in Alex's mail.",
+          reg: "2026-11-03",
+        },
+        {
+          n: "Stonepeak",
+          co: "Stonepeak",
+          ppl: "Michael Leitner",
+          src: "Gary Silverman",
+          pri: "Medium",
+          typ: "Lender / investment firm",
+          st: "Contacted",
+          int: "Main debt financing",
+          next: "Follow up via Gary",
+          notes: "Pitched by Gary.",
+          hist: "2026-11-24 pitched by Gary",
+          reg: "2026-12-02",
+          own: "Gary",
+          last: "2026-11-24",
+          web: "https://www.stonepeak.com",
+          self: "Leading alternative investment firm concentrated on infrastructure; about $98B under management as of June 2026.",
+        },
+        {
+          n: "Monroe Capital",
+          co: "Monroe Capital",
+          ppl: "Chairman (name to confirm)",
+          src: "Gary Silverman",
+          pri: "Medium",
+          typ: "Lender / investment firm",
+          st: "Contacted",
+          int: "Main debt financing",
+          next: "Follow up via Gary",
+          notes: "Pitched by Gary.",
+          hist: "2026-11-24 pitched by Gary",
+          reg: "2026-12-02",
+          own: "Gary",
+          last: "2026-11-24",
+          web: "https://monroecap.com",
+          self: "Private credit provider to U.S. and Canadian borrowers, founded 2004, with $23.6B of committed and managed capital as of Oct 1, 2026.",
+        },
+        {
+          n: "Everberg Capital",
+          co: "Everberg Capital",
+          ppl: "Founder (name to confirm)",
+          src: "Gary Silverman",
+          pri: "Medium",
+          typ: "Lender / investment firm",
+          st: "Contacted",
+          int: "Main debt financing",
+          next: "Follow up via Gary",
+          notes: "Pitched by Gary.",
+          hist: "2026-11-24 pitched by Gary",
+          reg: "2026-12-02",
+          own: "Gary",
+          last: "2026-11-24",
+          web: "https://www.everbergcapital.com",
+          self: "Private capital investment firm focused mainly on U.S. mid-sized companies, offering custom funding and hands-on operating help.",
+        },
+        {
+          n: "S2G",
+          co: "S2G",
+          ppl: "Brian O'Connor; Sanjeev Krishnan; Jessica Murphy",
+          src: "Gary Silverman",
+          pri: "Medium",
+          typ: "Lender / investment firm",
+          st: "Contacted",
+          int: "Main debt financing",
+          next: "Confirm contact",
+          notes:
+            "Gary flagged the $200M line may be outside their current range.",
+          hist: "2026-11-26 pitched by Gary",
+          reg: "2026-12-02",
+          own: "Gary",
+          last: "2026-11-26",
+          web: "https://www.s2ginvestments.com",
+          self: "Multi-asset investment firm backing durable businesses in food and agriculture, energy and oceans; about $2.8B under management as of May 2026.",
+        },
+        {
+          n: "Star Mountain",
+          co: "Star Mountain Capital",
+          ppl: "Brett Hickey; Steven Bold",
+          src: "Gary Silverman",
+          pri: "Low",
+          typ: "Lender / investment firm",
+          st: "Rejected",
+          int: "Main debt financing",
+          next: "None; Gary will find another deal for them",
+          notes: "Steven Bold passed after a close look (Gary's reply, Dec 2).",
+          hist: "2026-11-27 pitched by Gary (Brett Hickey); 2026-12-02 passed (Steven Bold)",
+          reg: "2026-12-02",
+          own: "Gary",
+          last: "2026-12-02",
+          web: "https://www.starmountain.com",
+          self: "Employee-owned manager using AI and data to invest in the U.S. lower middle market; about $5B under management across credit, private equity and secondaries.",
+        },
+        {
+          n: "CIV",
+          co: "CIV",
+          ppl: "Mitchell Brady; Jeff Rosenthal",
+          src: "RampRate",
+          pri: "Low",
+          typ: "Lender / investment firm",
+          st: "Rejected",
+          int: "Main debt financing",
+          next: "None; keep in the registry for the record",
+          notes: "Passed on the deal by email.",
+          hist: "2026-11-19 call (CATO / CIV / RampRate, Fireflies); 2026-11-24 pass email",
+          reg: "2026-12-02",
+          own: "Alex",
+          last: "2026-11-24",
+          web: "https://civ.co",
+          self: "Investor and developer of technology companies of civilizational consequence.",
+        },
+        {
+          n: "Little River",
+          co: "Little River",
+          src: "DecentraNet (Matt McKibbin)",
+          pri: "Medium",
+          typ: "Lender / investment firm",
+          st: "Interested",
+          int: "Main debt financing",
+          next: "Confirm current status with Dean",
+          prof: "Lead sourced through DecentraNet.",
+          notes:
+            "Registered explicitly in the Lender Search Agreement; listed as already registered in the Dec 2 email.",
+          own: "Alex / Tony",
+          web: "https://www.littlerivercompanies.com",
+          self: "From Kyle Bishop's Sep 29 email: executed an 85MW facility with GPUs as collateral in 2025 and wants a similar transaction in 2026. Site not read.",
+        },
+        {
+          n: "Nikhil Kalghatgi",
+          co: "Teddy Capital",
+          ppl: "Nikhil Kalghatgi",
+          src: "RampRate",
+          pri: "High",
+          typ: "Individual investor",
+          st: "Intro call completed",
+          int: "Main debt financing",
+          next: "Confirm interest; answer his default and priority-of-payment questions; send FAQ",
+          prof: "Runs a family office, Teddy Capital.",
+          notes:
+            "Registered as personal plus referrer, not as the family office alone. Wants to see where default credit lands, who is next in line, and what liquidity backs it; as of Nov 30 not yet answered properly. Tony's friend; has met Dean.",
+          hist: "2026-11-24 call (Fireflies)",
+          reg: "2026-12-02",
+          own: "Alex / Tony",
+          last: "2026-11-24",
+        },
+        {
+          n: "Cristina Ventura",
+          co: "White Star Capital; Catalyst Group",
+          ppl: "Cristina Ventura",
+          src: "RampRate",
+          pri: "Low",
+          typ: "Referral source",
+          st: "Intro call completed",
+          notes: "Passed as an investor; may become a referrer.",
+          hist: "2026-11-23 call (Fireflies)",
+          reg: "2026-12-02",
+          own: "Alex",
+          last: "2026-11-23",
+          web: "https://www.whitestarcapital.com",
+          self: "Early-stage investor from pre-seed to Series B. On the Nov 23 call: $1.6B under management, $5M-$30M per company, focused on AI, longevity, health and well-being.",
+        },
+        {
+          n: "Tyler Kolodny",
+          ppl: "Tyler Kolodny",
+          src: "RampRate",
+          pri: "Medium",
+          typ: "Individual investor",
+          st: "Interested",
+          int: "SAFE",
+          amt: "$50K",
+          next: "Confirm intro and amount; send SAFE materials",
+          prof: "Individual investor; SAFE only.",
+          notes:
+            "Dean connected Breanne with Tyler; Tony thinks he is ready to write a check; SAFE documents are straightforward. Colin wants to avoid overselling the SAFE.",
+          hist: "2026-11-30 discussed in the weekly review (Fireflies)",
+          reg: "2026-12-02",
+          last: "2026-11-30",
+        },
+        {
+          n: "Gary Silverman",
+          co: "White & Case",
+          ppl: "Gary Silverman",
+          src: "RampRate",
+          pri: "High",
+          typ: "Referral source",
+          st: "Closed",
+          next: "Confirm with Dean",
+          prof: "Introducing lenders (Stonepeak, Monroe, Everberg and others).",
+          notes: "Dean said Nov 24 he does not know who Gary is.",
+          hist: "Ongoing; latest Nov 27",
+          reg: "2026-12-02",
+          own: "Alex / Tony",
+          last: "2026-11-27",
+          web: "https://www.whitecase.com",
+        },
+        {
+          n: "DecentraNet",
+          co: "DecentraNet",
+          ppl: "Matt McKibbin; Ted Moskovitz",
+          src: "RampRate",
+          pri: "Medium",
+          typ: "Referral source",
+          st: "In negotiations",
+          int: "Main debt financing; Pura Vida",
+          next: "Close out terms in writing",
+          prof: "Referral partner; sourced Little River.",
+          notes:
+            "Nov 24 terms: DecentraNet gets 50% of cash compensation on completed Cato financings.",
+          hist: "2026-11-03, 11-12, 11-17, 11-24 calls (Fireflies); 2026-11-24 Quick Agreements email",
+          reg: "2026-11-12",
+          own: "Tony / Josh",
+          last: "2026-11-24",
+          web: "https://www.decentranet.com",
+          self: "Self-funded partnership in cutting-edge technology that invests its own permanent capital in innovations meant to advance human well-being.",
+        },
+        {
+          n: "Exurgy",
+          co: "Exurgy",
+          ppl: "Ted Moskovitz; Eric Bravick",
+          src: "DecentraNet",
+          pri: "Low",
+          typ: "Partner / Referral Source",
+          st: "Intro call completed",
+          next: "Confirm role (lender, partner or referral source)",
+          prof: "Power orchestration partner for Cato sites.",
+          notes:
+            "Moskovitz registered personally in the Nov 12 batch; Exurgy registered as a company in the Dec 2 batch (contacts Moskovitz and Bravick).",
+          hist: "2026-11-05 call; 2026-11-19 Dean visit",
+          reg: "2026-12-02",
+          own: "Tony",
+          last: "2026-11-19",
+          web: "https://www.exurgy.ai",
+          self: "Operating in stealth; says it is building the internet of power through agentic energy orchestration.",
+        },
+        {
+          n: "Eric Pulier",
+          ppl: "Eric Pulier",
+          src: "RampRate",
+          pri: "Medium",
+          typ: "Individual investor",
+          st: "Pending",
+          next: "Confirm interest and amount",
+          prof: "Registered angel.",
+          reg: "2026-11-12",
+        },
+        {
+          n: "Peter Diamandis",
+          co: "XPRIZE",
+          ppl: "Peter Diamandis",
+          src: "RampRate",
+          pri: "Medium",
+          typ: "Individual investor",
+          st: "Pending",
+          next: "Confirm interest and amount",
+          prof: "Registered angel.",
+          reg: "2026-11-12",
+        },
+        {
+          n: "Alexander Simpson",
+          co: "Paragon",
+          ppl: "Alexander Simpson",
+          src: "RampRate",
+          pri: "Medium",
+          typ: "Lender / investment firm",
+          st: "Intro call completed",
+          int: "Main debt financing",
+          next: "Send the deal sheet (amount, collateral, repayment terms)",
+          notes:
+            "Cato was ranked first of about 13 opportunities in Tony's capital rankings. Alex Simpson wants a quick fit assessment.",
+          hist: "2026-11-30 call: Alex Simpson asked for a deal sheet (Fireflies)",
+          reg: "2026-12-02",
+          own: "Tony",
+          last: "2026-11-30",
+          web: "https://www.paragonia.io",
+          self: "Private holding company that invests its own capital directly in fund managers and companies, without a fund's deadlines.",
+        },
+        {
+          n: "William Quigley",
+          co: "Clearstone",
+          ppl: "William Quigley",
+          src: "Tony Greenberg",
+          pri: "Medium",
+          typ: "Lender / investment firm",
+          st: "Contacted",
+          int: "Main debt financing",
+          next: "Follow up",
+          hist: "2026-11-17 Tony emailed William",
+          reg: "2026-12-02",
+          own: "Tony",
+          last: "2026-11-17",
+          web: "https://www.clearstone.com",
+          self: "Early-stage lead investor in technology companies; $650M deployed across three funds.",
+        },
+        {
+          n: "George Rockett",
+          co: "DatacenterDynamics; Yotta",
+          ppl: "George Rockett",
+          src: "Mutual",
+          pri: "Low",
+          typ: "Referral source",
+          st: "Intro call completed",
+          int: "Main debt financing, SAFE",
+          next: "Push for introductions",
+          notes:
+            "Breanne to confirm George's follow-up information (Monday review).",
+          hist: "2026-11-02 and 2026-11-17 calls (Fireflies)",
+          reg: "2026-12-02",
+          own: "Alex / Tony",
+          last: "2026-11-17",
+          web: "https://www.datacenterdynamics.com; https://www.yotta-event.com",
+        },
+        {
+          n: "Roman Pacewicz",
+          co: "Pace Strategy Group",
+          ppl: "Roman Pacewicz",
+          src: "RampRate",
+          pri: "Medium",
+          typ: "Partner / Referral Source",
+          st: "Intro call completed",
+          next: "Confirm whether investor or referrer",
+          notes: "Brief sent after the call.",
+          hist: "2026-11-24 call; 2026-11-24 brief sent",
+          reg: "2026-12-02",
+          own: "Alex / Tony",
+          last: "2026-11-24",
+          web: "https://www.pacestrategygroup.com",
+          self: "Strategic technology consulting for clients from start-ups to multinationals, focused on networking, 5G and edge.",
+        },
+        {
+          n: "Trevor Neilson",
+          co: "Prometheus Hyperscale; WasteFuel",
+          ppl: "Trevor Neilson",
+          src: "RampRate",
+          pri: "Medium",
+          typ: "Referral source",
+          st: "Pending",
+          next: "Confirm outreach status",
+          reg: "2026-12-02",
+          web: "https://prometheushyperscale.com",
+          self: "Per its press release: builds next-generation hyperscale data centers for AI, with energy first.",
+        },
+        {
+          n: "Anthony Bay",
+          co: "Techquity",
+          ppl: "Anthony Bay",
+          src: "RampRate",
+          pri: "Medium",
+          typ: "Referral source",
+          st: "Responded - scheduling",
+          next: "Call moved to week of Dec 14",
+          reg: "2026-12-02",
+          web: "https://techquity.ai",
+          self: "Technology governance and strategy advisory founded by Anthony Bay (from his own blog; not a site tagline).",
+        },
+        {
+          n: "Gordon Baier",
+          co: "Gigawatt",
+          ppl: "Gordon Baier",
+          src: "RampRate",
+          pri: "Low",
+          typ: "Partner / Referral Source",
+          st: "Pending",
+          next: "Confirm status",
+          reg: "2026-12-02",
+          web: "https://www.gigawatt.land",
+          self: "Per Gordon Baier in local press: co-located power generation, long-duration storage and industrial development on Marcou Mesa near Holbrook, Arizona.",
+        },
+      ];
+
+      function slug(s) {
+        return s
+          .toLowerCase()
+          .replace(/[^a-z0-9]+/g, "-")
+          .replace(/^-|-$/g, "");
+      }
+      function histLines(s) {
+        return (s || "").split(/;\s+(?=\d{4}-\d{2}-\d{2})/).join("\n");
+      }
+      function fillp(sel) {
+        PFILT.forEach(function (p) {
+          sel.appendChild(new Option(p[1], p[0]));
+        });
+        sel.value = "m";
+      }
+      function fill(sel, all, opts) {
+        sel.appendChild(new Option(all, ""));
+        opts.forEach(function (o) {
+          sel.appendChild(new Option(o, o));
+        });
+      }
+      fillp(document.getElementById("fp"));
+      fill(document.getElementById("ft"), "All types", TYP);
+      fill(document.getElementById("fs"), "All statuses", STA);
+      var cards = [];
+
+      function build() {
+        var list = document.getElementById("list");
+        list.textContent = "";
+        cards = [];
+        L.forEach(function (r) {
+          var id = "crm:" + slug(r.n);
+          var card = C.el("div", "rec");
+          var h = C.el("h3");
+          var first = (r.web || "").split(";")[0].trim();
+          if (first) {
+            var a = C.el("a", null, r.n);
+            a.href = first;
+            a.target = "_blank";
+            a.rel = "noopener";
+            h.appendChild(a);
+          } else h.appendChild(document.createTextNode(r.n));
+          var other = "";
+          if (r.ppl && r.ppl !== r.n) other = r.ppl;
+          if (r.ppl === r.n && r.co && r.co !== r.n) other = r.co;
+          if (!r.ppl && r.co && r.co !== r.n) other = r.co;
+          if (other) h.appendChild(document.createTextNode(" (" + other + ")"));
+          card.appendChild(h);
+          var bits = [];
+          if (r.src) bits.push("Referral source: " + r.src);
+          if (r.own) bits.push("RampRate owner: " + r.own);
+          if (r.int) bits.push("Interested in: " + r.int);
+          if (r.amt) bits.push("Amount discussed: " + r.amt);
+          if (r.reg) bits.push("Registered: " + r.reg);
+          if (r.last) bits.push("Last contact: " + r.last);
+          card.appendChild(
+            C.el("p", null, bits.join(". ") + (bits.length ? "." : "")),
+          );
+          var row = C.el("div", "row");
+          function dd(label, key, opts, def, tones) {
+            var l = C.el("label", null, label);
+            var s = C.select(l, id + ":" + key, opts, def, tones, apply);
+            row.appendChild(l);
+            return s;
+          }
+          dd("Registration", "reg", REG, "Registered", TREG);
+          var sp = dd("Priority", "pri", PRI, r.pri, TPRI);
+          var stt = dd("Type", "typ", TYP, r.typ, TTYP);
+          var ss = dd("Status", "st", STA, r.st, TSTA);
+          card.appendChild(row);
+          var base = [r.prof, r.self ? "Self-described: " + r.self : ""]
+            .filter(Boolean)
+            .join("\n\n");
+          C.field(card, id + ":summary", "Summary", base);
+          C.field(card, id + ":next", "Next steps", r.next || "");
+          C.field(card, id + ":notes", "Notes", r.notes || "");
+          C.field(card, id + ":hist", "Contact history", histLines(r.hist));
+          list.appendChild(card);
+          cards.push({
+            el: card,
+            p: sp,
+            t: stt,
+            s: ss,
+            text: (
+              r.n +
+              " " +
+              (r.co || "") +
+              " " +
+              (r.ppl || "") +
+              " " +
+              (r.notes || "") +
+              " " +
+              (r.hist || "")
+            ).toLowerCase(),
+          });
+        });
+        apply();
+      }
+      function apply() {
+        var cut = PCUT[document.getElementById("fp").value],
+          ft = document.getElementById("ft").value,
+          fs = document.getElementById("fs").value,
+          q = document.getElementById("fq").value.toLowerCase();
+        var n = 0;
+        cards.forEach(function (c) {
+          var ok =
+            PRI.indexOf(c.p.value) <= cut &&
+            (!ft || c.t.value === ft) &&
+            (!fs || c.s.value === fs) &&
+            (!q || c.text.indexOf(q) > -1);
+          c.el.classList.toggle("hide", !ok);
+          if (ok) n++;
+        });
+        document.getElementById("count").textContent =
+          n + " of " + L.length + " shown";
+      }
+      ["fp", "ft", "fs"].forEach(function (i) {
+        document.getElementById(i).onchange = apply;
+      });
+      document.getElementById("fq").oninput = apply;
+      C.load().then(build);
+    </script>
+  </body>
+</html>

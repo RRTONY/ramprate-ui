@@ -18,6 +18,8 @@ const disallow = [
   "/artifacts/admin",
   // Internal tool, not public content.
   "/flow/admin",
+  // Private customer portal for Cato and RampRate only.
+  "/cato-portal",
   // Tokenless duplicate of /flow/peer-review/[token] - no trailing slash since
   // Next serves this route without one (no trailingSlash config), and a
   // trailing-slash disallow entry only prefix-matches paths that have one.
