@@ -34,7 +34,9 @@ export default function PrescreenForm({
     const src = new URLSearchParams(window.location.search).get("src");
     setResult({
       kind: "ok",
-      href: roleApplyUrl({ apply_url: applyUrl, role_id: roleId }, src),
+      href: applyUrl.startsWith("mailto:")
+        ? applyUrl
+        : roleApplyUrl({ apply_url: applyUrl, role_id: roleId }, src),
     });
   }
 
