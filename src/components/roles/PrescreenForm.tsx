@@ -12,9 +12,13 @@ const inputClass =
 export default function PrescreenForm({
   roleId,
   applyUrl,
+  ctaLabel = "Continue to application",
+  ctaNote = "You will be taken to our application form. Please answer the same two questions there.",
 }: {
   roleId: string;
   applyUrl: string;
+  ctaLabel?: string;
+  ctaNote?: string;
 }) {
   const [exp, setExp] = useState("");
   const [rel, setRel] = useState("");
@@ -110,12 +114,9 @@ export default function PrescreenForm({
                   rel="noopener"
                   className="inline-flex min-h-11 items-center justify-center rounded-md bg-gold px-6 py-3 text-sm font-semibold text-dark transition-opacity hover:opacity-90"
                 >
-                  Continue to application
+                  {ctaLabel}
                 </a>
-                <p className="text-xs text-ink-mid">
-                  You will be taken to our application form. Please answer the
-                  same two questions there.
-                </p>
+                <p className="text-xs text-ink-mid">{ctaNote}</p>
               </>
             ) : (
               <p className={warn}>The application link is not set up yet.</p>
