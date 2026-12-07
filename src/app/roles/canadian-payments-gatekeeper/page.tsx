@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import CopyQuestions from "@/components/roles/CopyQuestions";
 import KeyRingArt from "@/components/roles/KeyRingArt";
 import PrescreenForm from "@/components/roles/PrescreenForm";
+import { KNOCKOUTS } from "@/lib/roles";
 
 const title = "Canadian Payments & Digital Assets Gatekeeper";
 const description =
@@ -85,68 +86,34 @@ export default function GatekeeperRolePage() {
             <h1 className="mb-5 font-display text-[clamp(2rem,5vw,3.25rem)] font-bold leading-[1.08] text-ink">
               {title}
             </h1>
-            <p className="text-lg leading-relaxed text-ink-mid">
-              Small shops pay more to take a card than the big chain down the
-              street does, and many newcomer families in Canada can&apos;t get a
-              fair merchant account at all. We&apos;d like to help change that,
-              and we&apos;re looking for the people who know who to call.
+            <p className="mb-3 font-display text-2xl font-bold text-ink sm:text-3xl">
+              Open doors. Stay through the deal.
             </p>
-            <p className="mt-5 rounded-md border-l-4 border-[oklch(0.53_0.21_24)] bg-white px-4 py-3 text-sm leading-relaxed text-ink">
-              <strong>Before you apply:</strong> this role is for people with at
-              least 3 years of hands-on experience in Canadian payments,
-              fintech, digital assets or public-company finance, and at least 10
-              years of professional relationships in those worlds.
+            <p className="text-pretty text-lg leading-relaxed text-ink-mid">
+              Bring Canadian payments decision-makers to the table, shape
+              partnership terms, and stay involved through closing. You&apos;ll
+              help a Canadian payments company bring independent shops and
+              restaurants onto its platform.
             </p>
+            <p className="mt-4 text-sm leading-relaxed text-ink">
+              Fractional contractor. Hourly or retainer, plus performance-based
+              pay. Work from anywhere with an established Canadian network.
+            </p>
+            <p className="mt-5 rounded-md border-l-4 border-gold bg-white px-4 py-3 text-sm leading-relaxed text-ink">
+              <strong>Before you apply:</strong> you&apos;ll need at least{" "}
+              {KNOCKOUTS.experienceMin} years of hands-on experience and at
+              least {KNOCKOUTS.relationshipsMin} years of professional
+              relationships in Canadian payments, fintech, digital assets or
+              public-company finance.
+            </p>
+            <a
+              href="#apply"
+              className="mt-5 inline-flex min-h-11 items-center justify-center rounded-md bg-gold px-5 py-3 text-center text-sm font-semibold text-dark hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-dark"
+            >
+              Check your eligibility
+            </a>
           </div>
           <KeyRingArt />
-        </div>
-      </div>
-
-      <div className={band}>
-        <div className={wrap}>
-          <h2 className={h2}>About RampRate</h2>
-          <p className={body}>
-            RampRate is a B Lab certified advisory firm. For more than 25 years
-            we&apos;ve sat at the table for buyers such as Microsoft, eBay,
-            Sony, Intel and Nike, and we&apos;ve advised on over $10B in
-            infrastructure and technology transactions. We&apos;re principals
-            only, with no staffing pyramid. As AI takes over the transactional
-            work, we think trusted relationships matter more than ever, so we
-            build our work around them.
-          </p>
-          <div className="mt-4 grid gap-3">
-            <div className={card}>
-              <strong className="mb-1 block font-display text-lg">
-                Our mission
-              </strong>
-              We help organizations make big technology and infrastructure
-              decisions with honest data and the right people in the room, so
-              the value is shared fairly between buyers, sellers and the
-              communities around them.
-            </div>
-            <div className={card}>
-              <strong className="mb-1 block font-display text-lg">
-                Our vision
-              </strong>
-              A world where access to great infrastructure, capital and payments
-              doesn&apos;t depend on how big you are or who you know.
-            </div>
-            <div className={card}>
-              <strong className="mb-2 block font-display text-lg">
-                Our values
-              </strong>
-              <ul className="flex flex-wrap gap-2">
-                {values.map((v) => (
-                  <li
-                    key={v}
-                    className="rounded-full border border-[oklch(0.91_0.007_210)] bg-white px-3 py-1.5 text-sm"
-                  >
-                    {v}
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </div>
         </div>
       </div>
 
@@ -196,6 +163,54 @@ export default function GatekeeperRolePage() {
         </div>
       </div>
 
+      <div className={`${band} ${rule}`}>
+        <div className={wrap}>
+          <h2 className={h2}>About RampRate</h2>
+          <p className={body}>
+            RampRate is a B Lab certified advisory firm. For more than 25 years
+            we&apos;ve sat at the table for buyers such as Microsoft, eBay,
+            Sony, Intel and Nike, and we&apos;ve advised on over $10B in
+            infrastructure and technology transactions. We&apos;re principals
+            only, with no staffing pyramid. As AI takes over the transactional
+            work, we think trusted relationships matter more than ever, so we
+            build our work around them.
+          </p>
+          <div className="mt-4 grid gap-3">
+            <div className={card}>
+              <strong className="mb-1 block font-display text-lg">
+                Our mission
+              </strong>
+              We help organizations make big technology and infrastructure
+              decisions with honest data and the right people in the room, so
+              the value is shared fairly between buyers, sellers and the
+              communities around them.
+            </div>
+            <div className={card}>
+              <strong className="mb-1 block font-display text-lg">
+                Our vision
+              </strong>
+              A world where access to great infrastructure, capital and payments
+              doesn&apos;t depend on how big you are or who you know.
+            </div>
+            <div className={card}>
+              <strong className="mb-2 block font-display text-lg">
+                Our values
+              </strong>
+              <ul className="flex flex-wrap gap-2">
+                {values.map((v) => (
+                  <li
+                    key={v}
+                    className="rounded-full border border-[oklch(0.91_0.007_210)] bg-white px-3 py-1.5 text-sm"
+                  >
+                    {v}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+
       <div className={`${band} bg-[oklch(0.44_0.07_205)]`}>
         <div className={wrap}>
           <h2 className="mb-4 font-display text-[clamp(1.5rem,3vw,2rem)] font-bold leading-tight text-white">
@@ -208,10 +223,17 @@ export default function GatekeeperRolePage() {
           </ol>
           <CopyQuestions questions={questions} />
 
-          <div id="apply" className="mt-6 rounded-xl bg-white p-6 sm:p-7">
+          <section
+            id="apply"
+            aria-labelledby="eligibility-heading"
+            className="mt-6 scroll-mt-24 rounded-xl bg-white p-6 sm:p-7"
+          >
+            <h2 id="eligibility-heading" className={h2}>
+              Check your eligibility
+            </h2>
             <p className="mb-5 text-sm text-ink-mid">
-              Answer both questions first. You can only continue if you meet
-              both minimums.
+              Meet both minimums to unlock the link to book 15 minutes with
+              Tony.
             </p>
             <PrescreenForm
               roleId="ROLE-002"
@@ -219,7 +241,7 @@ export default function GatekeeperRolePage() {
               ctaLabel="Book 15 minutes with Tony"
               ctaNote="Please have your answers, your LinkedIn profile and your resume ready."
             />
-          </div>
+          </section>
 
           <p className="mt-6 text-sm text-white">
             Know someone special? Send them this page. If your referral lands,
