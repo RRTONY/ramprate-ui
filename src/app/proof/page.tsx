@@ -440,46 +440,52 @@ export default function ProofPage() {
         </div>
       </section>
 
-      {/* 25-Year Foundation */}
-      <section className="relative overflow-hidden py-20 sm:py-28 bg-[oklch(0.96_0.01_80)]">
+      {/* 25-Year Foundation: compact history, closed by default */}
+      <section className="relative overflow-hidden py-10 sm:py-14 bg-[oklch(0.96_0.01_80)]">
         <div className="relative z-10 max-w-[1180px] mx-auto px-5 sm:px-8">
-          <span className={eyebrowClass}>The 25-Year Foundation</span>
-          <h2 className="mt-4 text-3xl sm:text-4xl font-bold tracking-tight font-display text-[oklch(0.24_0.02_172)]">
-            New categories. Old discipline.
-          </h2>
-          <p className="mt-4 max-w-2xl text-base leading-relaxed text-[oklch(0.42_0.02_168)] font-body">
-            The recent work is credible because it sits on decades of measurable
-            results inside complex enterprises.
-          </p>
-          <div className="mt-8 grid sm:grid-cols-2 lg:grid-cols-5 border-t border-[oklch(0.88_0.01_117)]">
-            {LEGACY_RESULTS.map((r, i) => (
-              <div
-                key={r.value}
-                className={`pt-6 pb-2 border-[oklch(0.88_0.01_117)] ${
-                  i % 2 !== 0 ? "sm:border-l sm:pl-6" : ""
-                } ${i !== 0 ? "lg:border-l lg:pl-5" : ""}`}
+          <details
+            id="history"
+            className="group border-y border-[oklch(0.88_0.01_117)]"
+          >
+            <summary className="flex min-h-11 cursor-pointer items-center justify-between gap-4 py-3 font-display text-xl sm:text-2xl font-bold text-[oklch(0.24_0.02_172)]">
+              <span>
+                The 25-year record
+                <span className="block text-sm font-normal text-[oklch(0.42_0.02_168)] font-body">
+                  New categories, old discipline: five measurable results
+                </span>
+              </span>
+              <span
+                aria-hidden="true"
+                className="text-[oklch(0.43_0.14_298)] transition-transform group-open:rotate-45"
               >
-                <div className="text-xl font-bold text-[oklch(0.24_0.02_172)] font-display">
-                  {r.value}
-                </div>
-                <p className="mt-2 text-sm leading-relaxed text-[oklch(0.42_0.02_168)] font-body">
-                  {r.desc}
-                  {r.link && (
-                    <>
-                      {" "}
-                      <Link
-                        href={r.link.href}
-                        className="text-[oklch(0.43_0.14_298)] hover:text-[oklch(0.53_0.14_298)] underline underline-offset-2"
-                      >
-                        {r.link.label}
-                      </Link>
-                      .
-                    </>
-                  )}
-                </p>
-              </div>
-            ))}
-          </div>
+                +
+              </span>
+            </summary>
+            <ul className="grid gap-x-8 gap-y-4 pb-6 sm:grid-cols-2 lg:grid-cols-3">
+              {LEGACY_RESULTS.map((r) => (
+                <li key={r.value}>
+                  <strong className="block text-base text-[oklch(0.24_0.02_172)] font-display">
+                    {r.value}
+                  </strong>
+                  <span className="text-sm leading-relaxed text-[oklch(0.42_0.02_168)] font-body">
+                    {r.desc}
+                    {r.link && (
+                      <>
+                        {" "}
+                        <Link
+                          href={r.link.href}
+                          className="text-[oklch(0.43_0.14_298)] hover:text-[oklch(0.53_0.14_298)] underline underline-offset-2"
+                        >
+                          {r.link.label}
+                        </Link>
+                        .
+                      </>
+                    )}
+                  </span>
+                </li>
+              ))}
+            </ul>
+          </details>
         </div>
       </section>
 

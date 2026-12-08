@@ -96,3 +96,15 @@ describe("/proof headline numbers appear once (M11)", () => {
     expect(count(/40% saved/g)).toBe(1);
   });
 });
+
+describe("/proof older work is a compact disclosure (M11)", () => {
+  const block = src.slice(src.indexOf('id="history"') - 80, src.indexOf('id="history"') + 200);
+  it("uses a native details element, closed by default", () => {
+    expect(src).toMatch(/<details\s+id="history"/);
+    expect(block).not.toMatch(/\bopen\b(?!=)/);
+    expect(src).toContain("<summary");
+  });
+  it("no longer renders the five-column legacy grid", () => {
+    expect(src).not.toContain("lg:grid-cols-5");
+  });
+});
