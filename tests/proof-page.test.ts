@@ -85,3 +85,14 @@ describe("/proof logo wall (M11)", () => {
     expect(src).toContain("the buyer, terms and our advisory scope remain confidential");
   });
 });
+
+describe("/proof headline numbers appear once (M11)", () => {
+  const count = (re: RegExp) => src.match(re)?.length ?? 0;
+  it("$10B+, 50+, $13M, 27% and 40% each appear once", () => {
+    expect(count(/\$10B\+/g)).toBe(1);
+    expect(count(/50\+/g)).toBe(1);
+    expect(count(/\$13M/g)).toBe(1);
+    expect(count(/27% (savings|saved)/g)).toBe(1);
+    expect(count(/40% saved/g)).toBe(1);
+  });
+});

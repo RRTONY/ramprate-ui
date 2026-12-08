@@ -132,12 +132,12 @@ const LEGACY_RESULTS = [
     desc: "Seven data centers, cloud and managed services benchmarked. Costs reduced 26% and SLAs improved 74%.",
   },
   {
-    value: "50+ Microsoft studies",
-    desc: "Digital media, product, market and alliance research built for decisions, not shelfware.",
+    value: "Research for Microsoft",
+    desc: "Digital media, product, market and alliance studies built for decisions, not shelfware.",
   },
   {
-    value: "27% savings at eBay",
-    desc: "Contract economics improved while strategic supplier relationships became stronger.",
+    value: "Stronger at eBay",
+    desc: "Contract economics improved while strategic supplier relationships became stronger; eBay's data center lead says so below.",
   },
   {
     value: "40% saved under urgency",
