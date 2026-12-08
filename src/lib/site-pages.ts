@@ -8,6 +8,15 @@ export interface SitePage {
 
 export const SITE_PAGES: SitePage[] = [
   {
+    title: "Who we serve and why",
+    path: "/practices",
+    type: "page",
+    keywords:
+      "find your practice who we serve and why choose a practice problem directory syzygy stratum sourcing biochain impactsoul torque",
+    description:
+      "Start with your problem. See who each of RampRate's six practices serves, why the work matters, and which team to talk to.",
+  },
+  {
     title: "Connect with RampRate",
     path: "/connect",
     type: "page",
@@ -140,13 +149,13 @@ export const SITE_PAGES: SitePage[] = [
       "RampRate's engagement model: exclusive mandates, one-party fees, and fully transparent deal structure. 25 years, $10B+ in decisions structured, 250+ enterprise clients.",
   },
   {
-    title: "Expertise - Our Five Practices",
+    title: "Expertise - Our Six Practices",
     path: "/expertise",
     type: "page",
     keywords:
-      "expertise practices services capabilities what we do five practices overview RampRate practices enterprise IT sourcing growth strategy advisory Web3 blockchain advisory impact consulting private advisory dispute resolution",
+      "expertise practices services capabilities what we do six practices overview RampRate practices enterprise IT sourcing growth strategy advisory Web3 blockchain advisory impact consulting private advisory dispute resolution",
     description:
-      "Five practices. One mission: transparency, skin in the game, and principals who execute.",
+      "Six practices. One mission: make complex technology decisions work for business and people.",
   },
   {
     title: "Proof - Case Results",
