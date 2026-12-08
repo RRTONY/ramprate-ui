@@ -352,6 +352,12 @@ export default function HomeContent() {
               audiences. Each practice is purpose-built, but every one draws on
               the same senior team.
             </p>
+            <Link
+              href="/practices"
+              className="font-body mt-4 inline-block py-2 text-sm font-semibold text-ink underline underline-offset-4"
+            >
+              Find your practice
+            </Link>
           </div>
 
           <div className="mb-16">

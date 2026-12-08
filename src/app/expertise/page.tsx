@@ -9,10 +9,12 @@ import JsonLd, {
 } from "@/components/shared/JsonLd";
 import { getPageSeo, withSeoOverrides } from "@/lib/sanity/seo";
 
+const description =
+  "Six practices. One mission: make complex technology decisions work for business and people.";
+
 const FALLBACK_METADATA: Metadata = {
   title: "Expertise",
-  description:
-    "Five practices. One mission: transparency, skin in the game, and principals who execute.",
+  description,
   keywords: [
     "RampRate practices",
     "enterprise IT sourcing",
@@ -25,8 +27,7 @@ const FALLBACK_METADATA: Metadata = {
   alternates: { canonical: "/expertise" },
   openGraph: {
     title: "Expertise",
-    description:
-      "Five practices. One mission: transparency, skin in the game, and principals who execute.",
+    description,
     url: "https://ramprate.com/expertise",
     type: "website",
     images: ["/og.png"],
@@ -34,8 +35,7 @@ const FALLBACK_METADATA: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: "Expertise",
-    description:
-      "Five practices. One mission: transparency, skin in the game, and principals who execute.",
+    description,
     images: ["/og.png"],
   },
 };

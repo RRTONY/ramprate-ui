@@ -52,7 +52,7 @@ export default function Header() {
     "/legal-master",
     "/roles",
   ];
-  const lightBgExactPaths = ["/", "/contact", "/onboarding"];
+  const lightBgExactPaths = ["/", "/contact", "/onboarding", "/practices"];
   const isLightPage =
     lightBgPaths.some((p) => pathname.startsWith(p)) ||
     lightBgExactPaths.includes(pathname);
