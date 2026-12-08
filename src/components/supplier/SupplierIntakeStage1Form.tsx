@@ -1,4 +1,5 @@
 "use client";
+import { assertSaved } from "@/lib/assert-saved";
 
 import { useEffect, useRef, useState } from "react";
 import { useFormik } from "formik";
@@ -68,7 +69,7 @@ export default function SupplierIntakeStage1Form() {
           }),
         });
 
-        if (!res.ok) throw new Error("Submission failed");
+        await assertSaved(res);
         trackEvent("form_complete", { form: "biochain_supplier_intake" });
         setSubmitted(true);
       } catch {

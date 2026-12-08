@@ -2,6 +2,7 @@
 
 import {useEffect, useState} from 'react'
 import {trackEvent} from '@/lib/analytics/track'
+import {assertSaved} from '@/lib/assert-saved'
 
 const roleOptions = [
   'Founder or operator',
@@ -103,7 +104,7 @@ export default function EngagementIntakeForm({initialQ1 = ''}: {initialQ1?: stri
         headers: {'Content-Type': 'application/json'},
         body: JSON.stringify(payload),
       })
-      if (!res.ok) throw new Error('failed')
+      await assertSaved(res)
       trackEvent('form_complete', {form: 'talk_to_us'})
       setSubmitted(true)
     } catch {

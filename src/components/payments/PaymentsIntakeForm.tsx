@@ -10,6 +10,7 @@ import {
   PAYMENTS_SECTIONS,
 } from "@/lib/payments-advisory-data";
 import PhoneInput from "@/components/shared/PhoneInput";
+import { assertSaved } from "@/lib/assert-saved";
 
 const inp = `w-full px-4 py-3 rounded-xl border border-black/8 bg-white/80 text-sm text-[oklch(0.2_0.02_50)] placeholder:text-black/30 outline-none transition-all duration-200 focus:border-[var(--gold)] focus:bg-white focus:shadow-[0_0_0_3px_rgba(212,168,67,0.12)]`;
 const ta = `${inp} resize-y min-h-[100px]`;
@@ -1365,7 +1366,7 @@ export default function PaymentsIntakeForm() {
       setError(null);
       setSubmitting(true);
       try {
-        await fetch("/api/payments-intake", {
+        const saved = await fetch("/api/payments-intake", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({
@@ -1373,6 +1374,8 @@ export default function PaymentsIntakeForm() {
             sourceUrl: window.location.href,
           }),
         });
+        // Never show the RFP preview as if saved when the save failed.
+        await assertSaved(saved);
 
         const res = await fetch("/api/payments-rfp", {
           method: "POST",
@@ -1387,7 +1390,7 @@ export default function PaymentsIntakeForm() {
         );
       } catch {
         setError(
-          "Something went wrong submitting your intake. Please try again or email us directly.",
+          "We could not save your intake, so nothing has been sent yet. Please press Submit again, or email us directly.",
         );
       } finally {
         setSubmitting(false);

@@ -1,9 +1,11 @@
 import { NextRequest, NextResponse } from "next/server";
+import { readScriptResult, reportFormFailure } from "@/lib/form-failure";
 
 export async function POST(req: NextRequest) {
   const scriptUrl = process.env.GOOGLE_APPS_SCRIPT_URL;
 
   if (!scriptUrl) {
+    await reportFormFailure("payments-advisory", "script URL env var is not set");
     return NextResponse.json(
       { ok: false, error: "Payments intake is not configured." },
       { status: 500 },
@@ -35,9 +37,11 @@ export async function POST(req: NextRequest) {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify(payload),
-  });
+  }).catch(() => null);
 
-  if (!res.ok) {
+  const result = await readScriptResult(res);
+  if (!result.ok) {
+    await reportFormFailure("payments-advisory", result.error);
     return NextResponse.json(
       { ok: false, error: "Submission failed." },
       { status: 502 },
