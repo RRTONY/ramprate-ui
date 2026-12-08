@@ -1,4 +1,7 @@
 import Link from "next/link";
+import Image from "next/image";
+import GuideMission from "@/components/practice/GuideMission";
+import { practiceGuide, type PracticeSlug } from "@/lib/practice-guide";
 import type { Metadata } from "next";
 import JsonLd, {
   serviceJsonLd,
@@ -42,48 +45,53 @@ export async function generateMetadata(): Promise<Metadata> {
   return withSeoOverrides(FALLBACK_METADATA, data?.seo);
 }
 
-const practices = [
+// Stats are the proof points already published here; guide copy comes from
+// src/lib/practice-guide.ts.
+const practices: { slug: PracticeSlug; stats: string[] }[] = [
   {
-    name: "RampRate",
-    tagline: "Enterprise IT Sourcing",
-    desc: "150K+ data points. 350+ suppliers. 80 countries. We benchmark every contract against real transaction intelligence - not theory. $10B+ in enterprise decisions transacted.",
-    color: "oklch(0.82 0.15 75)",
-    href: "/sourcing",
-    stats: ["$10B+ Transacted", "150K+ Data Points", "350+ Suppliers"],
-  },
-  {
-    name: "Syzygy",
-    tagline: "Growth Strategy for Founders",
-    desc: "GTM acceleration, revenue architecture, and strategic introductions for growth-stage companies. We don't advise from the sidelines - we execute with you daily.",
-    color: "oklch(0.65 0.2 150)",
-    href: "/growth",
+    slug: "syzygy",
     stats: ["99% Intro-to-Contract", "4+ Year Engagements", "US Market Entry"],
   },
   {
-    name: "Stratum",
-    tagline: "Web3 & Blockchain Advisory",
-    desc: "Token design, DAO governance, decentralized infrastructure. From protocol architecture to enterprise adoption - we bridge Web3 and the Fortune 500.",
-    color: "oklch(0.6 0.2 280)",
-    href: "/web3",
+    slug: "stratum",
     stats: ["Token Design", "DAO Governance", "Enterprise Web3"],
   },
   {
-    name: "ImpactSoul",
-    tagline: "Impact & Regenerative Consulting",
-    desc: "ESG strategy, B Corp certification, grant management, and asset tokenization for regenerative projects. Technology as a delivery mechanism for social and environmental impact.",
-    color: "oklch(0.7 0.15 30)",
-    href: "/impactsoul",
-    stats: ["B Corp Certified", "$3M+ Grants", "Regenerative Focus"],
+    slug: "sourcing",
+    stats: ["$10B+ Transacted", "150K+ Data Points", "350+ Suppliers"],
+  },
+  { slug: "biochain", stats: [] },
+  {
+    slug: "impactsoul",
+    stats: ["B Lab certified", "$3M+ Grants", "Regenerative Focus"],
   },
   {
-    name: "Torque",
-    tagline:
-      "Sourcing the Counsel and Leverage You Need, Pre-Litigation or in Suit",
-    desc: "Sourcing and coordinating the legal and financial specialists high-stakes disputes require - equity disputes, stalled claims, discovery windfalls, and asset protection. 25 years and $10B+ in enterprise decisions.",
-    color: "oklch(0.52 0.12 70)",
-    href: "/torque",
-    stats: ["25 Years", "$10B+ Transacted", "B Corp Certified"],
+    slug: "torque",
+    stats: ["25 Years", "$10B+ Transacted", "B Lab certified"],
   },
+];
+
+const impactMeasures = [
+  [
+    "Client value",
+    "Compare actual savings, reliability, or realized revenue with an agreed baseline.",
+  ],
+  [
+    "Human agency",
+    "Name the human decision owner and show whether people affected can raise a concern and get a response.",
+  ],
+  [
+    "Wider effects",
+    "Identify which community, workforce, or resource benefited, and who may have borne a cost.",
+  ],
+];
+
+const values = [
+  ["Earn trust.", "Keep commitments or renegotiate early."],
+  ["Prove the impact.", "Report outcomes, not activity."],
+  ["Stay through execution.", "Own the handoff and follow through."],
+  ["Be transparent.", "Disclose who pays and flag material trade-offs."],
+  ["Build with people.", "Give those affected a meaningful say."],
 ];
 
 export default function ExpertisePage() {
@@ -111,96 +119,161 @@ export default function ExpertisePage() {
           <div className="mb-6">
             <span className="font-body inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full border border-white/10 bg-white/5">
               <span className="w-1.5 h-1.5 rounded-full bg-[oklch(0.6_0.2_280)]" />
-              <span className="text-[11px] font-medium uppercase tracking-[0.2em] text-white/50">
+              <span className="text-[11px] font-medium uppercase tracking-[0.2em] text-white/70">
                 Our Practices
               </span>
             </span>
           </div>
 
           <h1 className="font-display text-4xl sm:text-5xl md:text-6xl font-bold leading-tight text-white max-w-4xl">
-            Five Brands. <span className="text-amber">One Mission.</span>
+            Six Practices. <span className="text-amber">One Mission.</span>
           </h1>
 
-          <p className="font-body mt-6 text-base sm:text-lg leading-relaxed max-w-2xl text-white/50">
-            Each practice serves a different market with the same values:
-            transparency, skin in the game, and principals who execute.
+          <p className="font-body mt-6 text-base sm:text-lg leading-relaxed max-w-2xl text-white/70">
+            We serve founders, enterprise teams, and community leaders making
+            decisions that are expensive to get wrong. We help them see the
+            trade-offs, act with confidence, and show what changed for the
+            people affected.
           </p>
         </div>
       </section>
 
+      <section className="section-light py-16 sm:py-24">
+        <div className="max-w-6xl mx-auto px-5 sm:px-8">
+          <GuideMission />
+        </div>
+      </section>
+
       {/* Practice Cards */}
-      <section className="py-24 bg-[#0d1117]">
-        <div className="max-w-6xl mx-auto px-5 sm:px-8 space-y-12">
-          {practices.map((p) => (
-            <div
-              key={p.name}
-              className="relative rounded-2xl overflow-hidden border border-white/10 bg-white/2"
-            >
-              {/* Colored left border accent */}
-              <div
-                className="absolute top-0 left-0 w-1 h-full"
-                style={{ backgroundColor: p.color }}
-              />
-
-              <div className="p-8 sm:p-10">
-                {/* Tagline */}
-                <p
-                  className="font-mono text-xs uppercase mb-2 tracking-[0.2em]"
-                  style={{ color: p.color }}
+      <section className="section-warm py-16 sm:py-24">
+        <div className="max-w-6xl mx-auto px-5 sm:px-8">
+          <h2 className="font-display text-3xl sm:text-4xl font-bold text-ink">
+            Start with the problem.
+          </h2>
+          <p className="font-body mt-4 max-w-2xl text-ink-mid">
+            See who each practice serves, what&rsquo;s at stake, and how to
+            judge the result.
+          </p>
+          <div className="mt-10 grid gap-8 md:grid-cols-2">
+            {practices.map(({ slug, stats }) => {
+              const p = practiceGuide[slug];
+              return (
+                <article
+                  key={slug}
+                  className="flex flex-col overflow-hidden rounded-2xl border border-black/10 bg-white"
                 >
-                  {p.tagline}
+                  <Image
+                    src={`/images/practice-guide/${slug}.webp`}
+                    alt={p.alt}
+                    width={800}
+                    height={533}
+                    sizes="(max-width: 768px) 100vw, 560px"
+                    className="w-full h-auto"
+                  />
+                  <div className="flex flex-1 flex-col p-6 sm:p-8">
+                    <p className="font-body text-xs font-semibold uppercase tracking-[0.15em] text-[oklch(0.52_0.12_70)]">
+                      {p.area}
+                    </p>
+                    <h3 className="font-display mt-2 text-2xl font-bold text-ink">
+                      {p.name}
+                    </h3>
+                    <p className="font-body mt-4 leading-relaxed text-ink">
+                      {p.who}
+                    </p>
+                    <p className="font-body mt-3 text-sm leading-relaxed text-ink-mid">
+                      {p.why}
+                    </p>
+                    {stats.length > 0 && (
+                      <ul className="mt-5 flex flex-wrap gap-2">
+                        {stats.map((stat) => (
+                          <li
+                            key={stat}
+                            className="font-mono rounded-full border border-black/10 px-3 py-1.5 text-xs text-ink"
+                          >
+                            {stat}
+                          </li>
+                        ))}
+                      </ul>
+                    )}
+                    <div className="font-body mt-auto flex flex-wrap gap-4 pt-6 text-sm font-semibold">
+                      <Link
+                        href={p.href}
+                        className="rounded-md bg-ink px-5 py-3 text-white"
+                      >
+                        Explore {p.name}
+                      </Link>
+                      <Link
+                        href={`${p.href}#practice-guide`}
+                        className="py-3 text-ink underline underline-offset-4"
+                      >
+                        Deliverables, impact and fees
+                      </Link>
+                    </div>
+                  </div>
+                </article>
+              );
+            })}
+          </div>
+          <p className="font-body mt-6 text-xs text-ink-mid">
+            AI-generated editorial still lifes. Not client or facility
+            photography.
+          </p>
+        </div>
+      </section>
+
+      <section className="section-light py-16 sm:py-24">
+        <div className="max-w-5xl mx-auto px-5 sm:px-8">
+          <h2 className="font-display text-3xl sm:text-4xl font-bold text-ink">
+            Show what changed. Say who benefited.
+          </h2>
+          <p className="font-body mt-4 text-ink-mid">
+            As machines become more capable, people remain responsible for what
+            they delegate and what follows. The measure is the outcome,
+            including the trade-offs.
+          </p>
+          <div className="mt-8 grid gap-6 md:grid-cols-3">
+            {impactMeasures.map(([title, text]) => (
+              <div key={title} className="border-t border-black/20 pt-4">
+                <h3 className="font-display text-lg font-bold text-ink">
+                  {title}
+                </h3>
+                <p className="font-body mt-2 text-sm leading-relaxed text-ink-mid">
+                  {text}
                 </p>
-
-                {/* Name */}
-                <h2 className="font-display text-3xl sm:text-4xl font-bold text-white mb-4">
-                  {p.name}
-                </h2>
-
-                {/* Description */}
-                <p className="font-body leading-relaxed max-w-2xl mb-6 text-white/60">
-                  {p.desc}
-                </p>
-
-                {/* Stats pills */}
-                <div className="flex flex-wrap gap-3 mb-6">
-                  {p.stats.map((s) => (
-                    <span
-                      key={s}
-                      className="font-mono px-3 py-1.5 rounded-full text-xs font-medium"
-                      style={{
-                        border: `1px solid color-mix(in oklch, ${p.color} 30%, transparent)`,
-                        color: p.color,
-                        backgroundColor: `color-mix(in oklch, ${p.color} 8%, transparent)`,
-                      }}
-                    >
-                      {s}
-                    </span>
-                  ))}
-                </div>
-
-                {/* CTA */}
-                <Link
-                  href={p.href}
-                  className="font-body inline-flex items-center gap-2 px-6 py-3 rounded-md text-sm font-semibold transition-all hover:brightness-110 text-[oklch(0.15_0.02_75)]"
-                  style={{ backgroundColor: p.color }}
-                >
-                  Learn More
-                  <svg
-                    width="14"
-                    height="14"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="2"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                  >
-                    <path d="M5 12h14M12 5l7 7-7 7" />
-                  </svg>
-                </Link>
               </div>
-            </div>
-          ))}
+            ))}
+          </div>
+          <p className="font-body mt-6 text-sm text-ink-mid">
+            The evidence: beneficiary, baseline, target, actual result, source,
+            date, accountable owner, and trade-off. No evidence is not the same
+            as no impact.
+          </p>
+
+          <h2 className="font-display mt-16 text-2xl font-bold text-ink">
+            Five values, in practice
+          </h2>
+          <ul className="font-body mt-4 space-y-2 text-ink-mid">
+            {values.map(([title, text]) => (
+              <li key={title}>
+                <strong className="text-ink">{title}</strong> {text}
+              </li>
+            ))}
+          </ul>
+
+          <h2 className="font-display mt-16 text-2xl font-bold text-ink">
+            One standard for fees. Not one rate.
+          </h2>
+          <p className="font-body mt-4 text-ink-mid">
+            Practice fees vary by scope and structure. A free audit is not a
+            paid mandate. Agree in writing on who pays, the scope and acceptance
+            criteria, when fees are due, and which costs are separate.
+          </p>
+          <Link
+            href="/howwework"
+            className="font-body mt-4 inline-block font-semibold text-ink underline underline-offset-4"
+          >
+            Read RampRate&rsquo;s deal model
+          </Link>
         </div>
       </section>
 
