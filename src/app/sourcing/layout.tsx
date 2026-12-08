@@ -7,6 +7,8 @@ import JsonLd, {
 import { pressingQuestions } from "./pressing-questions";
 import { testimonials } from "./testimonials";
 import { getPageSeo, withSeoOverrides } from "@/lib/sanity/seo";
+import OnlyAtPath from "@/components/practice/OnlyAtPath";
+import PracticeGuideSection from "@/components/practice/PracticeGuideSection";
 
 const FALLBACK_METADATA: Metadata = {
   // Plain string, no hardcoded "RampRate" suffix - the root layout's
@@ -88,6 +90,9 @@ export default function SourcingLayout({
         )}
       />
       {children}
+      <OnlyAtPath path="/sourcing">
+        <PracticeGuideSection slug="sourcing" />
+      </OnlyAtPath>
     </>
   );
 }
