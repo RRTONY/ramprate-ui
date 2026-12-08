@@ -8,10 +8,16 @@ const CHIT = "<@U0ARFNDRMDJ>";
  * alerts #webmaster when SLACK_BOT_TOKEN is set. Never posts in tests and
  * never throws, so reporting can't turn into a second failure.
  */
+/** Keeps script text short and free of Slack markup, newlines and angle brackets. */
+export function cleanDetail(detail: string): string {
+  return String(detail).replace(/[<>\r\n]+/g, " ").replace(/\s+/g, " ").trim().slice(0, 120);
+}
+
 export async function reportFormFailure(
   form: string,
   detail: string,
 ): Promise<void> {
+  detail = cleanDetail(detail);
   console.error(`[form-failure] ${form}: ${detail}`);
   if (process.env.NODE_ENV === "test" || process.env.VITEST) return;
   try {

@@ -2,7 +2,7 @@ import { describe, expect, it, vi, beforeEach, afterEach } from "vitest";
 import { readFileSync } from "fs";
 import { NextRequest } from "next/server";
 import { assertSaved } from "@/lib/assert-saved";
-import { readScriptResult, reportFormFailure } from "@/lib/form-failure";
+import { cleanDetail, readScriptResult, reportFormFailure } from "@/lib/form-failure";
 
 // A form must never show success when the save failed (M12, Tony's rule).
 // No test here posts to Slack: reportFormFailure skips it under vitest.
@@ -105,5 +105,13 @@ describe("forms check the save before showing success", () => {
     ]) {
       expect(readFileSync(f, "utf8")).toContain("await assertSaved(res)");
     }
+  });
+});
+
+describe("cleanDetail", () => {
+  it("strips angle brackets and newlines and caps length", () => {
+    const out = cleanDetail("<!channel>\nbad <@U1> " + "x".repeat(300));
+    expect(out).not.toMatch(/[<>\n]/);
+    expect(out.length).toBeLessThanOrEqual(120);
   });
 });
