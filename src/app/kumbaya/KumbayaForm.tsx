@@ -214,7 +214,7 @@ export function KumbayaForm() {
       <form id="intake" onSubmit={formik.handleSubmit}>
         <div style={{ position: "absolute", left: -9999, top: -9999 }} aria-hidden="true">
           <label htmlFor="companyWebsite">Company website</label>
-          <input
+          <input data-clarity-mask="true"
             id="companyWebsite"
             name="companyWebsite"
             type="text"
@@ -247,7 +247,7 @@ export function KumbayaForm() {
                       previews here and the filename travels with the review.
                     </span>
                   </label>
-                  <input
+                  <input data-clarity-mask="true"
                     ref={venueInputRef}
                     id="venueImage"
                     name="venueImage"
@@ -297,7 +297,7 @@ export function KumbayaForm() {
               <div className="choicegrid">
                 {KUMBAYA_ASKS_OPTIONS.map((opt) => (
                   <div className="choice" key={opt.id}>
-                    <input
+                    <input data-clarity-mask="true"
                       id={opt.id}
                       type="checkbox"
                       name="asks"
@@ -340,7 +340,7 @@ export function KumbayaForm() {
             <div className="businesses" style={{ marginTop: 12 }}>
               {KUMBAYA_UNITS_OPTIONS.map((opt) => (
                 <label className="business" key={opt}>
-                  <input
+                  <input data-clarity-mask="true"
                     type="checkbox"
                     name="units"
                     value={opt}
@@ -384,7 +384,7 @@ export function KumbayaForm() {
                 <div className="choicegrid">
                   {KUMBAYA_PRACTICAL_SUPPORT_OPTIONS.map((opt) => (
                     <div className="choice" key={opt.id}>
-                      <input
+                      <input data-clarity-mask="true"
                         id={opt.id}
                         type="checkbox"
                         name="practicalSupport"
@@ -411,7 +411,7 @@ export function KumbayaForm() {
             <KumbayaFieldGroupBlock fields={KUMBAYA_STEP2_TAIL_FIELDS} formik={formik} />
             <div className="field full">
               <label className="checkrow">
-                <input
+                <input data-clarity-mask="true"
                   type="checkbox"
                   id="connectionEngine"
                   name="connectionEngine"
@@ -447,7 +447,7 @@ export function KumbayaForm() {
               <KumbayaFieldGroupBlock fields={KUMBAYA_STEP3_FIELDS} formik={formik} />
               <div className="field full">
                 <label className="checkrow">
-                  <input
+                  <input data-clarity-mask="true"
                     type="checkbox"
                     id="truth"
                     name="consent"

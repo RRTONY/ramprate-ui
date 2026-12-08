@@ -28,7 +28,7 @@ export function KumbayaField({
         {hint && <span className="hint">{hint}</span>}
       </label>
       {type === "textarea" ? (
-        <textarea
+        <textarea data-clarity-mask="true"
           id={key}
           name={key}
           value={value}
@@ -39,7 +39,7 @@ export function KumbayaField({
           style={tall ? { minHeight: 170 } : undefined}
         />
       ) : type === "select" ? (
-        <select
+        <select data-clarity-mask="true"
           id={key}
           name={key}
           value={value}
@@ -55,7 +55,7 @@ export function KumbayaField({
           ))}
         </select>
       ) : (
-        <input
+        <input data-clarity-mask="true"
           id={key}
           name={key}
           type={type}

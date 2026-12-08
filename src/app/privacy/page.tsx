@@ -18,7 +18,7 @@ export const metadata: Metadata = {
 const sections = [
   {
     title: '1. Information We Collect',
-    body: 'When you use our website or contact us, we may collect: your name, email address, company name, job title, phone number, and any message content you provide through our contact forms. We also collect standard web analytics data (page views, referral sources, device type) through privacy-respecting analytics.',
+    body: 'When you use our website or contact us, we may collect: your name, email address, company name, job title, phone number, and any message content you provide through our contact forms. We also collect standard web analytics data (page views, referral sources, device type) through analytics tools. See section 4 for session recordings.',
   },
   {
     title: '2. How We Use Your Information',
@@ -30,7 +30,8 @@ const sections = [
   },
   {
     title: '4. Cookies',
-    body: 'We use essential cookies to ensure our website functions properly and analytics cookies to understand how visitors interact with our site. You can control cookie preferences through your browser settings. We do not use advertising or tracking cookies.',
+    body: 'We use essential cookies to ensure our website functions properly and analytics cookies to understand how visitors interact with our site. We use Microsoft Clarity session recordings and heatmaps to improve the site. Text typed into form fields is masked and is not recorded. Microsoft processes this data under its own privacy statement. You can control cookie preferences through your browser settings. We do not use advertising cookies. See the',
+    clarity: true,
   },
   {
     title: '5. Third-Party Services',
@@ -105,7 +106,7 @@ export default function PrivacyPage() {
             className="text-sm text-white/40 uppercase tracking-widest"
             style={{fontFamily: 'var(--font-mono)'}}
           >
-            Last Updated: April 2026
+            Last Updated: December 2026
           </p>
 
           {sections.map((s) => (
@@ -129,6 +130,20 @@ export default function PrivacyPage() {
               ) : (
                 <p className="text-white/70 text-base leading-relaxed" style={{fontFamily: 'var(--font-body)'}}>
                   {s.body}
+                  {s.clarity && (
+                    <>
+                      {' '}
+                      <a
+                        href="https://privacy.microsoft.com/privacystatement"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="text-[oklch(0.82_0.15_75)] hover:underline"
+                      >
+                        Microsoft Privacy Statement
+                      </a>
+                      .
+                    </>
+                  )}
                 </p>
               )}
             </div>

@@ -46,6 +46,7 @@ import JsonLd, {
 } from "@/components/shared/JsonLd";
 import { urlFor } from "@/lib/sanity/image";
 import ScrollToTop from "@/components/shared/ScrollToTop";
+import ClarityScript from "@/components/shared/ClarityScript";
 import { ConditionalChrome } from "@/components/shared/ConditionalChrome";
 
 export const metadata: Metadata = {
@@ -150,6 +151,8 @@ export default async function RootLayout({
             </Script>
           </>
         )}
+        {/* Microsoft Clarity - renders nothing unless NEXT_PUBLIC_CLARITY_ID is set. */}
+        <ClarityScript />
       </head>
       <body className="antialiased" suppressHydrationWarning>
         <JsonLd data={webSiteJsonLd({ name: settings?.companyName })} />

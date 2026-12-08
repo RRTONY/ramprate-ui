@@ -53,10 +53,10 @@ export default function ContactFormSection({
           onSubmit={handleSubmit}
           className="space-y-6"
         >
-          <input type="hidden" name="form-name" value="contact-section" />
+          <input data-clarity-mask="true" type="hidden" name="form-name" value="contact-section" />
           <p className="hidden">
             <label>
-              Don&apos;t fill this out: <input name="bot-field" />
+              Don&apos;t fill this out: <input data-clarity-mask="true" name="bot-field" />
             </label>
           </p>
 
@@ -68,7 +68,7 @@ export default function ContactFormSection({
               >
                 Name
               </label>
-              <input
+              <input data-clarity-mask="true"
                 type="text"
                 id="name"
                 name="name"
@@ -83,7 +83,7 @@ export default function ContactFormSection({
               >
                 Email
               </label>
-              <input
+              <input data-clarity-mask="true"
                 type="email"
                 id="email"
                 name="email"
@@ -101,7 +101,7 @@ export default function ContactFormSection({
               >
                 Phone
               </label>
-              <input
+              <input data-clarity-mask="true"
                 type="tel"
                 id="phone"
                 name="phone"
@@ -115,7 +115,7 @@ export default function ContactFormSection({
               >
                 Company
               </label>
-              <input
+              <input data-clarity-mask="true"
                 type="text"
                 id="company"
                 name="company"
@@ -131,7 +131,7 @@ export default function ContactFormSection({
             >
               Job Function
             </label>
-            <select
+            <select data-clarity-mask="true"
               id="jobFunction"
               name="jobFunction"
               className="w-full rounded-lg border border-gray-300 px-4 py-2 focus:outline-none focus:ring-2 focus:ring-amber-400 focus:border-amber-400"
@@ -152,7 +152,7 @@ export default function ContactFormSection({
             >
               Message
             </label>
-            <textarea
+            <textarea data-clarity-mask="true"
               id="message"
               name="message"
               rows={4}
