@@ -139,34 +139,42 @@ const LEGACY_RESULTS = [
     desc: "Seven data centers, cloud and managed services benchmarked. Costs reduced 26% and SLAs improved 74%.",
   },
   {
-    value: "Research for Microsoft",
+    value: "Decision research for Microsoft",
     desc: "Digital media, product, market and alliance studies built for decisions, not shelfware.",
   },
   {
-    value: "Stronger at eBay",
-    desc: "Contract economics improved while strategic supplier relationships became stronger; eBay's data center lead says so below.",
+    value: "Better terms at eBay",
+    desc: "Contract economics improved and key supplier relationships got stronger (see Paul Santana's quote).",
   },
   {
     value: "40% saved under urgency",
     desc: "Emergency supplier decision compressed by months while confidentiality and executive confidence held.",
   },
   {
-    value: "4 years with NOIA",
-    desc: "Advisory plus board and investor recruitment, as RampRate publicly reports.",
+    value: "Four years advising NOIA",
+    desc: "Including board and investor recruitment.",
   },
 ];
 
 const LOGOS = [
   { name: "Microsoft", file: "microsoft.png" },
-  { name: "Goldman Sachs", file: "goldman-sachs.svg" },
+  {
+    name: "Goldman Sachs",
+    file: "goldman-sachs.svg",
+    tune: "scale-[1.35] sm:scale-[1.9] brightness-[0.7] contrast-125",
+  },
   { name: "Nike", file: "nike.svg" },
-  { name: "Sony", file: "sony.svg" },
+  { name: "Sony", file: "sony.svg", tune: "scale-125" },
   { name: "Intel", file: "intel.svg" },
   { name: "PayPal", file: "paypal.svg" },
   { name: "Verizon", file: "verizon.svg" },
   { name: "eBay", file: "ebay.png" },
   { name: "Accenture", file: "accenture.png" },
-  { name: "JPMorgan Chase", file: "jpmorgan.png" },
+  {
+    name: "JPMorgan Chase",
+    file: "jpmorgan.png",
+    tune: "scale-[1.25] sm:scale-[1.6] contrast-125",
+  },
 ];
 
 const VOICES = [
@@ -229,14 +237,14 @@ function CaseLink({
           href={link.href}
           target="_blank"
           rel="noopener noreferrer"
-          className="text-[oklch(0.43_0.14_298)] hover:text-[oklch(0.53_0.14_298)] underline underline-offset-2 py-1.5"
+          className="text-[oklch(0.43_0.14_298)] hover:text-[oklch(0.53_0.14_298)] underline underline-offset-2 inline-block min-h-11 leading-[2.75rem] sm:min-h-0 sm:leading-normal"
         >
           {link.label}
         </a>
       ) : (
         <Link
           href={link.href}
-          className="text-[oklch(0.43_0.14_298)] hover:text-[oklch(0.53_0.14_298)] underline underline-offset-2 py-1.5"
+          className="text-[oklch(0.43_0.14_298)] hover:text-[oklch(0.53_0.14_298)] underline underline-offset-2 inline-block min-h-11 leading-[2.75rem] sm:min-h-0 sm:leading-normal"
         >
           {link.label}
         </Link>
@@ -338,7 +346,7 @@ export default function ProofPage() {
       {/* Recent Use Cases */}
       <section
         id="recent"
-        className="relative overflow-hidden py-14 sm:py-20 bg-[oklch(0.96_0.01_80)]"
+        className="relative overflow-hidden pt-14 sm:pt-20 pb-6 sm:pb-8 bg-[oklch(0.96_0.01_80)]"
       >
         <div className="relative z-10 max-w-[1180px] mx-auto px-5 sm:px-8">
           <div className="max-w-3xl mb-6">
@@ -447,17 +455,17 @@ export default function ProofPage() {
       </section>
 
       {/* 25-Year Foundation: compact history, closed by default */}
-      <section className="relative overflow-hidden py-10 sm:py-14 bg-[oklch(0.96_0.01_80)]">
+      <section className="relative overflow-hidden pt-0 pb-10 sm:pb-14 bg-[oklch(0.96_0.01_80)]">
         <div className="relative z-10 max-w-[1180px] mx-auto px-5 sm:px-8">
           <details
             id="history"
             className="group border-y border-[oklch(0.88_0.01_117)]"
           >
-            <summary className="flex min-h-11 cursor-pointer items-center justify-between gap-4 py-3 font-display text-xl sm:text-2xl font-bold text-[oklch(0.24_0.02_172)]">
+            <summary className="flex min-h-11 cursor-pointer rounded-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[oklch(0.43_0.14_298)] [&::-webkit-details-marker]:hidden list-none items-center justify-between gap-4 py-3 font-display text-xl sm:text-2xl font-bold text-[oklch(0.24_0.02_172)]">
               <span>
                 The 25-year record
                 <span className="block text-sm font-normal text-[oklch(0.42_0.02_168)] font-body">
-                  New categories, old discipline: five measurable results
+                  New categories, old discipline: five results from 25 years
                 </span>
               </span>
               <span
@@ -501,14 +509,14 @@ export default function ProofPage() {
             {LOGOS.map((logo) => (
               <div
                 key={logo.name}
-                className="flex items-center justify-center bg-white border-r border-b border-[oklch(0.85_0.01_100)] p-4 min-h-[70px] sm:min-h-[82px]"
+                className="flex items-center justify-center bg-white overflow-hidden border-r border-b border-[oklch(0.85_0.01_100)] p-4 min-h-[70px] sm:min-h-[82px]"
               >
                 <Image
                   src={`/proof/logos/${logo.file}`}
                   alt={logo.name}
                   width={132}
                   height={50}
-                  className="object-contain w-full h-auto max-w-[132px] max-h-[50px]"
+                  className={`object-contain w-full h-auto max-w-[132px] max-h-[50px] ${logo.tune ?? ""}`}
                   unoptimized={logo.file.endsWith(".svg")}
                 />
               </div>
