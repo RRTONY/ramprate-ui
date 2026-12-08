@@ -475,18 +475,6 @@ export default function ProofPage() {
                   </strong>
                   <span className="text-sm leading-relaxed text-[oklch(0.42_0.02_168)] font-body">
                     {r.desc}
-                    {r.link && (
-                      <>
-                        {" "}
-                        <Link
-                          href={r.link.href}
-                          className="text-[oklch(0.43_0.14_298)] hover:text-[oklch(0.53_0.14_298)] underline underline-offset-2 py-1.5"
-                        >
-                          {r.link.label}
-                        </Link>
-                        .
-                      </>
-                    )}
                   </span>
                 </li>
               ))}
