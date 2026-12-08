@@ -5,6 +5,7 @@ import JsonLd, {
   faqJsonLd,
 } from "@/components/shared/JsonLd";
 import { faqs } from "./faq-data";
+import PracticeGuideSection from "@/components/practice/PracticeGuideSection";
 
 export const metadata: Metadata = {
   title: "BioChain Sourcing - Verified Biologics Procurement",
@@ -72,6 +73,7 @@ export default function BioChainLayout({
         )}
       />
       {children}
+      <PracticeGuideSection slug="biochain" />
     </>
   );
 }
