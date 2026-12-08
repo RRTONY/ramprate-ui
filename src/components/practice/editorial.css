@@ -1,0 +1,768 @@
+.rr-practice-guide {
+  color-scheme: light;
+  --ink: oklch(0.2510585 0.0393607 285.36671);
+  --navy: oklch(0.2875124 0.0487999 271.58836);
+  --violet: oklch(0.3793044 0.1139728 309.2682);
+  --muted: oklch(0.4580854 0.0323075 287.34087);
+  --rule: oklch(0.8773273 0.006377 75.40177);
+  --paper: oklch(0.9850349 0.0041065 91.44566);
+  --stone: oklch(0.9500487 0.0074176 80.72084);
+  --white: oklch(1 0 0);
+  --serif: "Iowan Old Style", "Baskerville", Georgia, serif;
+  --sans:
+    "Avenir Next", -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui,
+    sans-serif;
+  --edge: clamp(1rem, 4.4vw, 4.5rem);
+}
+
+.rr-practice-guide *,
+.rr-practice-guide *::before,
+.rr-practice-guide *::after {
+  box-sizing: border-box;
+}
+.rr-practice-guide {
+  scroll-padding-top: 1rem;
+}
+.rr-practice-guide {
+  margin: 0;
+  color: var(--ink);
+  background: var(--white);
+  font: 400 1rem/1.58 var(--sans);
+}
+.rr-practice-guide .wrap {
+  width: min(calc(100% - var(--edge) * 2), 82rem);
+  margin-inline: auto;
+}
+.rr-practice-guide a {
+  text-decoration: underline;
+  color: inherit;
+  text-underline-offset: 0.23em;
+}
+.rr-practice-guide :is(a, button, [tabindex]):focus-visible {
+  outline: 3px solid oklch(0.5368691 0.136084 312.09837);
+  outline-offset: 4px;
+}
+.rr-practice-guide [hidden] {
+  display: none !important;
+}
+.rr-practice-guide .skip {
+  position: absolute;
+  z-index: 5;
+  top: 0.55rem;
+  left: 0.65rem;
+  transform: translateY(-160%);
+  background: var(--white);
+  padding: 0.65rem;
+}
+.rr-practice-guide .skip:focus {
+  transform: none;
+}
+.rr-practice-guide h1,
+.rr-practice-guide h2,
+.rr-practice-guide h3 {
+  margin: 0;
+  font: 500 2rem/1.04 var(--serif);
+  letter-spacing: -0.047em;
+  text-wrap: balance;
+}
+.rr-practice-guide h2 {
+  font-size: clamp(2.55rem, 5.5vw, 5.2rem);
+}
+.rr-practice-guide h3 {
+  font-size: clamp(1.65rem, 3vw, 2.75rem);
+}
+.rr-practice-guide p,
+.rr-practice-guide dd,
+.rr-practice-guide li {
+  text-wrap: pretty;
+  widows: 3;
+  orphans: 3;
+}
+.rr-practice-guide p {
+  margin: 0.5rem 0;
+}
+.rr-practice-guide .eyebrow {
+  margin: 0 0 0.9rem;
+  font: 750 0.875rem/1.35 var(--sans);
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  color: var(--violet);
+}
+
+.rr-practice-guide .mast {
+  background: var(--paper);
+  border-bottom: 1px solid var(--rule);
+}
+.rr-practice-guide .mast-inner,
+.rr-practice-guide .footer-inner {
+  min-height: 4.8rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.1rem;
+}
+.rr-practice-guide .wordmark {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+.rr-practice-guide .wordmark img {
+  display: block;
+  width: clamp(6.3rem, 13vw, 10rem);
+  height: auto;
+}
+.rr-practice-guide .mast nav {
+  display: flex;
+  align-items: center;
+  gap: clamp(0.65rem, 3.5vw, 2.5rem);
+}
+.rr-practice-guide .mast nav a,
+.rr-practice-guide .footer-inner a {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  text-decoration: none;
+  font-size: 0.875rem;
+  font-weight: 680;
+}
+.rr-practice-guide .mast nav a:hover,
+.rr-practice-guide .footer-inner a:hover {
+  color: var(--violet);
+  text-decoration: underline;
+}
+
+.rr-practice-guide .hero {
+  background: var(--paper);
+  border-bottom: 1px solid var(--rule);
+}
+.rr-practice-guide .hero-grid {
+  width: min(100%, 100rem);
+  display: grid;
+  grid-template-columns: minmax(0, 1.06fr) minmax(0, 1fr);
+}
+.rr-practice-guide .hero-copy {
+  padding: clamp(3rem, 7.4vw, 7rem) clamp(1.7rem, 4.8vw, 5rem)
+    clamp(3rem, 7.4vw, 7rem) max(var(--edge), calc((100% * 1.943 - 82rem) / 2));
+  align-self: center;
+  min-width: 0;
+}
+.rr-practice-guide .hero .eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+.rr-practice-guide .hero .eyebrow::before {
+  content: "";
+  width: 1.6rem;
+  border-top: 1px solid currentColor;
+  flex: none;
+}
+.rr-practice-guide h1 {
+  font-size: clamp(3.25rem, 6.85vw, 7.8rem);
+  line-height: 0.97;
+  text-wrap: initial;
+}
+.rr-practice-guide .title-accent {
+  display: block;
+  color: var(--violet);
+}
+.rr-practice-guide .hero-lead {
+  max-width: 45ch;
+  margin: 1.55rem 0 1.7rem;
+  color: var(--muted);
+  font-size: clamp(1.05rem, 1.54vw, 1.24rem);
+}
+.rr-practice-guide .button {
+  min-height: 48px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--navy);
+  color: var(--white);
+  padding: 0.7rem 1.15rem;
+  border: 1px solid transparent;
+  font-size: 0.9rem;
+  font-weight: 740;
+  text-decoration: none;
+}
+.rr-practice-guide .button:hover {
+  background: var(--violet);
+}
+.rr-practice-guide .hero-caret {
+  display: inline-block;
+  width: 0.19em;
+  height: 0.19em;
+  margin-inline-start: 0.19em;
+  vertical-align: 0.22em;
+  border: solid var(--violet);
+  border-width: 0.036em 0.036em 0 0;
+  transform: rotate(45deg);
+  animation: rr-guide-caret-pulse 1.12s ease-in-out 4;
+}
+@keyframes rr-guide-caret-pulse {
+  0%,
+  100% {
+    opacity: 1;
+    transform: rotate(45deg);
+  }
+  50% {
+    opacity: 0.46;
+    transform: rotate(45deg) scale(1.18);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .rr-practice-guide .hero-caret {
+    animation: none;
+  }
+}
+.rr-practice-guide .hero-art {
+  position: relative;
+  min-width: 0;
+  min-height: 27rem;
+  margin: 0;
+  background: oklch(0.9106569 0.0116118 84.57995);
+}
+.rr-practice-guide .hero-art img {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  inset: 0;
+  display: block;
+  object-fit: cover;
+  object-position: 53% 47%;
+}
+.rr-practice-guide .hero-art figcaption {
+  position: absolute;
+  inset: auto 0.85rem 0.85rem auto;
+  max-width: calc(100% - 1.7rem);
+  padding: 0.55rem 0.8rem;
+  color: var(--ink);
+  background: oklch(0.9850349 0.0041065 91.44566 / 0.929412);
+  font: 500 1rem/1.3 var(--serif);
+}
+
+.rr-practice-guide .band {
+  background: var(--paper);
+}
+.rr-practice-guide .mission {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  border-bottom: 1px solid var(--rule);
+}
+.rr-practice-guide .mission div {
+  padding: clamp(1.4rem, 3.1vw, 2.65rem) clamp(1rem, 3.45vw, 3rem);
+}
+.rr-practice-guide .mission div:first-child {
+  padding-inline-start: 0;
+  border-inline-end: 1px solid var(--rule);
+}
+.rr-practice-guide .mission .eyebrow {
+  margin-bottom: 0.48rem;
+}
+.rr-practice-guide .mission p:not(.eyebrow) {
+  margin: 0;
+  font: 500 clamp(1.36rem, 2.65vw, 2.05rem)/1.19 var(--serif);
+  letter-spacing: -0.02em;
+}
+
+.rr-practice-guide .section {
+  padding-block: clamp(2.7rem, 6.8vw, 6.5rem);
+}
+.rr-practice-guide #practices {
+  background: var(--white);
+}
+.rr-practice-guide .section-intro {
+  max-width: 49rem;
+}
+.rr-practice-guide .section-intro > p:not(.eyebrow) {
+  max-width: 58ch;
+  margin: 0.9rem 0 0;
+  color: var(--muted);
+}
+.rr-practice-guide .directory {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1rem;
+  list-style: none;
+  padding: 0;
+  margin: 1rem 0;
+}
+.rr-practice-guide .directory a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-weight: 700;
+}
+.rr-practice-guide .practice-finder {
+  margin: clamp(1.65rem, 4vw, 3rem) 0 clamp(0.9rem, 2.5vw, 1.7rem);
+}
+.rr-practice-guide .finder-tabs {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  border-block: 1px solid var(--rule);
+}
+.rr-practice-guide .finder-tabs button {
+  position: relative;
+  min-width: 0;
+  min-height: 54px;
+  border: 0;
+  background: var(--white);
+  color: var(--muted);
+  padding: 0.55rem 0.4rem;
+  font: 690 0.875rem/1.25 var(--sans);
+  cursor: pointer;
+}
+.rr-practice-guide .finder-tabs button + button {
+  border-inline-start: 1px solid var(--rule);
+}
+.rr-practice-guide .finder-tabs button:hover {
+  color: var(--violet);
+  background: var(--paper);
+}
+.rr-practice-guide .finder-tabs button[aria-selected="true"] {
+  color: var(--violet);
+  background: var(--stone);
+}
+.rr-practice-guide .finder-tabs button[aria-selected="true"]::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 3px;
+  background: var(--violet);
+}
+.rr-practice-guide .finder-tabs button:focus-visible {
+  z-index: 1;
+  outline-offset: -4px;
+}
+
+.rr-practice-guide .practices {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.65rem;
+}
+.rr-practice-guide .practice {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: clamp(1rem, 3vw, 2.8rem);
+  border: 1px solid var(--rule);
+  background: var(--paper);
+  scroll-margin-top: 1rem;
+}
+.rr-practice-guide .practice:not([role]):target {
+  outline: 2px solid var(--violet);
+}
+.rr-practice-guide .practice header {
+  min-width: 0;
+  padding-block: 0.12rem 1.15rem;
+  border-bottom: 1px solid var(--rule);
+}
+.rr-practice-guide .practice header .eyebrow {
+  margin: 0 0 0.48rem;
+}
+.rr-practice-guide .practice header h3 {
+  font-size: clamp(2.3rem, 5.6vw, 5.15rem);
+}
+.rr-practice-guide .practices.finder-enhanced {
+  display: block;
+}
+.rr-practice-guide .finder-enhanced .practice {
+  display: grid;
+  grid-template-columns: minmax(0, 1.19fr) minmax(0, 1fr);
+  grid-template-areas: "heading heading" "photo scope" "cases scope" "link scope";
+  grid-template-rows: auto auto 1fr auto;
+  gap: 1.1rem clamp(1.25rem, 4.4vw, 4.1rem);
+  align-items: start;
+}
+.rr-practice-guide .finder-enhanced .practice header {
+  grid-area: heading;
+}
+.rr-practice-guide .finder-enhanced .practice-art {
+  grid-area: photo;
+}
+.rr-practice-guide .finder-enhanced .practice dl {
+  grid-area: scope;
+}
+.rr-practice-guide .finder-enhanced .use-cases {
+  grid-area: cases;
+}
+.rr-practice-guide .finder-enhanced .practice .text-link {
+  grid-area: link;
+  justify-self: start;
+}
+.rr-practice-guide .practice-art {
+  margin: 0;
+  min-width: 0;
+  background: var(--stone);
+}
+.rr-practice-guide .practice-art img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3/2;
+  object-fit: cover;
+}
+.rr-practice-guide .practice-art figcaption {
+  padding: 0.55rem 0.75rem;
+  color: var(--muted);
+  font: 500 1.05rem/1.32 var(--serif);
+}
+.rr-practice-guide .practice dl {
+  margin: 0;
+}
+.rr-practice-guide .practice dl > div {
+  padding: 0.82rem 0;
+  border-top: 1px solid var(--rule);
+}
+.rr-practice-guide .practice dl > div:first-child {
+  padding-top: 0;
+  border-top: 0;
+}
+.rr-practice-guide dt,
+.rr-practice-guide .use-cases h4 {
+  color: var(--violet);
+  font: 750 0.875rem/1.35 var(--sans);
+}
+.rr-practice-guide dd {
+  margin: 0.27rem 0 0;
+}
+.rr-practice-guide .practice dl .practice-why {
+  border-top: 0;
+  border-inline-start: 2px solid var(--violet);
+  background: var(--stone);
+  padding: 0.8rem 0.95rem;
+}
+.rr-practice-guide .practice-why dd {
+  font: 500 clamp(1.19rem, 1.8vw, 1.47rem)/1.32 var(--serif);
+  letter-spacing: -0.01em;
+}
+.rr-practice-guide .practice-why + div {
+  border-top: 0 !important;
+}
+.rr-practice-guide .practice dl .result {
+  border-top: 2px solid var(--violet);
+}
+.rr-practice-guide .use-cases {
+  border-top: 1px solid var(--rule);
+  margin: 0.25rem 0 0;
+  padding: 0.8rem 0 0;
+}
+.rr-practice-guide .use-cases h4 {
+  margin: 0 0 0.32rem;
+  letter-spacing: 0.065em;
+  text-transform: uppercase;
+}
+.rr-practice-guide .use-cases ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+}
+.rr-practice-guide .use-cases li {
+  padding: 0.6rem 0;
+}
+.rr-practice-guide .use-cases li + li {
+  border-top: 1px solid var(--rule);
+}
+.rr-practice-guide .use-cases strong {
+  color: var(--ink);
+}
+.rr-practice-guide .text-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--violet);
+  font-weight: 740;
+}
+.rr-practice-guide .text-link:hover {
+  text-decoration-thickness: 2px;
+}
+
+.rr-practice-guide .impact-band {
+  color: var(--white);
+  background: var(--navy);
+}
+.rr-practice-guide .impact-band .eyebrow {
+  color: oklch(0.8855611 0.0428007 310.05977);
+}
+.rr-practice-guide .impact-band .section-intro > p:not(.eyebrow),
+.rr-practice-guide .impact-band .measures p,
+.rr-practice-guide .impact-band .values li {
+  color: oklch(0.9404454 0.0054709 274.96326);
+}
+.rr-practice-guide .measures {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  list-style: none;
+  padding: 0;
+  margin: clamp(1.45rem, 4vw, 3.25rem) 0 1.6rem;
+  border-block: 1px solid oklch(0.5660336 0.0344614 275.16841);
+}
+.rr-practice-guide .measures li {
+  min-width: 0;
+  padding: 1.15rem clamp(0.85rem, 2.8vw, 2rem);
+}
+.rr-practice-guide .measures li:first-child {
+  padding-inline-start: 0;
+}
+.rr-practice-guide .measures li + li {
+  border-inline-start: 1px solid oklch(0.5660336 0.0344614 275.16841);
+}
+.rr-practice-guide .measures li p {
+  margin-bottom: 0;
+}
+.rr-practice-guide .measures svg {
+  width: 1.8rem;
+  height: 1.8rem;
+  display: block;
+  margin-bottom: 0.8rem;
+  fill: none;
+  stroke: oklch(0.8635664 0.0651149 309.54801);
+  stroke-width: 1.35;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+.rr-practice-guide .proof-note {
+  padding-inline-start: 0.9rem;
+  border-inline-start: 2px solid oklch(0.8635664 0.0651149 309.54801);
+  max-width: 73ch;
+}
+.rr-practice-guide .values {
+  display: grid;
+  grid-template-columns: minmax(0, 0.65fr) minmax(0, 1.35fr);
+  gap: 0.8rem 1.6rem;
+  margin-top: 2rem;
+  padding-top: 1.4rem;
+  border-top: 1px solid oklch(0.5660336 0.0344614 275.16841);
+}
+.rr-practice-guide .values ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 0.35rem;
+}
+.rr-practice-guide .values strong {
+  color: var(--white);
+}
+
+.rr-practice-guide .fee-section .section-intro {
+  max-width: 56rem;
+}
+.rr-practice-guide .fee-section > .text-link {
+  margin: 0.4rem 0 1rem;
+}
+.rr-practice-guide .contact {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem 2rem;
+  padding: clamp(1.4rem, 4vw, 3.5rem);
+  border-block: 1px solid var(--rule);
+  background: var(--stone);
+}
+.rr-practice-guide .contact p {
+  color: var(--muted);
+  margin: 0.55rem 0 0;
+}
+.rr-practice-guide footer.mast {
+  border-block: 1px solid var(--rule) 0;
+}
+.rr-practice-guide .art-credit {
+  margin: 0.25rem 0;
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
+@media (max-width: 1020px) {
+  .rr-practice-guide h1 {
+    font-size: clamp(3.3rem, 7vw, 5rem);
+  }
+  .rr-practice-guide .hero-copy {
+    padding-inline: var(--edge) clamp(1rem, 3vw, 2rem);
+  }
+  .rr-practice-guide .finder-tabs {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .rr-practice-guide .finder-tabs button:nth-child(4) {
+    border-inline-start: 0;
+  }
+  .rr-practice-guide .finder-tabs button:nth-child(n + 4) {
+    border-top: 1px solid var(--rule);
+  }
+}
+@media (max-width: 760px) {
+  .rr-practice-guide .hero-grid,
+  .rr-practice-guide .practices {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .rr-practice-guide .hero-copy {
+    padding: clamp(2.45rem, 7.5vw, 3.5rem) var(--edge) 2rem;
+  }
+  .rr-practice-guide h1 {
+    font-size: clamp(3.12rem, 9vw, 5rem);
+  }
+  .rr-practice-guide .hero-lead {
+    margin: 1.1rem 0 1.25rem;
+  }
+  .rr-practice-guide .hero-art {
+    min-height: 0;
+    aspect-ratio: 3/2;
+  }
+  .rr-practice-guide .finder-enhanced .practice {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "heading" "photo" "scope" "cases" "link";
+    grid-template-rows: auto;
+  }
+  .rr-practice-guide .practice header {
+    padding-bottom: 0.78rem;
+  }
+  .rr-practice-guide .practice dl:first-child {
+    margin-top: 0.5rem;
+  }
+  .rr-practice-guide .values {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 480px) {
+  .rr-practice-guide .mast-inner {
+    min-height: 3.85rem;
+    gap: 0.2rem 0.55rem;
+  }
+  .rr-practice-guide .mast nav {
+    gap: 0.6rem;
+  }
+  .rr-practice-guide .mission,
+  .rr-practice-guide .measures {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .rr-practice-guide .mission div,
+  .rr-practice-guide .mission div:first-child {
+    padding-inline: 0;
+    border-inline-end: 0;
+  }
+  .rr-practice-guide .mission div + div,
+  .rr-practice-guide .measures li + li {
+    border-top: 1px solid var(--rule);
+  }
+  .rr-practice-guide .measures li,
+  .rr-practice-guide .measures li + li {
+    border-inline-start: 0;
+    padding-inline: 0;
+  }
+  .rr-practice-guide .measures li + li {
+    border-top-color: oklch(0.5660336 0.0344614 275.16841);
+  }
+  .rr-practice-guide .hero-art figcaption {
+    inset: auto 0.5rem 0.5rem auto;
+    max-width: calc(100% - 1rem);
+  }
+}
+@media print {
+  .rr-practice-guide,
+  .rr-practice-guide .mast,
+  .rr-practice-guide .hero,
+  .rr-practice-guide .band,
+  .rr-practice-guide .impact-band,
+  .rr-practice-guide .contact,
+  .rr-practice-guide .practice {
+    background: white;
+    color: oklch(0.2512402 0.0301048 284.02368);
+  }
+  .rr-practice-guide
+    .impact-band
+    :is(
+      .eyebrow,
+      .section-intro > p:not(.eyebrow),
+      .measures p,
+      .values li,
+      .values strong
+    ) {
+    color: oklch(0.2512402 0.0301048 284.02368);
+  }
+  .rr-practice-guide .wrap,
+  .rr-practice-guide .hero-grid {
+    width: 100%;
+  }
+  .rr-practice-guide .hero-copy,
+  .rr-practice-guide .section {
+    padding: 0.65rem 0;
+  }
+  .rr-practice-guide h1,
+  .rr-practice-guide h2,
+  .rr-practice-guide .practice header h3 {
+    font-size: 24pt;
+  }
+  .rr-practice-guide .hero-grid,
+  .rr-practice-guide .practices,
+  .rr-practice-guide .finder-enhanced .practice,
+  .rr-practice-guide .finder-enhanced .practice[hidden] {
+    display: block !important;
+  }
+  .rr-practice-guide .hero-art,
+  .rr-practice-guide .mast nav,
+  .rr-practice-guide .button,
+  .rr-practice-guide .directory,
+  .rr-practice-guide .hero-caret,
+  .rr-practice-guide .practice-finder,
+  .rr-practice-guide .skip {
+    display: none !important;
+  }
+  .rr-practice-guide .practice {
+    margin: 0 0 1rem;
+    break-before: page;
+  }
+  .rr-practice-guide .practice-art img {
+    width: 55%;
+  }
+  .rr-practice-guide .art-credit {
+    color: oklch(0.2512402 0.0301048 284.02368);
+  }
+}
+
+.rr-practice-guide .sourcing-brief > p {
+  margin: 0.45rem 0 0.85rem;
+}
+.rr-practice-guide .sourcing-brief > h4:not(:first-child) {
+  margin-top: 1.2rem;
+}
+.rr-practice-guide .sourcing-brief a {
+  color: var(--violet);
+  text-underline-offset: 0.16em;
+}
+.rr-practice-guide .sourcing-brief li span {
+  display: block;
+  margin-top: 0.15rem;
+}
+.rr-practice-guide .sourcing-brief .sourcing-refs {
+  margin: 0.8rem 0 0.12rem;
+  font-size: 0.9rem;
+}
+
+.rr-practice-guide #guide-main,
+.rr-practice-guide #practices,
+.rr-practice-guide #impact,
+.rr-practice-guide #fees {
+  scroll-margin-top: 1rem;
+}
+.rr-practice-guide .guide-extra-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem;
+}
+.rr-practice-guide.rr-guide-embedded {
+  scroll-margin-top: 7rem;
+}
+.rr-practice-guide.rr-guide-embedded .practice {
+  scroll-margin-top: 7rem;
+}
+.rr-practice-guide.rr-guide-embedded .practices {
+  display: block;
+}
+.rr-practice-guide .impact-band h2,
+.rr-practice-guide .impact-band h3 {
+  color: inherit;
+}
