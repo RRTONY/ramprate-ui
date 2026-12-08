@@ -108,3 +108,16 @@ describe("/proof older work is a compact disclosure (M11)", () => {
     expect(src).not.toContain("lg:grid-cols-5");
   });
 });
+
+describe("/proof links and meta (M11 lane B)", () => {
+  it("has no link to the home page labelled as an example or testimonial", () => {
+    expect(src).not.toMatch(/href: "\/", label:/);
+  });
+  it("tel links carry no hidden direction marks", async () => {
+    const { toTelHref } = await import("@/lib/utils");
+    expect(toTelHref("+1‪(909) 235-9945‬")).toBe("+19092359945");
+  });
+  it("og image has width, height and alt", () => {
+    expect(src).toMatch(/width: 1200,\s+height: 630,\s+alt:/);
+  });
+});

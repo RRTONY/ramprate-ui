@@ -24,7 +24,14 @@ const FALLBACK_METADATA: Metadata = {
     description: DESCRIPTION,
     url: "https://ramprate.com/proof",
     type: "website",
-    images: ["/og.png"],
+    images: [
+      {
+        url: "/og.png",
+        width: 1200,
+        height: 630,
+        alt: "RampRate: proof of judgment under pressure",
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
@@ -146,7 +153,6 @@ const LEGACY_RESULTS = [
   {
     value: "4 years with NOIA",
     desc: "Advisory plus board and investor recruitment, as RampRate publicly reports.",
-    link: { href: "/", label: "See the example" },
   },
 ];
 
@@ -178,14 +184,14 @@ const VOICES = [
       "They saved us millions, created agility and new budget out of thin air with each engagement.",
     name: "Phil Wiser",
     role: "EVP & CTO, ViacomCBS",
-    link: { href: "/", label: "Public testimonial" },
+    link: null,
   },
   {
     kind: "Commercial leverage",
     quote: "They hit 27% savings and the relationships are stronger than ever.",
     name: "Paul Santana",
     role: "Manager of Data Center Operations, eBay",
-    link: { href: "/sourcing", label: "Public testimonial" },
+    link: { href: "/sourcing", label: "Sourcing practice" },
   },
 ];
 
@@ -223,14 +229,14 @@ function CaseLink({
           href={link.href}
           target="_blank"
           rel="noopener noreferrer"
-          className="text-[oklch(0.43_0.14_298)] hover:text-[oklch(0.53_0.14_298)] underline underline-offset-2"
+          className="text-[oklch(0.43_0.14_298)] hover:text-[oklch(0.53_0.14_298)] underline underline-offset-2 py-1.5"
         >
           {link.label}
         </a>
       ) : (
         <Link
           href={link.href}
-          className="text-[oklch(0.43_0.14_298)] hover:text-[oklch(0.53_0.14_298)] underline underline-offset-2"
+          className="text-[oklch(0.43_0.14_298)] hover:text-[oklch(0.53_0.14_298)] underline underline-offset-2 py-1.5"
         >
           {link.label}
         </Link>
@@ -474,7 +480,7 @@ export default function ProofPage() {
                         {" "}
                         <Link
                           href={r.link.href}
-                          className="text-[oklch(0.43_0.14_298)] hover:text-[oklch(0.53_0.14_298)] underline underline-offset-2"
+                          className="text-[oklch(0.43_0.14_298)] hover:text-[oklch(0.53_0.14_298)] underline underline-offset-2 py-1.5"
                         >
                           {r.link.label}
                         </Link>
@@ -610,7 +616,7 @@ export default function ProofPage() {
                   href="https://www.bcorporation.net/en-us/find-a-b-corp/company/ramp-rate-a-team-inc/"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-[oklch(0.43_0.14_298)] hover:text-[oklch(0.53_0.14_298)] underline underline-offset-2"
+                  className="text-[oklch(0.43_0.14_298)] hover:text-[oklch(0.53_0.14_298)] underline underline-offset-2 py-1.5"
                 >
                   B Lab verifies
                 </a>{" "}
@@ -659,7 +665,7 @@ export default function ProofPage() {
                   href="https://www.bcorporation.net/news/blog/research-fellowship-call-for-proposals-2024/"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-[oklch(0.43_0.14_298)] hover:text-[oklch(0.53_0.14_298)] underline underline-offset-2"
+                  className="text-[oklch(0.43_0.14_298)] hover:text-[oklch(0.53_0.14_298)] underline underline-offset-2 py-1.5"
                 >
                   B Lab describes the dataset
                 </a>
@@ -668,7 +674,7 @@ export default function ProofPage() {
                   href="https://www.kaggle.com/datasets/thedevastator/b-corporation-impact-data"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-[oklch(0.43_0.14_298)] hover:text-[oklch(0.53_0.14_298)] underline underline-offset-2"
+                  className="text-[oklch(0.43_0.14_298)] hover:text-[oklch(0.53_0.14_298)] underline underline-offset-2 py-1.5"
                 >
                   View the archived data mirror
                 </a>
