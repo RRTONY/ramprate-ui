@@ -67,3 +67,21 @@ describe("/proof structure (Tony's brief, 2026-12-04 pass)", () => {
     expect(src).toMatch(/quality=\{45\}/);
   });
 });
+
+describe("/proof logo wall (M11)", () => {
+  const logos = src.slice(src.indexOf("const LOGOS"), src.indexOf("const VOICES"));
+
+  it("shows 12 logos or fewer, no long name cloud", () => {
+    expect(logos.match(/\{ name: "/g)?.length ?? 0).toBeLessThanOrEqual(12);
+    expect(src).not.toContain("NAME_CLOUD");
+  });
+
+  it("keeps the logo disclaimer", () => {
+    expect(src).toContain("Logos remain the property of their respective owners");
+  });
+
+  it("names no infrastructure-sale company or buyer", () => {
+    expect(logos).not.toMatch(/Archon|EOS|Arch\b/);
+    expect(src).toContain("the buyer, terms and our advisory scope remain confidential");
+  });
+});

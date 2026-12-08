@@ -158,55 +158,9 @@ const LOGOS = [
   { name: "Intel", file: "intel.svg" },
   { name: "PayPal", file: "paypal.svg" },
   { name: "Verizon", file: "verizon.svg" },
-  { name: "AT&T", file: "at-t.png" },
   { name: "eBay", file: "ebay.png" },
   { name: "Accenture", file: "accenture.png" },
   { name: "JPMorgan Chase", file: "jpmorgan.png" },
-  { name: "NBC", file: "nbc.svg" },
-];
-
-const NAME_CLOUD = [
-  "Citigroup",
-  "Bain & Company",
-  "McKinsey & Company",
-  "Bridgewater",
-  "Broadcom",
-  "Blizzard Entertainment",
-  "Audible",
-  "Expedia",
-  "Fidelity",
-  "FOX",
-  "Yahoo",
-  "Vodafone",
-  "AOL",
-  "Aon",
-  "Arch",
-  "Archon",
-  "BlackLine",
-  "Catalina",
-  "CCP Games",
-  "Commonwealth Bank",
-  "Constant Contact",
-  "Credit.com",
-  "Cushman & Wakefield",
-  "DRW",
-  "EOS",
-  "Hearst",
-  "McGraw Hill",
-  "Miramax",
-  "MTV",
-  "NHL",
-  "NPR",
-  "Riot Games",
-  "San Francisco Chronicle",
-  "Snapchat",
-  "Sony Music",
-  "StubHub",
-  "Sun Microsystems",
-  "Technicolor",
-  "Ticketmaster",
-  "Virgin",
-  "Zurich",
 ];
 
 const VOICES = [
@@ -543,7 +497,7 @@ export default function ProofPage() {
             A selection of organizations represented in RampRate&apos;s public
             client record. Logos remain the property of their respective owners.
           </p>
-          <div className="mt-8 grid grid-cols-3 sm:grid-cols-6 border-t border-l border-[oklch(0.85_0.01_100)]">
+          <div className="mt-8 grid grid-cols-2 sm:grid-cols-5 border-t border-l border-[oklch(0.85_0.01_100)]">
             {LOGOS.map((logo) => (
               <div
                 key={logo.name}
@@ -560,21 +514,6 @@ export default function ProofPage() {
               </div>
             ))}
           </div>
-          <details className="mt-6 border-t border-b border-[oklch(0.85_0.01_100)]">
-            <summary className="cursor-pointer min-h-11 flex items-center text-xs font-bold uppercase tracking-wide text-[oklch(0.28_0.04_178)] font-mono">
-              See {NAME_CLOUD.length} more public client names
-            </summary>
-            <div className="flex flex-wrap gap-2 pb-4">
-              {NAME_CLOUD.map((name) => (
-                <span
-                  key={name}
-                  className="px-2.5 py-1.5 bg-white text-[oklch(0.24_0.02_172)] text-[11px] font-bold tracking-wide font-mono"
-                >
-                  {name}
-                </span>
-              ))}
-            </div>
-          </details>
           <p className="mt-8 text-center text-xs text-[oklch(0.42_0.02_168)] font-body">
             The full historical client record contains more than 100
             organizations. A logo indicates a past or present working
