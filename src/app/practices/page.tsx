@@ -1,9 +1,11 @@
 import Image from "next/image";
 import Link from "next/link";
 import type { Metadata } from "next";
-import GuideMission from "@/components/practice/GuideMission";
+import PracticeChapter from "@/components/practice/PracticeChapter";
+import PracticeGuideFinder from "@/components/practice/PracticeGuideFinder";
+import "@/components/practice/editorial.css";
 import JsonLd, { breadcrumbJsonLd } from "@/components/shared/JsonLd";
-import { practiceGuide, type PracticeSlug } from "@/lib/practice-guide";
+import { mission, vision } from "@/lib/practice-guide";
 import { getPageSeo, withSeoOverrides } from "@/lib/sanity/seo";
 
 const description =
@@ -33,18 +35,6 @@ export async function generateMetadata(): Promise<Metadata> {
   return withSeoOverrides(FALLBACK_METADATA, data?.seo);
 }
 
-const problems: { slug: PracticeSlug; problem: string }[] = [
-  { slug: "syzygy", problem: "Interest isn’t turning into sales" },
-  { slug: "stratum", problem: "Not sure blockchain is the right tool" },
-  { slug: "sourcing", problem: "Buying AI, cloud or data center capacity" },
-  { slug: "biochain", problem: "Biologics supply you need to document" },
-  { slug: "impactsoul", problem: "Funding that has to reach the community" },
-  { slug: "torque", problem: "A serious dispute or stalled negotiation" },
-];
-
-const eyebrow =
-  "font-body text-xs font-semibold tracking-[0.2em] uppercase text-[oklch(0.52_0.12_70)]";
-
 export default function PracticesPage() {
   return (
     <>
@@ -57,137 +47,249 @@ export default function PracticesPage() {
           },
         ])}
       />
-
-      <section className="section-warm pt-28 pb-16 sm:pt-36 sm:pb-20">
-        <div className="max-w-5xl mx-auto px-5 sm:px-8">
-          <p className={eyebrow}>Our practices</p>
-          <h1 className="font-display mt-4 text-4xl sm:text-6xl font-bold leading-tight text-ink text-balance">
-            Who we serve and why
-          </h1>
-          <p className="font-body mt-6 max-w-2xl text-base sm:text-lg leading-relaxed text-ink-mid">
-            We serve founders, enterprise teams, and community leaders making
-            decisions that are expensive to get wrong. Start with the problem
-            you recognize.
-          </p>
-          <nav aria-label="Choose by problem" className="mt-10">
-            <ul className="grid gap-3 sm:grid-cols-2">
-              {problems.map(({ slug, problem }) => (
-                <li key={slug}>
-                  <a
-                    href={`#${slug}`}
-                    className="font-body flex h-full flex-col rounded-xl border border-black/10 bg-white p-5 hover:border-ink/40"
-                  >
-                    <span className="font-semibold text-ink">{problem}</span>
-                    <span className="mt-1 text-sm text-ink-mid">
-                      {practiceGuide[slug].name}
-                    </span>
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </nav>
-        </div>
-      </section>
-
-      <section className="section-light py-16 sm:py-24">
-        <div className="max-w-5xl mx-auto px-5 sm:px-8 space-y-16">
-          {problems.map(({ slug, problem }) => {
-            const p = practiceGuide[slug];
-            return (
-              <article
-                key={slug}
-                id={slug}
-                aria-labelledby={`${slug}-title`}
-                className="scroll-mt-28 grid gap-8 md:grid-cols-2 md:items-center"
-              >
+      <div className="rr-practice-guide">
+        <a className="skip" href="#guide-main">
+          Skip to content
+        </a>
+        <header className="mast">
+          <div className="wrap mast-inner">
+            <Link
+              className="wordmark"
+              href="/"
+              aria-label="RampRate main website"
+            >
+              <Image
+                src="/images/practice-guide/ramprate-logo.png"
+                alt="RampRate"
+                width={1161}
+                height={338}
+                sizes="160px"
+              />
+            </Link>
+            <nav aria-label="Guide sections">
+              <a href="#practices">Practices</a>
+              <a href="#impact">Impact</a>
+              <a href="#fees">Fees</a>
+            </nav>
+          </div>
+        </header>
+        <div id="guide-main" tabIndex={-1}>
+          <section className="hero" aria-labelledby="title">
+            <div className="wrap hero-grid">
+              <div className="hero-copy">
+                <p className="eyebrow">The RampRate practice guide</p>
+                <h1 id="title">
+                  Who we serve{" "}
+                  <span className="title-accent">
+                    and why
+                    <span className="hero-caret" aria-hidden="true" />
+                  </span>
+                </h1>
+                <p className="hero-lead">
+                  We serve founders, enterprise teams, and community leaders
+                  making decisions that are expensive to get wrong. We help them
+                  see the trade-offs, act with confidence, and show what changed
+                  for the people affected.
+                </p>
+                <a className="button" href="#practices">
+                  Find your practice
+                </a>
+              </div>
+              <figure className="hero-art">
                 <Image
-                  src={`/images/practice-guide/${slug}.webp`}
-                  alt={p.alt}
-                  width={800}
-                  height={533}
-                  sizes="(max-width: 768px) 100vw, 480px"
-                  className="w-full h-auto rounded-xl"
+                  src="/images/practice-guide/bridge.webp"
+                  width={1120}
+                  height={747}
+                  sizes="(max-width: 760px) 100vw, 49vw"
+                  alt="A silver service bell on a small bridge between two stacks of business reports."
+                  preload
                 />
-                <div>
-                  <p className={eyebrow}>
-                    {p.name} · {p.area}
-                  </p>
-                  <h2
-                    id={`${slug}-title`}
-                    className="font-display mt-3 text-2xl sm:text-3xl font-bold text-ink text-balance"
-                  >
-                    {problem}
-                  </h2>
-                  <h3 className="font-body mt-5 text-sm font-semibold text-ink">
-                    Who it’s for
-                  </h3>
-                  <p className="font-body mt-1 leading-relaxed text-ink-mid">
-                    {p.who}
-                  </p>
-                  <h3 className="font-body mt-4 text-sm font-semibold text-ink">
-                    Why it matters
-                  </h3>
-                  <p className="font-body mt-1 leading-relaxed text-ink-mid">
-                    {p.why}
-                  </p>
-                  <Link
-                    href={p.href}
-                    className="font-body mt-6 inline-flex rounded-md bg-ink px-5 py-3 text-sm font-semibold text-white"
-                  >
-                    Explore {p.name}
-                  </Link>
-                </div>
-              </article>
-            );
-          })}
-          <p className="font-body text-xs text-ink-mid">
-            AI-generated editorial still lifes. Not client or facility
-            photography.
-          </p>
-        </div>
-      </section>
-
-      <section className="section-warm py-16 sm:py-24">
-        <div className="max-w-5xl mx-auto px-5 sm:px-8">
-          <GuideMission />
-          <div className="mt-16 grid gap-8 md:grid-cols-2">
-            <div className="border-t border-black/20 pt-4">
-              <h2 className="font-display text-2xl font-bold text-ink">
-                See the work
-              </h2>
-              <Link
-                href="/proof"
-                className="font-body mt-3 inline-block font-semibold text-ink underline underline-offset-4"
-              >
-                View client results
-              </Link>
+                <figcaption>
+                  A strategy is a bridge. The work is getting across.
+                </figcaption>
+              </figure>
             </div>
-            <div className="border-t border-black/20 pt-4">
-              <h2 className="font-display text-2xl font-bold text-ink">
-                One standard for fees. Not one rate.
-              </h2>
-              <p className="font-body mt-3 text-ink-mid">
+          </section>
+          <section className="band" aria-label="Mission and vision">
+            <div className="wrap mission">
+              <div>
+                <p className="eyebrow">Our mission</p>
+                <p>{mission}</p>
+              </div>
+              <div>
+                <p className="eyebrow">Our vision</p>
+                <p>{vision}</p>
+              </div>
+            </div>
+          </section>
+          <section
+            className="section wrap"
+            id="practices"
+            aria-labelledby="practices-title"
+          >
+            <header className="section-intro">
+              <p className="eyebrow">The directory</p>
+              <h2 id="practices-title">Start with the problem.</h2>
+              <p>
+                See who each practice serves, what’s at stake, and how to judge
+                the result. The use cases are illustrative scenarios, not client
+                case studies.
+              </p>
+            </header>
+            <PracticeGuideFinder
+              chapters={{
+                syzygy: <PracticeChapter slug="syzygy" />,
+                stratum: <PracticeChapter slug="stratum" />,
+                sourcing: <PracticeChapter slug="sourcing" />,
+                biochain: <PracticeChapter slug="biochain" />,
+                impactsoul: <PracticeChapter slug="impactsoul" />,
+                torque: <PracticeChapter slug="torque" />,
+              }}
+            />
+          </section>
+          <section
+            className="band impact-band"
+            id="impact"
+            aria-labelledby="impact-title"
+          >
+            <div className="wrap section">
+              <header className="section-intro">
+                <p className="eyebrow">Impact in clear sight</p>
+                <h2 id="impact-title">
+                  Show what changed.
+                  <br />
+                  Say who benefited.
+                </h2>
+                <p>
+                  As machines become more capable, people remain responsible for
+                  what they delegate and what follows. The measure is the
+                  outcome, including the trade-offs.
+                </p>
+              </header>
+              <ol className="measures">
+                <li>
+                  <svg aria-hidden="true" viewBox="0 0 32 32">
+                    <circle cx="16" cy="16" r="12" />
+                    <circle cx="16" cy="16" r="7" />
+                    <circle cx="16" cy="16" r="2" />
+                  </svg>
+                  <h3>Client value</h3>
+                  <p>
+                    Compare actual savings, reliability, or realized revenue
+                    with an agreed baseline.
+                  </p>
+                </li>
+                <li>
+                  <svg aria-hidden="true" viewBox="0 0 32 32">
+                    <path d="M5 5h22v17H15l-7 5v-5H5zM10 11h12m-12 5h9" />
+                  </svg>
+                  <h3>Human agency</h3>
+                  <p>
+                    Name the human decision owner and show whether people
+                    affected can raise a concern and get a response.
+                  </p>
+                </li>
+                <li>
+                  <svg aria-hidden="true" viewBox="0 0 32 32">
+                    <path d="M4 23c8 0 11-14 24-14M4 16c8 0 11-7 24-7M4 9h24M4 23h24m0-7c-8 0-11 7-24 7" />
+                  </svg>
+                  <h3>Wider effects</h3>
+                  <p>
+                    Identify which community, workforce, or resource benefited,
+                    and who may have borne a cost.
+                  </p>
+                </li>
+              </ol>
+              <p className="proof-note">
+                <strong>The evidence:</strong> beneficiary, baseline, target,
+                actual result, source, date, accountable owner, and trade-off.
+                No evidence is not the same as no impact.
+              </p>
+              <div className="values">
+                <h3>Five values, in practice</h3>
+                <ul>
+                  <li>
+                    <strong>Earn trust.</strong> Keep commitments or renegotiate
+                    early.
+                  </li>
+                  <li>
+                    <strong>Prove the impact.</strong> Report outcomes, not
+                    activity.
+                  </li>
+                  <li>
+                    <strong>Stay through execution.</strong> Own the handoff and
+                    follow through.
+                  </li>
+                  <li>
+                    <strong>Be transparent.</strong> Disclose who pays and flag
+                    material trade-offs.
+                  </li>
+                  <li>
+                    <strong>Build with people.</strong> Give those affected a
+                    meaningful say.
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </section>
+          <section
+            className="section wrap fee-section"
+            id="fees"
+            aria-labelledby="fees-title"
+          >
+            <div className="section-intro">
+              <p className="eyebrow">Engagement terms</p>
+              <h2 id="fees-title">One standard for fees. Not one rate.</h2>
+              <p>
                 Practice fees vary by scope and structure. A free audit is not a
                 paid mandate. Agree in writing on who pays, the scope and
                 acceptance criteria, when fees are due, and which costs are
                 separate.
               </p>
-              <Link
-                href="/howwework"
-                className="font-body mt-3 inline-block font-semibold text-ink underline underline-offset-4"
-              >
-                Read RampRate’s deal model
+            </div>
+            <Link className="text-link" href="/howwework">
+              Read RampRate’s deal model
+            </Link>
+            <div className="contact">
+              <div>
+                <h3>Where relationships become revenue.</h3>
+                <p>
+                  Start with the decision you need to make and what a good
+                  outcome would look like.
+                </p>
+              </div>
+              <Link className="button" href="/contact">
+                Talk to RampRate
               </Link>
             </div>
-          </div>
-          <Link
-            href="/contact"
-            className="font-body mt-12 inline-flex rounded-md bg-rust px-8 py-4 text-sm font-bold text-white"
-          >
-            Talk to RampRate
-          </Link>
+          </section>
         </div>
-      </section>
+        <footer className="mast">
+          <div className="wrap footer-inner">
+            <Link
+              className="wordmark"
+              href="/"
+              aria-label="RampRate main website"
+            >
+              <Image
+                src="/images/practice-guide/ramprate-logo.png"
+                width={1161}
+                height={338}
+                alt="RampRate"
+                sizes="160px"
+              />
+            </Link>
+            <p className="art-credit">
+              AI-generated editorial still lifes. Not client or facility
+              photography.
+            </p>
+            <div className="guide-extra-links">
+              <Link href="/values">Founding principles</Link>
+              <Link href="/proof">Client results</Link>
+            </div>
+          </div>
+        </footer>
+      </div>
     </>
   );
 }
