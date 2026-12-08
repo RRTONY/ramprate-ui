@@ -12,6 +12,8 @@ import {
 } from "lucide-react";
 import type { CSSProperties } from "react";
 import PracticeIcon from "./PracticeIcon";
+import GuideMission from "@/components/practice/GuideMission";
+import { practiceGuide } from "@/lib/practice-guide";
 
 // Below-the-fold, interactive-only sections - split into their own JS chunks
 // so the hero above the fold doesn't have to wait on their code to hydrate.
@@ -162,8 +164,8 @@ const brands = [
   {
     name: "Syzygy",
     tag: "Founders",
-    description:
-      "Advisory built for founders navigating growth, fundraising, and the decisions that define a company's trajectory.",
+    description: practiceGuide.syzygy.who,
+    guide: practiceGuide.syzygy,
     href: "/growth",
     iconKind: "syzygy" as const,
     accentColor: "oklch(0.55 0.13 160)",
@@ -171,8 +173,8 @@ const brands = [
   {
     name: "Stratum",
     tag: "Web3",
-    description:
-      "Web3 and blockchain-adjacent strategy for organizations building on decentralized infrastructure and rails.",
+    description: practiceGuide.stratum.who,
+    guide: practiceGuide.stratum,
     href: "/web3",
     iconKind: "stratum" as const,
     accentColor: "oklch(0.55 0.16 265)",
@@ -180,8 +182,8 @@ const brands = [
   {
     name: "Sourcing",
     tag: "Enterprise IT",
-    description:
-      "IT infrastructure and enterprise sourcing advisory - cutting cost and risk out of technology procurement decisions.",
+    description: practiceGuide.sourcing.who,
+    guide: practiceGuide.sourcing,
     href: "/sourcing",
     iconKind: "sourcing" as const,
     // Deeper gold than var(--gold): the accent colors the tag and link text on white, and
@@ -191,8 +193,8 @@ const brands = [
   {
     name: "BioChain",
     tag: "Bio-Sourcing",
-    description:
-      "Peptide and biologics supply chain sourcing - vetted suppliers, verified COAs, and chain-of-custody tracking on every shipment.",
+    description: practiceGuide.biochain.who,
+    guide: practiceGuide.biochain,
     href: "/biochain",
     iconKind: "biochain" as const,
     accentColor: "oklch(0.55 0.1 195)",
@@ -200,8 +202,8 @@ const brands = [
   {
     name: "ImpactSoul",
     tag: "NGOs",
-    description:
-      "Impact-focused advisory for NGOs and mission-driven organizations building sustainable, fundable operating models.",
+    description: practiceGuide.impactsoul.who,
+    guide: practiceGuide.impactsoul,
     href: "/impactsoul",
     iconKind: "impact" as const,
     accentColor: "var(--rust)",
@@ -209,8 +211,8 @@ const brands = [
   {
     name: "Torque",
     tag: "Executive",
-    description:
-      "Helping founders and execs resolve disputes and push back on bad-faith tactics without calling in outside lawyers.",
+    description: practiceGuide.torque.who,
+    guide: practiceGuide.torque,
     href: "/torque",
     iconKind: "advisory" as const,
     accentColor: "oklch(0.5 0.1 60)",
@@ -352,6 +354,10 @@ export default function HomeContent() {
             </p>
           </div>
 
+          <div className="mb-16">
+            <GuideMission />
+          </div>
+
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
             {brands.map((brand, i) => (
               <Link
@@ -360,7 +366,16 @@ export default function HomeContent() {
                 className="group relative block rounded-xl border p-8 transition-all duration-300 bg-white border-black/5 hover:border-[color-mix(in_oklch,var(--accent)_45%,transparent)] hover:-translate-y-1"
                 style={{ "--accent": brand.accentColor } as CSSProperties}
               >
-                <span className="font-mono absolute top-8 right-8 text-[11px] tracking-[0.2em] text-ink-mid">
+                <Image
+                  src={`/images/practice-guide/${brand.guide.slug}.webp`}
+                  alt={brand.guide.alt}
+                  width={800}
+                  height={533}
+                  sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 400px"
+                  className="mb-6 w-full h-auto rounded-lg"
+                />
+
+                <span className="font-mono absolute top-10 right-10 rounded bg-white/90 px-2 py-1 text-[11px] tracking-[0.2em] text-ink-mid">
                   {String(i + 1).padStart(2, "0")}
                 </span>
 
@@ -398,6 +413,10 @@ export default function HomeContent() {
               </Link>
             ))}
           </div>
+          <p className="font-body mt-6 text-center text-xs text-ink-mid">
+            AI-generated editorial still lifes. Not client or facility
+            photography.
+          </p>
         </div>
       </section>
 
