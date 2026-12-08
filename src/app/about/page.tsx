@@ -214,7 +214,7 @@ export default async function AboutPage() {
               { value: "50+", label: "Countries" },
               {
                 value: "B Lab",
-                label: "Certified",
+                label: "Certified since 2022",
                 href: "https://www.bcorporation.net/en-us/find-a-b-corp/company/ramp-rate-a-team-inc/",
               },
             ].map((s) => {
@@ -283,7 +283,7 @@ export default async function AboutPage() {
             className="mt-4 text-3xl sm:text-4xl font-bold tracking-tight"
             style={{ fontFamily: "var(--font-display)" }}
           >
-            Elevating the Way Business Does Business
+            Why We Started RampRate
           </h2>
           <div
             className="mt-8 space-y-5 text-base leading-relaxed"
@@ -293,10 +293,10 @@ export default async function AboutPage() {
             }}
           >
             <p>
-              Hi, We&apos;re Tony and Alex, we founded RampRate in 2000 on the
-              premise of elevating the way business does business. We could take
-              the same connections that allowed us to cut 24% of each IT budget
-              we touched and use them to kick down the barriers for tech
+              Hi, we&apos;re Tony and Alex. Tony founded RampRate in 2000; Alex
+              joined in 2004 and has co-led it since. We could take the same
+              connections that allowed us to cut 24% of each IT budget we
+              touched and use them to kick down the barriers for tech
               innovators. We could take the same business planning rigor that we
               used to guide Sony, McKinsey, Microsoft or Intel on entering new
               markets and use it to help impact-driven startups reach their
@@ -321,7 +321,10 @@ export default async function AboutPage() {
       </section>
 
       {/* ═══ PRINCIPALS, NOT PYRAMIDS ═══ */}
-      <section className="py-20 sm:py-28" style={{ background: "#0d1117" }}>
+      <section
+        className="py-20 sm:py-28"
+        style={{ background: "oklch(0.18 0.014 255)" }}
+      >
         <div className="max-w-4xl mx-auto px-5 sm:px-8">
           <span
             className="text-xs font-semibold tracking-[0.2em] uppercase"
