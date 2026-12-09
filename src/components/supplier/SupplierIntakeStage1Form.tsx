@@ -126,7 +126,7 @@ export default function SupplierIntakeStage1Form() {
     <form
       name="supplier-intake"
       onSubmit={formik.handleSubmit}
-      className="font-body"
+      className="font-body [&_input::placeholder]:text-[oklch(0.48_0.02_50)] [&_textarea::placeholder]:text-[oklch(0.48_0.02_50)]"
     >
       <input
         ref={honeypotRef}
@@ -166,7 +166,7 @@ export default function SupplierIntakeStage1Form() {
               {submitting ? "Submitting…" : "Submit Application"}
               {!submitting && <ArrowRight size={16} />}
             </button>
-            <p className="font-body mt-3 text-[11px] text-[oklch(0.6_0.02_50)]">
+            <p className="font-body mt-3 text-[11px] text-[oklch(0.48_0.02_50)]">
               <span className="text-gold">*</span> {STAGE1_REQUIRED_FIELD_COUNT}{" "}
               required fields
             </p>
@@ -193,7 +193,7 @@ export default function SupplierIntakeStage1Form() {
           <button
             type="button"
             onClick={() => goToStep(Math.min(TABS.length - 1, active + 1))}
-            className="font-body inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-semibold text-white transition-all hover:opacity-90 hover:scale-[1.01] bg-gold"
+            className="font-body inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-semibold text-white transition-all hover:opacity-90 hover:scale-[1.01] bg-[oklch(0.47_0.10_70)]"
           >
             Next
             <ArrowRight size={14} />
