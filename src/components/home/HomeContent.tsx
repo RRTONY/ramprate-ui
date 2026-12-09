@@ -102,7 +102,7 @@ const timeline = [
     event:
       "Peak crypto advisory demand. Guided 12+ token launches through regulatory minefields.",
   },
-  { year: "2018", event: "B Lab Certified. Syzygy Impact division launched." },
+  { year: "2018", event: "Syzygy Impact division launched." },
   {
     year: "2019",
     event:
@@ -117,7 +117,10 @@ const timeline = [
     event:
       "Deep advisory across stablecoin, custody, and tokenized fund infrastructure.",
   },
-  { year: "2022", event: "$3M+ grant funding managed for XPRIZE." },
+  {
+    year: "2022",
+    event: "$3M+ grant funding managed for XPRIZE. Became a Certified B Corp.",
+  },
   {
     year: "2023",
     event: "ImpactSoul incubated. Consciousness-aligned capital framework.",
@@ -248,9 +251,9 @@ export default function HomeContent() {
                       rel="noreferrer"
                       className="hover:text-rust transition-colors"
                     >
-                      B Lab Certified
+                      Certified B Corp
                     </a>{" "}
-                    · Since 2000
+                    · Founded in 2000
                   </span>
                 </span>
               </div>
