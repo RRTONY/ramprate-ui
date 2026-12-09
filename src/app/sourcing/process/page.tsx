@@ -165,9 +165,9 @@ export default function SourcingProcessPage() {
               className="text-pretty text-white/70 text-lg leading-relaxed mb-8"
               style={{ fontFamily: "var(--font-body)" }}
             >
-              First we find what you’re buying and what it costs. Then we
-              compare providers and work through the terms that will matter
-              after you&nbsp;sign.
+              We put usage, rates and contract dates in one place before we talk
+              to suppliers. Then we compare their proposals on the same
+              assumptions and put the differences in&nbsp;writing.
             </p>
             <div className="grid grid-cols-3 gap-4 mb-10">
               {[
