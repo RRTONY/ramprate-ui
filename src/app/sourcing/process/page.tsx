@@ -165,8 +165,9 @@ export default function SourcingProcessPage() {
               className="text-white/70 text-lg leading-relaxed mb-8"
               style={{ fontFamily: "var(--font-body)" }}
             >
-              First we find your stack. Then your spend. Then your leverage. 25
-              years. 250+ enterprises. It&apos;s never not worked.
+              First we find what you’re buying and what it costs. Then we
+              compare providers and work through the terms that will matter
+              after you sign.
             </p>
             <div className="grid grid-cols-3 gap-4 mb-10">
               {[
@@ -401,9 +402,9 @@ export default function SourcingProcessPage() {
               className="mt-4 text-3xl sm:text-4xl md:text-5xl font-bold leading-tight tracking-tight"
               style={{ fontFamily: "var(--font-display)" }}
             >
-              Find the real cost -{" "}
+              Find the real cost.{" "}
               <span style={{ color: "oklch(0.55 0.15 30)" }}>
-                not the invoice.
+                The invoice is only the start.
               </span>
             </h2>
           </div>
@@ -621,9 +622,9 @@ export default function SourcingProcessPage() {
               className="text-3xl sm:text-4xl md:text-5xl font-bold text-white leading-tight"
               style={{ fontFamily: "var(--font-display)" }}
             >
-              Build the shortlist. Name the requirements.{" "}
+              Name what you need.{" "}
               <span style={{ color: "var(--gold-light)" }}>
-                Set the targets.
+                Then see who can deliver it.
               </span>
             </h2>
           </div>
@@ -703,9 +704,9 @@ export default function SourcingProcessPage() {
               className="mt-4 text-3xl sm:text-4xl md:text-5xl font-bold leading-tight tracking-tight"
               style={{ fontFamily: "var(--font-display)" }}
             >
-              Process over promises.{" "}
+              The pitch is over.{" "}
               <span style={{ color: "oklch(0.55 0.15 30)" }}>
-                Execution over pitch decks.
+                Now the contract has to work.
               </span>
             </h2>
           </div>
