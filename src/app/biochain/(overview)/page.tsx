@@ -318,8 +318,7 @@ export default function BioChainSourcingPage() {
               className="text-4xl sm:text-5xl lg:text-6xl font-bold mb-6 leading-tight"
               style={{ fontFamily: "var(--font-display)" }}
             >
-              We Source What <span style={{ color: gold }}>Heals</span> - With
-              the Same Rigor We Apply to Billion-Dollar IT Deals
+              The price looks good. Will the paperwork hold up?
             </h1>
             <p
               className="text-lg leading-relaxed mb-10"
@@ -328,9 +327,9 @@ export default function BioChainSourcingPage() {
                 fontFamily: "var(--font-body)",
               }}
             >
-              Peptides, exosomes, stem cells and NAD+. We check where each
-              product comes from, verify its lab reports, and share real market
-              pricing once we understand your needs.
+              BioChain helps buyers compare suppliers. Start with where the
+              supply comes from, what the records show and what the quote
+              actually includes.
             </p>
             <div className="flex flex-wrap gap-4 mb-12">
               <Link
@@ -447,7 +446,7 @@ export default function BioChainSourcingPage() {
             className="mt-4 text-3xl sm:text-4xl font-bold tracking-tight"
             style={{ fontFamily: "var(--font-display)" }}
           >
-            No Bad Vendors. Only Bad Fits.
+            A good supplier has to be good for your order.
           </h2>
           <p className="font-body mt-6 text-base leading-relaxed text-ink-mid">
             BioChain is not a directory. We match clinics, pharmacies and brands
