@@ -272,7 +272,7 @@ export default function HowWeWorkTabs() {
             {/* Pull quote */}
             <div className="mt-10 p-6 sm:p-8 rounded-lg border-l-4 bg-gold/6 border-l-amber">
               <p className="font-display text-lg sm:text-xl font-bold text-white leading-snug mb-3">
-                &ldquo;We don&apos;t charge upfront. We eat what we hunt.&rdquo;
+                Agree on the scope and fees before work begins.
               </p>
               <p className={`${bodyText} text-white/45`}>
                 Our fee is tied to your deal closing. In 25 years we have never
