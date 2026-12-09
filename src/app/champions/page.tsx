@@ -333,7 +333,7 @@ export default function ChampionsPage() {
             className="text-4xl sm:text-5xl md:text-6xl font-bold text-white leading-tight max-w-3xl"
             style={{ fontFamily: "var(--font-display)" }}
           >
-            You know who needs us. We do the rest.
+            Make the introduction. Keep your day job.
           </h1>
           <p
             className="mt-6 text-lg sm:text-xl leading-relaxed max-w-2xl"
@@ -342,9 +342,9 @@ export default function ChampionsPage() {
               fontFamily: "var(--font-body)",
             }}
           >
-            Introduce one company. We qualify it, run it, and pay you when it
-            closes. No selling, no managing the relationship, no chasing us for
-            updates.
+            Know a company we can help? Introduce us. We qualify the
+            opportunity, run the engagement and pay eligible referral fees under
+            the program terms.
           </p>
 
           <div className="mt-9 flex flex-wrap gap-3.5">
@@ -849,8 +849,8 @@ export default function ChampionsPage() {
               fontFamily: "var(--font-body)",
             }}
           >
-            Send it anyway. A no inside 48 hours costs you nothing. Guessing
-            costs you the introduction.
+            Tell us who you have in mind. We’ll let you know whether there’s a
+            fit.
           </p>
           <div className="flex flex-wrap gap-3.5">
             <Link
