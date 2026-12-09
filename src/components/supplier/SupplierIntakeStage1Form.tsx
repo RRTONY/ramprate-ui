@@ -154,19 +154,22 @@ export default function SupplierIntakeStage1Form() {
         {active === TABS.length - 1 && (
           <>
             {error && (
-              <p className="mt-6 text-xs font-medium text-[oklch(0.55_0.2_25)]">
+              <p
+                role="alert"
+                className="mt-6 text-sm font-medium text-[oklch(0.55_0.2_25)]"
+              >
                 {error}
               </p>
             )}
             <button
               type="submit"
               disabled={submitting}
-              className="font-body mt-6 w-full sm:w-auto inline-flex items-center justify-center gap-3 px-10 py-4 rounded-xl text-sm font-semibold text-white bg-[oklch(0.52_0.12_70)] hover:bg-[oklch(0.47_0.12_70)] transition-colors disabled:opacity-60 disabled:cursor-not-allowed"
+              className="supplier-primary font-body mt-6 w-full sm:w-auto inline-flex items-center justify-center gap-3 px-10 py-4 rounded-xl text-sm font-semibold text-white bg-[oklch(0.52_0.12_70)] hover:bg-[oklch(0.47_0.12_70)] transition-colors disabled:opacity-60 disabled:cursor-not-allowed"
             >
               {submitting ? "Submitting…" : "Submit Application"}
               {!submitting && <ArrowRight size={16} />}
             </button>
-            <p className="font-body mt-3 text-[11px] text-[oklch(0.6_0.02_50)]">
+            <p className="font-body mt-3 text-sm text-[oklch(0.43_0.02_50)]">
               <span className="text-gold">*</span> {STAGE1_REQUIRED_FIELD_COUNT}{" "}
               required fields
             </p>
@@ -179,13 +182,13 @@ export default function SupplierIntakeStage1Form() {
           type="button"
           onClick={() => setActive((p) => Math.max(0, p - 1))}
           disabled={active === 0}
-          className="font-body inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-semibold border transition-all disabled:opacity-25 disabled:cursor-not-allowed hover:bg-[oklch(0.97_0.02_75)] border-[oklch(0.85_0.04_70)] text-[oklch(0.45_0.08_60)]"
+          className="supplier-secondary font-body inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-semibold border transition-all disabled:opacity-25 disabled:cursor-not-allowed hover:bg-[oklch(0.97_0.02_75)] border-[oklch(0.85_0.04_70)] text-[oklch(0.45_0.08_60)]"
         >
           <ArrowLeft size={14} />
           Previous
         </button>
 
-        <span className="font-body text-xs text-[oklch(0.6_0.02_50)]">
+        <span className="font-body text-xs text-[oklch(0.43_0.02_50)]">
           {active + 1} / {TABS.length}
         </span>
 
@@ -193,7 +196,7 @@ export default function SupplierIntakeStage1Form() {
           <button
             type="button"
             onClick={() => goToStep(Math.min(TABS.length - 1, active + 1))}
-            className="font-body inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-semibold text-white transition-all hover:opacity-90 hover:scale-[1.01] bg-gold"
+            className="supplier-primary font-body inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-semibold text-white transition-all hover:opacity-90 hover:scale-[1.01] bg-gold"
           >
             Next
             <ArrowRight size={14} />

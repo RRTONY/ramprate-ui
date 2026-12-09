@@ -482,3 +482,80 @@ body.ai-modal-open [data-hide-on-ai] {
     overflow-x: auto;
   }
 }
+
+/* Supplier application: readable in either system appearance. Preserve OS forced colors. */
+body:has(.supplier-intake-light) {
+  color-scheme: only light;
+  background-color: var(--warm-light);
+}
+body:has(.supplier-intake-light) nav.fixed,
+body:has(.supplier-intake-light) nav.fixed + div.fixed {
+  color-scheme: only light;
+}
+.supplier-intake-light .supplier-form-card {
+  border-color: oklch(0.72 0.02 65);
+}
+.supplier-intake-light .supplier-form-card label {
+  font-size: 0.875rem;
+  letter-spacing: 0.025em;
+  text-transform: none;
+  color: oklch(0.29 0.025 250);
+}
+.supplier-intake-light
+  .supplier-form-card
+  :is(input:not([type="hidden"]), select, textarea) {
+  background-color: oklch(1 0 0);
+  color: oklch(0.25 0.025 250);
+  border-color: oklch(0.58 0.02 250);
+  font-size: 1rem;
+  min-height: 44px;
+}
+.supplier-intake-light .supplier-form-card :is(input, textarea)::placeholder {
+  color: oklch(0.48 0.02 250);
+  opacity: 1;
+}
+.supplier-intake-light .supplier-form-card select {
+  appearance: auto;
+}
+.supplier-intake-light .supplier-form-card label span,
+.supplier-intake-light .supplier-field-error {
+  color: oklch(0.43 0.16 25);
+}
+.supplier-intake-light .supplier-field-error {
+  font-size: 0.875rem;
+}
+.supplier-intake-light .supplier-step-bar button {
+  min-height: 44px;
+  color: oklch(0.29 0.025 250);
+}
+.supplier-intake-light .supplier-step-bar button > div {
+  border-color: oklch(0.48 0.025 250);
+  background-color: oklch(1 0 0);
+  color: oklch(0.29 0.025 250);
+}
+.supplier-intake-light .supplier-step-bar button[aria-current="step"] > div {
+  border-color: oklch(0.36 0.055 250);
+  background-color: oklch(0.36 0.055 250);
+  color: oklch(1 0 0);
+}
+.supplier-intake-light .supplier-step-bar button > span {
+  color: oklch(0.35 0.025 250);
+  font-size: 0.75rem;
+}
+.supplier-intake-light .supplier-primary {
+  background-color: oklch(0.36 0.055 250);
+  color: oklch(1 0 0);
+  min-height: 44px;
+}
+.supplier-intake-light .supplier-primary:hover:not(:disabled) {
+  background-color: oklch(0.29 0.055 250);
+}
+.supplier-intake-light .supplier-secondary {
+  border-color: oklch(0.58 0.02 250);
+  color: oklch(0.29 0.025 250);
+  min-height: 44px;
+}
+.supplier-intake-light :is(a, button, input, select, textarea):focus-visible {
+  outline: 3px solid oklch(0.4 0.1 250);
+  outline-offset: 2px;
+}
