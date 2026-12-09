@@ -162,17 +162,13 @@ export default function CareersPage() {
           </div>
 
           <h1 className="font-bold text-white leading-[1.04] mb-6 text-[clamp(2.8rem,7vw,6rem)] max-w-[700px]">
-            Work With
-            <br />
-            Principals.
-            <br />
-            <span className="text-(--gold)">Not Layers.</span>
+            Work beside the people who do the work.
           </h1>
 
           <p className="mb-9 leading-relaxed text-white/60 text-[clamp(0.93rem,1.8vw,1.08rem)] max-w-[520px]">
-            25 years. 250+ global brands. One senior team that&rsquo;s been here
-            since the beginning. No staffing pyramid. No middlemen. Just
-            principals - executing end-to-end.
+            Work directly with RampRate’s principals on decisions that matter to
+            founders, enterprise teams and communities. You’ll be close enough
+            to see what happens after the meeting.
           </p>
 
           <div className="flex flex-col sm:flex-row gap-3 mb-14">
@@ -497,7 +493,7 @@ export default function CareersPage() {
               href="/contact"
               className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-md font-semibold text-sm bg-(--gold) text-white transition-opacity hover:opacity-90 w-full sm:w-auto"
             >
-              Tell Us What&rsquo;s Broken <Arrow />
+              Send Us an Idea <Arrow />
             </Link>
             <Link
               href="/about"
