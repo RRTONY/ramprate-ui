@@ -21,7 +21,7 @@ const FALLBACK_METADATA: Metadata = {
   keywords: [
     "RampRate team",
     "board of advisors",
-    "B Lab certified advisory",
+    "Certified B Corp advisory",
     "enterprise advisory firm history",
   ],
   alternates: { canonical: "/about" },
@@ -213,8 +213,8 @@ export default async function AboutPage() {
               { value: "$10B+", label: "Decisions Transacted" },
               { value: "50+", label: "Countries" },
               {
-                value: "B Lab",
-                label: "Certified",
+                value: "Certified B Corp",
+                label: "Since December 2022",
                 href: "https://www.bcorporation.net/en-us/find-a-b-corp/company/ramp-rate-a-team-inc/",
               },
             ].map((s) => {
