@@ -183,12 +183,7 @@ export default function ValuesPage() {
               letterSpacing: "-0.02em",
             }}
           >
-            Powering
-            <br />
-            <span style={{ color: "oklch(0.82 0.15 75)" }}>
-              Purpose-driven
-            </span>{" "}
-            Innovation
+            Make trust the way business gets done.
           </h1>
           <p
             className="text-base sm:text-lg leading-relaxed max-w-2xl"
@@ -197,10 +192,9 @@ export default function ValuesPage() {
               fontFamily: "var(--font-body)",
             }}
           >
-            There is a new model for doing business shaped and organized by a
-            company's purpose, values and societal impact. Organizations
-            understand that behavior, aligned with collective intention, is the
-            path to success.
+            Our mission is to make complex technology decisions work for
+            business and people. A deal only counts if both sides would sign it
+            again.
           </p>
         </div>
       </section>
@@ -842,14 +836,13 @@ export default function ValuesPage() {
             className="text-3xl sm:text-4xl font-bold text-white mb-5"
             style={{ fontFamily: "var(--font-display)" }}
           >
-            Let's Build Something Different
+            Who else needs this deal to work?
           </h2>
           <p
             className="text-white/75 text-base sm:text-lg leading-relaxed mb-10 max-w-xl mx-auto"
             style={{ fontFamily: "var(--font-body)" }}
           >
-            Ready to align capital with purpose? Tell us what you're trying to
-            change.
+            Tell us what you’re trying to change and who stands to gain.
           </p>
           <Link
             href="/contact"
