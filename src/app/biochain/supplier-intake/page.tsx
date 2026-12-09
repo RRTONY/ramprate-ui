@@ -42,7 +42,7 @@ export const metadata: Metadata = {
 
 export default function SupplierIntakePage() {
   return (
-    <main>
+    <main className="supplier-intake-light min-h-screen bg-warm-light text-ink [color-scheme:only_light]">
       <JsonLd
         data={breadcrumbJsonLd([
           { name: "Home", url: "https://ramprate.com" },
@@ -54,15 +54,15 @@ export default function SupplierIntakePage() {
         ])}
       />
       {/* Hero */}
-      <section className="section-light pt-40 pb-20 border-b border-black/10">
+      <section className="bg-warm-light pt-36 pb-10 sm:pt-40 sm:pb-14 border-b border-black/10">
         <div className="max-w-5xl mx-auto px-5 sm:px-8">
-          <span className="font-body text-xs font-semibold tracking-[0.2em] uppercase mb-4 block text-[oklch(0.52_0.12_70)]">
+          <span className="font-body text-xs font-semibold tracking-[0.2em] uppercase mb-4 block text-[oklch(0.43_0.08_70)]">
             Peptide Supply Partner Application
           </span>
           <h1 className="font-display text-4xl sm:text-5xl font-bold text-ink mb-6 leading-tight">
             Supplier Intake Form
           </h1>
-          <p className="font-body text-ink-mid text-lg leading-relaxed mb-10 max-w-2xl">
+          <p className="font-body text-ink-mid text-base sm:text-lg leading-relaxed mb-0 max-w-2xl">
             A quick, {STAGE1_TOTAL_FIELD_COUNT}-field first look - no uploads,
             about 2-3 minutes. If there&apos;s a fit, we&apos;ll follow up with
             a longer application to confirm the details. No fee. No obligation.
@@ -71,7 +71,7 @@ export default function SupplierIntakePage() {
       </section>
 
       {/* Tabbed form */}
-      <section className="section-warm py-16 sm:py-20">
+      <section className="bg-warm-bg py-8 sm:py-12">
         <div className="max-w-4xl mx-auto px-5 sm:px-8">
           <SupplierIntakeStage1Form />
         </div>
