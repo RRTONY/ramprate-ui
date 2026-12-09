@@ -55,6 +55,7 @@ export default async function ContactPage() {
 
   return (
     <div className="bg-ed-ivory text-ed-ink [color-scheme:only_light]">
+      <meta name="color-scheme" content="only light" />
       <JsonLd
         data={breadcrumbJsonLd([
           { name: "Home", url: "https://ramprate.com" },
@@ -62,127 +63,102 @@ export default async function ContactPage() {
         ])}
       />
 
-      {/* ── HERO ── */}
-      <section className="pt-28 pb-8 sm:pt-32 sm:pb-12">
-        <div className="max-w-6xl mx-auto px-4 sm:px-8">
+      <section className="pt-28 pb-9 sm:pt-32 sm:pb-12">
+        <div className="mx-auto max-w-6xl px-4 sm:px-8">
           <span className="font-body text-sm font-semibold tracking-[0.18em] uppercase text-ed-forest">
             Contact
           </span>
-          <h1 className="font-display mt-4 text-[clamp(2.25rem,6vw,4rem)] font-bold leading-[1.08] tracking-tight max-w-3xl">
-            What are you trying to make happen?
+          <h1 className="font-display mt-4 max-w-3xl text-balance text-[clamp(2.25rem,6vw,4rem)] font-bold leading-[1.08] tracking-tight">
+            Bring us the one you’ve been avoiding.
           </h1>
-          <p className="font-body mt-6 text-lg sm:text-xl leading-relaxed max-w-2xl text-ed-muted">
-            Grow a company, make a technology decision, move an impact project
-            forward, or get an agreement unstuck. Start with what matters to
-            you. We’ll find the right person to help.
+          <p className="font-body mt-5 max-w-2xl text-pretty text-lg leading-relaxed text-ed-muted sm:text-xl">
+            The renewal nobody read twice. The partner who stopped returning
+            calls. We’ve spent 25 years walking into rooms like that, and we
+            stay until both sides can live with the outcome. A principal answers
+            within 24 hours.
           </p>
-
-          <ul className="mt-10 flex flex-wrap items-center gap-x-8 gap-y-4 font-body text-[15px] text-ed-ink">
-            <li className="flex items-center gap-2.5">
-              <span
-                aria-hidden="true"
-                className="h-2 w-2 rounded-full bg-ed-forest"
-              />
-              Serving clients since 2000
-            </li>
-            <li>
-              <a
-                href={B_CORP_PROFILE}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex items-center gap-2.5 rounded-md hover:underline underline-offset-4"
-              >
-                <Image
-                  src="/b-lab-certified.svg"
-                  alt=""
-                  width={20}
-                  height={29}
-                  className="h-7 w-auto"
-                  unoptimized
-                />
-                Certified B Corp
-              </a>
-            </li>
-          </ul>
         </div>
       </section>
 
-      {/* ── FORM + DETAILS ── */}
       <section className="pb-20 sm:pb-28">
-        <div className="max-w-6xl mx-auto px-4 sm:px-8 grid lg:grid-cols-12 gap-8 lg:gap-10 items-start">
+        <div className="mx-auto grid max-w-6xl items-start gap-8 px-4 sm:px-8 lg:grid-cols-12">
           <div className="lg:col-span-7">
             <ContactForm email={email} />
+            <p className="font-body mt-5 text-sm text-ed-muted">
+              Supplier or vendor?{" "}
+              <Link
+                href="/biochain/supplier-intake"
+                className="font-semibold text-ed-forest underline underline-offset-4"
+              >
+                Apply to work with BioChain
+              </Link>
+            </p>
           </div>
 
           <aside
-            className="lg:col-span-5 space-y-6 lg:sticky lg:top-28"
-            aria-label="Other ways to reach us"
+            className="space-y-6 lg:col-span-5"
+            aria-label="Why RampRate and other ways to reach us"
           >
-            <div className="rounded-2xl bg-white border border-ed-line p-6 sm:p-8">
-              <h2 className="font-display text-xl sm:text-2xl font-bold">
-                Rather talk first?
+            <div className="rounded-2xl bg-ed-forest p-6 text-white sm:p-8">
+              <h2 className="font-display text-2xl font-bold text-balance">
+                Decades of relationships that AI will NEVER have.
               </h2>
-              <p className="font-body mt-2 text-base leading-relaxed text-ed-muted">
-                Book a conversation with RampRate.
+              <p className="font-body mt-3 text-base leading-relaxed text-white/90">
+                The other side of your table has probably met us before. That
+                trust took 25 years to build, and it’s why they pick up.
               </p>
-              <a
-                href="https://calendly.com/ramprate"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="font-body mt-2 inline-flex items-center gap-2 min-h-11 text-base font-semibold text-ed-forest underline underline-offset-4"
-              >
-                Pick a time
-                <span className="sr-only">(opens in a new tab)</span>
-                <svg
-                  width="16"
-                  height="16"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="2"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  aria-hidden="true"
-                >
-                  <path d="M5 12h14M12 5l7 7-7 7" />
-                </svg>
-              </a>
-
-              <dl className="mt-8 pt-6 border-t border-ed-line grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2 gap-5 font-body">
-                <div>
-                  <dt className="text-sm font-semibold text-ed-muted">Email</dt>
-                  <dd className="mt-1">
-                    <a
-                      href={`mailto:${email}`}
-                      className="text-base font-medium text-ed-ink underline decoration-ed-line underline-offset-4 hover:decoration-ed-forest [overflow-wrap:anywhere]"
-                    >
-                      {email}
-                    </a>
-                  </dd>
-                </div>
-                <div>
-                  <dt className="text-sm font-semibold text-ed-muted">Phone</dt>
-                  <dd className="mt-1">
-                    <a
-                      href={`tel:${toTelHref(phone)}`}
-                      className="text-base font-medium text-ed-ink underline decoration-ed-line underline-offset-4 hover:decoration-ed-forest"
-                    >
-                      {phone}
-                    </a>
-                  </dd>
-                </div>
-              </dl>
             </div>
-
-            <p className="font-body text-base text-ed-muted px-1">
-              Not ready to talk?{" "}
-              <Link
-                href="/expertise"
-                className="font-semibold text-ed-violet underline underline-offset-4"
-              >
-                Explore all six practices
-              </Link>
-            </p>
+            <div className="rounded-2xl border border-ed-line bg-white p-6 sm:p-8">
+              <h2 className="font-mono text-3xl font-semibold text-ed-forest">
+                16 years
+              </h2>
+              <p className="font-body mt-2 leading-relaxed text-ed-ink">
+                with Paramount, from the 2005 Viacom/CBS split through the 2020
+                reunion.
+              </p>
+              <blockquote className="font-body mt-3 text-sm leading-relaxed text-ed-muted">
+                “For over 16 years RampRate helped my companies understand the
+                differences between suppliers.”
+              </blockquote>
+              <p className="font-body mt-2 text-sm text-ed-muted">
+                Phil Wiser, EVP and CTO, ViacomCBS
+              </p>
+            </div>
+            <div className="rounded-2xl border border-ed-line bg-white p-6 sm:p-8">
+              <h2 className="font-display text-2xl font-bold">
+                Or reach us directly
+              </h2>
+              <address className="font-body mt-4 grid gap-3 not-italic">
+                <a
+                  href={`mailto:${email}`}
+                  className="text-ed-ink underline underline-offset-4 [overflow-wrap:anywhere]"
+                >
+                  {email}
+                </a>
+                <a
+                  href={`tel:${toTelHref(phone)}`}
+                  className="text-ed-ink underline underline-offset-4"
+                >
+                  {phone}
+                </a>
+              </address>
+              <p className="font-body mt-4 flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-ed-muted">
+                <a
+                  href={B_CORP_PROFILE}
+                  className="inline-flex items-center gap-2 font-semibold text-ed-forest underline underline-offset-4"
+                >
+                  <Image
+                    src="/b-lab-certified.svg"
+                    alt=""
+                    width={20}
+                    height={29}
+                    unoptimized
+                  />
+                  Certified B Corp
+                </a>
+                <span>· Independent since 2000</span>
+              </p>
+            </div>
           </aside>
         </div>
       </section>
