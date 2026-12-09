@@ -42,13 +42,13 @@ const stories: {
   {
     slug: "syzygy",
     problem: "Everyone loves your pitch. Nobody’s signing.",
-    work: "Find where demand is real before you spend another quarter guessing. We test the offer, qualify introductions, and help turn promising calls into buying decisions.",
+    work: "Start with the last sale that stalled. We help identify the person who controls the budget, test the offer and work out what would get that person to sign.",
     impact: "Your first customer gets a product that actually fits.",
     start: "Tell us who you wish was already a customer.",
   },
   {
     slug: "sourcing",
-    problem: "The cheapest capacity is the one that shows up on time.",
+    problem: "Your capacity is quoted. Is the power date firm?",
     work: "We benchmark AI, cloud, and data-center deals against real contracts. Then we help you decide whether to build, lease, or colocate and negotiate terms you can enforce.",
     impact:
       "The people who depend on that capacity get a delivery date they can plan around.",
@@ -56,14 +56,14 @@ const stories: {
   },
   {
     slug: "stratum",
-    problem: "Sometimes the right blockchain is a spreadsheet.",
-    work: "We test where a shared ledger helps and where a simpler tool wins. If decentralization earns its keep, we help design the governance and test it before rollout.",
+    problem: "Who can change the rules once the system is live?",
+    work: "Decide who can change a fee, pause activity or approve an upgrade. Then decide whether a shared ledger gives those parties the rights they need.",
     impact: "The people who use the system get a clearer say in how it works.",
     start: "Describe what you want the blockchain to solve.",
   },
   {
     slug: "biochain",
-    problem: "A low price doesn’t help when the paperwork fails the audit.",
+    problem: "Can your quality team stand behind this shipment?",
     work: "We help healthcare purchasing and quality teams check suppliers, provenance, and documentation. Clinical and regulatory decisions stay with qualified professionals.",
     impact: "The quality team has a sourcing record it can stand behind.",
     start: "Name the supplier you’re least sure about.",
@@ -77,8 +77,7 @@ const stories: {
   },
   {
     slug: "torque",
-    problem:
-      "It’s a fight now. Let’s get organized before the other side does.",
+    problem: "A dispute has a clock. Get the record in order.",
     work: "We organize the record, deadlines, and specialist handoffs so leaders can make a decision while there’s still room to move. Licensed counsel leads the legal work.",
     impact:
       "The people responsible for the next decision can work from the same facts.",
@@ -109,13 +108,30 @@ export default function PracticesPage() {
       <section className="pt-28 pb-10 sm:pt-36 sm:pb-14">
         <div className="mx-auto max-w-5xl px-5 sm:px-8">
           <p className={eyebrow}>Our practices</p>
-          <h1 className="font-display mt-4 max-w-3xl text-balance text-[clamp(2.05rem,7vw,4.75rem)] font-bold leading-[1.05]">
-            Six practices. One&nbsp;phone&nbsp;number.
+          <h1 className="max-[375px]:text-[clamp(1.9rem,8vw,2.25rem)] font-display mt-4 max-w-3xl text-balance text-[clamp(2.05rem,7vw,4.75rem)] font-bold leading-[1.05]">
+            Six practices.
+            <br />
+            One&nbsp;phone&nbsp;number.
           </h1>
           <p className="font-body mt-5 max-w-2xl text-pretty text-lg leading-relaxed text-ed-muted sm:text-xl">
             {keepEnding(
-              "Every practice runs on the same senior team and the same stubborn idea: a deal only works if both sides would sign it again. Start with the problem. We’ll figure out which practice it lives in.",
+              "Bring the decision, the deadline, and who has to live with the result. Below is where our teams can help and what we ask to see first.",
             )}
+          </p>
+          <p className="font-body mt-4 max-w-2xl text-sm text-ed-muted">
+            RampRate was founded in 2000.{" "}
+            <a
+              href="https://www.bcorporation.net/en-us/find-a-b-corp/company/ramp-rate-a-team-inc/"
+              className="font-semibold text-ed-forest underline underline-offset-4"
+            >
+              B Lab lists our B Impact Score at 115.6.
+            </a>{" "}
+            <Link
+              href="/proof"
+              className="font-semibold text-ed-forest underline underline-offset-4"
+            >
+              See what clients asked us to do.
+            </Link>
           </p>
           <nav aria-label="Find your practice by problem" className="mt-10">
             <ul className="grid gap-x-8 sm:grid-cols-2">
