@@ -235,7 +235,9 @@ export default function SpiiPage() {
               fontFamily: "var(--font-mono)",
             }}
           >
-            Compare IT suppliers before you sit down to&nbsp;negotiate.
+            Use the SPY Index to match an IT requirement to potential suppliers.
+            Start with the capacity, service levels and renewal terms you would
+            use to compare&nbsp;bids.
           </p>
 
           <p
