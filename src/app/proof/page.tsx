@@ -93,7 +93,10 @@ const CASES = [
     image: "/proof/case-xprize.webp",
     alt: "Water is carefully distributed across seeds, prototypes and living projects on a worktable.",
     title: "XPRIZE and DEVxDAO: convening a grant collaboration",
-    link: { href: "/blog/devxdao-xprize-grant", label: "XPRIZE" },
+    link: {
+      href: "https://www.globenewswire.com/news-release/2023/01/19/2591648/0/en/a-new-collaboration-in-advanced-communities.html",
+      label: "XPRIZE’s public announcement",
+    },
     desc: "A January 2023 collaboration brought DEVxDAO, XPRIZE and partners together around decentralized community governance. RampRate's published role was convening and coordinating partners, impact strategy and ecosystem development.",
     tags: [
       "Public relationship",
@@ -141,14 +144,15 @@ const WORK_NOTES = [
     title: "Advisory boards & partners",
     desc: (
       <>
-        Define missing expertise and decision rights, prepare advisors for the
-        opportunity, and follow through on roles and terms. For NOIA, RampRate
-        publicly reports four years of advisory and substantial board and
-        investor recruitment.{" "}
-        <Link href="/" className="underline underline-offset-2">
-          See the historical example
-        </Link>
-        .
+        RampRate reported four years of advisory work with NOIA, including board
+        and investor recruitment. That describes the earlier engagement. The
+        company later became Synternet and entered liquidation in January 2026.{" "}
+        <a
+          href="https://www.pwc.gi/services/business_recoveries/BusinessRecoveriesFAQs.html"
+          className="underline underline-offset-2"
+        >
+          Read the liquidator’s public notice.
+        </a>
       </>
     ),
   },
