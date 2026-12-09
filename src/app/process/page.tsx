@@ -88,18 +88,18 @@ export default function ProcessPage() {
               RampRate’s Process
             </span>
             <h1
-              className="text-4xl sm:text-5xl lg:text-6xl font-bold text-white mb-6 leading-tight"
+              className="text-balance text-4xl sm:text-5xl lg:text-6xl font-bold text-white mb-6 leading-tight"
               style={{ fontFamily: "var(--font-display)" }}
             >
-              Find the snag. Get the right people on it.
+              Find the snag. Get the right people on&nbsp;it.
             </h1>
             <p
-              className="text-white/90 text-lg leading-relaxed mb-8"
+              className="text-pretty text-white/90 text-lg leading-relaxed mb-8"
               style={{ fontFamily: "var(--font-body)" }}
             >
               We start with your team, your market and the decision that keeps
               getting kicked down the road. Then we agree on what progress looks
-              like and review what moved at 90 days.
+              like and review what moved at 90&nbsp;days.
             </p>
             <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 sm:gap-4 mb-10">
               {[
