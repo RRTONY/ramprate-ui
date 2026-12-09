@@ -58,7 +58,7 @@ export default function ClientIntakePage() {
             RampRate BioChain Sourcing
           </span>
           <h1 className="font-display text-4xl sm:text-5xl font-bold text-ink mb-6 leading-tight">
-            Client Intake Application
+            Tell us what you need to source.
           </h1>
           <p className="font-body text-ink-mid text-lg leading-relaxed mb-10 max-w-2xl">
             An 8-section intake covering your organization, current sourcing,
