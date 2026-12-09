@@ -95,15 +95,15 @@ export default async function ThinkingPage() {
             className="text-balance text-4xl sm:text-5xl lg:text-6xl font-bold text-white mb-6 leading-tight"
             style={{ fontFamily: "var(--font-display)" }}
           >
-            Thinking worth coming back&nbsp;to.
+            Decisions worth&nbsp;revisiting.
           </h1>
           <p
             className="text-pretty text-white/60 text-lg leading-relaxed max-w-2xl"
             style={{ fontFamily: "var(--font-body)" }}
           >
-            Essays on technology, enterprise strategy and who benefits when the
-            rules change. Start with the question you&rsquo;re still
-            arguing&nbsp;about.
+            Read the argument, the deal or the decision behind the headline.
+            Older essays stay dated so you can judge them against what
+            happened&nbsp;next.
           </p>
         </div>
       </section>
