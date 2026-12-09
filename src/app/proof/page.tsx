@@ -518,8 +518,8 @@ export default function ProofPage() {
               What the work actually takes
             </h3>
             <p className="mt-3 max-w-2xl text-sm leading-relaxed text-[oklch(0.42_0.02_168)] font-body">
-              We diagnose the decision, bring the right expertise into the room,
-              and stay through the terms and follow-through.
+              We help the people who own the decision agree on the terms and
+              what they’ll check after signing.
             </p>
             <div className="mt-6">
               {WORK_NOTES.map((note) => (
@@ -700,7 +700,7 @@ export default function ProofPage() {
             </a>
             <div>
               <h2 className="text-3xl sm:text-4xl font-bold tracking-tight font-display text-[oklch(0.24_0.02_172)]">
-                A rare score. A rarer climb.
+                A published score and a record of change.
               </h2>
               <p className="mt-4 text-sm leading-relaxed text-[oklch(0.42_0.02_168)] font-body">
                 <a
