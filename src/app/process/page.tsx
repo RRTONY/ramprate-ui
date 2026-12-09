@@ -75,12 +75,7 @@ export default function ProcessPage() {
   return (
     <main>
       {/* Hero */}
-      <section
-        className="relative pt-32 pb-20 overflow-hidden"
-        style={{ background: "var(--dark)" }}
-      >
-        <div className="glass-orb glass-orb-blue w-[400px] h-[400px] -top-40 -right-40" />
-        <div className="glass-orb glass-orb-amber w-[300px] h-[300px] bottom-0 -left-32" />
+      <section className="relative overflow-hidden bg-[oklch(0.30_0.08_265)] pb-20 pt-32">
         <div className="relative z-10 max-w-7xl mx-auto px-5 sm:px-8">
           <div className="max-w-3xl">
             <span
@@ -223,10 +218,8 @@ export default function ProcessPage() {
       {/* Me / Way / Our */}
       <section
         id="me-way-our"
-        className="relative section-dark py-20 sm:py-28 scroll-mt-20 overflow-hidden"
+        className="relative bg-[oklch(0.30_0.08_265)] py-20 sm:py-28 scroll-mt-20 overflow-hidden"
       >
-        <div className="glass-orb glass-orb-blue w-[350px] h-[350px] -top-40 -right-40" />
-        <div className="glass-orb glass-orb-amber w-[200px] h-[200px] bottom-20 -left-20" />
         <div className="relative z-10 max-w-7xl mx-auto px-5 sm:px-8">
           <div className="text-center mb-16">
             <span
@@ -300,8 +293,6 @@ export default function ProcessPage() {
         id="flow-circuit"
         className="relative section-warm py-20 sm:py-28 scroll-mt-20 overflow-hidden"
       >
-        <div className="glass-orb glass-orb-rust w-[300px] h-[300px] -bottom-32 -right-32" />
-        <div className="glass-orb glass-orb-amber w-[180px] h-[180px] top-10 -left-20" />
         <div className="relative z-10 max-w-7xl mx-auto px-5 sm:px-8">
           <div className="mb-14">
             <span
@@ -517,9 +508,10 @@ export default function ProcessPage() {
       </section>
 
       {/* Phase 2 · Plan */}
-      <section className="relative section-dark py-20 sm:py-28 overflow-hidden">
-        <div className="glass-orb glass-orb-blue w-[280px] h-[280px] top-10 -right-32" />
-        <div className="glass-orb glass-orb-rust w-[200px] h-[200px] -bottom-20 left-10" />
+      <section
+        id="plan"
+        className="scroll-mt-24 relative bg-[oklch(0.30_0.08_265)] py-20 sm:py-28 overflow-hidden"
+      >
         <div className="relative z-10 max-w-7xl mx-auto px-5 sm:px-8">
           <div className="mb-14">
             <span
@@ -593,9 +585,10 @@ export default function ProcessPage() {
       </section>
 
       {/* Phase 3 - Execute */}
-      <section className="relative section-warm py-20 sm:py-28 overflow-hidden">
-        <div className="glass-orb glass-orb-amber w-[300px] h-[300px] -top-32 -left-32" />
-        <div className="glass-orb glass-orb-rust w-[180px] h-[180px] bottom-20 right-10" />
+      <section
+        id="deliver"
+        className="scroll-mt-24 relative section-warm py-20 sm:py-28 overflow-hidden"
+      >
         <div className="relative z-10 max-w-7xl mx-auto px-5 sm:px-8">
           <div className="mb-14">
             <span
@@ -753,9 +746,7 @@ export default function ProcessPage() {
       </section>
 
       {/* The Seven Steps at a Glance */}
-      <section className="relative section-dark py-20 sm:py-28 overflow-hidden">
-        <div className="glass-orb glass-orb-amber w-[350px] h-[350px] -bottom-40 -right-40" />
-        <div className="glass-orb glass-orb-blue w-[200px] h-[200px] top-20 -left-20" />
+      <section className="relative bg-[oklch(0.30_0.08_265)] py-20 sm:py-28 overflow-hidden">
         <div className="relative z-10 max-w-7xl mx-auto px-5 sm:px-8">
           <div className="text-center mb-14">
             <h2
@@ -796,7 +787,7 @@ export default function ProcessPage() {
                   <span
                     className="text-base font-bold uppercase tracking-wider"
                     style={{
-                      color: "oklch(0.55 0.2 190)",
+                      color: "oklch(0.9 0.05 80)",
                       fontFamily: "var(--font-body)",
                     }}
                   >
