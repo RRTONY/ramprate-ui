@@ -121,7 +121,7 @@ export default async function ContactPage() {
                   className="h-7 w-auto"
                   unoptimized
                 />
-                B Lab certified
+                Certified B Corp
               </a>
             </li>
           </ul>
