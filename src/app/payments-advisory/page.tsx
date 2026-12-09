@@ -1,3 +1,4 @@
+import { RampRateCertificationLink } from "@/components/shared/RampRateCertification";
 import type { Metadata } from "next";
 import Link from "next/link";
 import JsonLd, {
@@ -83,7 +84,7 @@ export default function PaymentsAdvisoryPage() {
               fontFamily: "var(--font-body)",
             }}
           >
-            RampRate A-Team · Certified B Corp · $10B+ Transacted
+            RampRate A-Team · <RampRateCertificationLink /> · $10B+ Transacted
           </span>
           <h1
             className="text-4xl sm:text-5xl lg:text-6xl font-bold text-white mb-6 leading-tight"
