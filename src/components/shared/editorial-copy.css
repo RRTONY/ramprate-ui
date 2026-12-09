@@ -4,18 +4,15 @@
     overflow-wrap: anywhere;
   }
 
-  [data-rr-editorial] :where(p, blockquote, figcaption, dd) {
+  [data-rr-editorial] :where(p, blockquote, figcaption, dd, li) {
     text-wrap: pretty;
     overflow-wrap: anywhere;
   }
 
-  [data-rr-editorial] :where(ul, ol) > li {
-    text-wrap: pretty;
-  }
-
-  @media (max-width: 375px) {
-    [data-rr-editorial="practices"] .practice-editorial-title {
-      font-size: clamp(1.9rem, 8vw, 2.25rem);
-    }
+  [data-rr-editorial]
+    :where(aside[aria-labelledby="editorial-evidence-heading"] li > a) {
+    display: inline-block;
+    max-width: 42ch;
+    text-wrap: balance;
   }
 }
