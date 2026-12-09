@@ -37,7 +37,7 @@ const spaceGrotesk = localFont({
   display: "swap",
 });
 import Header from "@/components/layout/Header";
-import Footer from "@/components/layout/Footer";
+import Footer, { FooterRights } from "@/components/layout/Footer";
 import { sanityFetch } from "@/lib/sanity/client";
 import { siteSettingsQuery } from "@/lib/sanity/queries";
 import JsonLd, {
@@ -171,6 +171,13 @@ export default async function RootLayout({
         />
         <ConditionalChrome
           header={<Header />}
+          compactFooter={
+            <footer className="bg-ed-ivory text-ed-ink border-t border-ed-line px-4 py-5 sm:px-8">
+              <div className="max-w-7xl mx-auto">
+                <FooterRights companyName={settings?.companyName} />
+              </div>
+            </footer>
+          }
           footer={
             <Footer
               companyName={settings?.companyName}
