@@ -37,6 +37,36 @@ const companyLinks = [
   { label: "Engage", href: "/contact" },
 ];
 
+export function FooterRights({ companyName }: { companyName?: string }) {
+  return (
+    <div className="flex flex-wrap items-center justify-center sm:justify-start gap-x-4 gap-y-3 text-center sm:text-left [color-scheme:only_light]">
+      <a
+        href="https://www.bcorporation.net/en-us/find-a-b-corp/company/ramp-rate-a-team-inc/"
+        target="_blank"
+        rel="noopener noreferrer"
+        className="inline-flex shrink-0 items-center gap-2 rounded-md focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ed-ink"
+        aria-label="RampRate B Lab certification profile"
+      >
+        <Image
+          src="/b-lab-certified.svg"
+          alt="B Lab certified"
+          width={34}
+          height={50}
+          className="h-[50px] w-auto"
+          unoptimized
+        />
+      </a>
+      <div className="font-body text-sm leading-relaxed text-ed-ink">
+        <p>
+          &copy; 2000-{new Date().getFullYear()} {companyName || "RampRate"}.
+          All rights reserved.
+        </p>
+        <p>Trademarks protected.</p>
+      </div>
+    </div>
+  );
+}
+
 export default function Footer({
   companyName,
   phone,
@@ -65,22 +95,6 @@ export default function Footer({
               conventional thinking, and create outcomes that change what&apos;s
               possible.
             </p>
-            <a
-              href="https://www.bcorporation.net/en-us/find-a-b-corp/company/ramp-rate-a-team-inc/"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="mt-5 inline-flex items-center gap-3 rounded-md text-sm font-medium text-ed-ink hover:underline underline-offset-4"
-            >
-              <Image
-                src="/b-lab-certified.svg"
-                alt="B Lab certified"
-                width={30}
-                height={44}
-                className="h-11 w-auto"
-                unoptimized
-              />
-              View our B Lab profile
-            </a>
           </div>
 
           {/* Column 2 - Brands */}
@@ -184,10 +198,7 @@ export default function Footer({
 
         {/* Bottom bar */}
         <div className="border-t border-ed-line pt-6 flex flex-col sm:flex-row items-center justify-between gap-4">
-          <p className="font-body text-sm text-ed-muted">
-            &copy; {new Date().getFullYear()} {companyName || "RampRate"}. All
-            rights reserved.
-          </p>
+          <FooterRights companyName={companyName} />
           <div className="flex gap-6">
             <Link
               href="/privacy"
