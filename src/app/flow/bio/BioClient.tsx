@@ -32,7 +32,9 @@ export default function BioClient() {
               Tony Greenberg
             </h1>
             <p className="text-2xl text-muted-foreground font-light">
-              Architect of the Invisible.
+              Tony founded RampRate to untangle technology deals. The Flow
+              Circuit grew out of a question he kept bringing home: what makes
+              good people work well&nbsp;together?
             </p>
             <div className="prose prose-lg prose-invert">
               <p>
