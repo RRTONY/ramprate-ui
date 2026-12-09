@@ -1,3 +1,4 @@
+import { RampRateCertificationLink } from "@/components/shared/RampRateCertification";
 import type { Metadata } from "next";
 import { getPageSeo, withSeoOverrides } from "@/lib/sanity/seo";
 import JsonLd, { breadcrumbJsonLd } from "@/components/shared/JsonLd";
@@ -78,7 +79,8 @@ export default async function TalkToUsPage({
             from idea to real business &middot; $3M+ in grant funding raised
           </p>
           <p className="font-mono text-xs text-white/40">
-            Trusted by Microsoft, Disney, CBS, Nike &middot; Certified B Corp
+            Trusted by Microsoft, Disney, CBS, Nike &middot;{" "}
+            <RampRateCertificationLink />
             &middot; 2X Return Guarantee
           </p>
         </div>
