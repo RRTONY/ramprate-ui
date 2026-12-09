@@ -223,22 +223,20 @@ export default function HomeContent() {
   return (
     <div className="min-h-screen bg-warm-light">
       {/* ═══ HERO ═══ */}
-      <section className="relative min-h-[700px] sm:min-h-[760px] flex flex-col overflow-hidden bg-warm-bg">
-        <div className="absolute inset-0">
-          <Image
-            src="/home/homepage-sunset.jpg"
-            alt="A diverse group approaches a warmly lit glass building under a colorful sunset, with stronger golden illumination near the entrance."
-            fill
-            priority
-            sizes="100vw"
-            className="object-cover object-right"
-          />
-          <div className="absolute inset-0 bg-gradient-to-r from-warm-bg via-warm-bg/95 to-warm-bg/15" />
-          <div className="absolute inset-0 bg-gradient-to-t from-warm-bg/50 via-transparent to-warm-bg/10" />
-        </div>
+      <section className="bg-warm-bg pt-24">
+        <div className="mx-auto grid max-w-[100rem] items-center gap-0 lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]">
+          <div className="relative aspect-[3/2] lg:col-start-2 lg:row-start-1">
+            <Image
+              src="/home/homepage-sunset.jpg"
+              alt="A diverse group approaches a warmly lit glass building under a colorful sunset, with stronger golden illumination near the entrance."
+              fill
+              priority
+              sizes="(min-width: 1024px) 60vw, 100vw"
+              className="object-contain"
+            />
+          </div>
 
-        <div className="relative z-10 flex-1 flex items-center">
-          <div className="max-w-7xl mx-auto px-5 sm:px-8 w-full pt-32 pb-20">
+          <div className="px-5 py-10 sm:px-8 lg:col-start-1 lg:row-start-1 lg:py-14 xl:px-14">
             <div className="max-w-2xl">
               <div className="mb-8">
                 <span className="inline-flex items-center gap-2.5 py-1 border-b border-ink/25">
@@ -257,7 +255,7 @@ export default function HomeContent() {
                 </span>
               </div>
 
-              <h1 className="font-display font-medium text-ink leading-[1.12] tracking-[-0.025em] text-balance text-[clamp(3rem,7vw,5.1rem)]">
+              <h1 className="font-display font-medium text-ink leading-[1.12] tracking-[-0.025em] text-balance text-[clamp(2.5rem,7vw,4.25rem)] lg:text-[clamp(2.65rem,4vw,4.5rem)]">
                 Where Relationships
                 <br />
                 Become{" "}
@@ -288,7 +286,7 @@ export default function HomeContent() {
           </div>
         </div>
 
-        <div className="relative z-10 pb-10 flex justify-center">
+        <div className="flex justify-center pb-8 pt-4">
           <div className="flex flex-col items-center gap-2 text-ink-mid">
             <span className="font-mono text-[10px] tracking-[0.3em] uppercase block">
               Scroll
