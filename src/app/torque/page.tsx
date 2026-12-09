@@ -285,7 +285,7 @@ export default function TorquePage() {
               },
               { value: "$10B+", label: "in decisions transacted" },
               {
-                value: "B Lab certified",
+                value: "Certified B Corp",
                 label: "verified social and environmental performance",
               },
             ].map((s) => (
@@ -444,14 +444,15 @@ export default function TorquePage() {
 
           <div className="mt-16 grid gap-6 border-t border-[oklch(0.896_0.024_85.8)] pt-10 md:grid-cols-3">
             <div>
-              <p className={eyebrowLight}>B Lab certified</p>
+              <p className={eyebrowLight}>Certified B Corp</p>
               <h3 className={`${display} mt-3 text-xl font-medium`}>
                 Held to a public standard.
               </h3>
             </div>
             <p className="leading-relaxed text-[oklch(0.44_0.013_182.4)] md:col-span-2">
-              RampRate A Team, Inc. is B Lab certified, verified for its social
-              and environmental performance, accountability and transparency.
+              RampRate A Team, Inc. is a Certified B Corp, verified for its
+              social and environmental performance, accountability and
+              transparency.
             </p>
           </div>
 
