@@ -297,18 +297,18 @@ export default function ImpactSoulPage() {
               ImpactSoul - Since 2024
             </span>
             <h1
-              className="text-4xl sm:text-5xl lg:text-6xl font-bold text-white mb-6 leading-tight"
+              className="text-balance text-4xl sm:text-5xl lg:text-6xl font-bold text-white mb-6 leading-tight"
               style={{ fontFamily: "var(--font-display)" }}
             >
-              The money arrived. Can the community see it?
+              The money arrived. Can the community see&nbsp;it?
             </h1>
             <p
-              className="text-white/70 text-lg leading-relaxed mb-10"
+              className="text-pretty text-white/70 text-lg leading-relaxed mb-10"
               style={{ fontFamily: "var(--font-body)" }}
             >
               We help nonprofits and stewards of art and cultural heritage build
-              funding around the work they protect, with a clear account of who
-              benefits.
+              funding around the work they protect, with a clear account of
+              who&nbsp;benefits.
             </p>
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
               {[
