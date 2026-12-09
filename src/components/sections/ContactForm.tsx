@@ -5,16 +5,25 @@ import { trackEvent } from "@/lib/analytics/track";
 import { submitNetlifyForm } from "@/lib/netlify-form";
 
 const inquiryTypes = [
+  { label: "Honestly, not sure yet", value: "general" },
   {
-    label: "Technology sourcing · choose or renegotiate a supplier",
+    label: "Everyone loves the pitch and nobody signs (Syzygy)",
+    value: "growth",
+  },
+  {
+    label: "The capacity was cheap until it was late (Sourcing)",
     value: "sourcing",
   },
-  { label: "Syzygy · grow a company or find partners", value: "growth" },
-  { label: "Stratum · build with decentralized infrastructure", value: "web3" },
-  { label: "BioChain · source for healthcare or research", value: "biochain" },
-  { label: "ImpactSoul · make an impact initiative work", value: "impact" },
-  { label: "Torque · resolve a dispute or stalled deal", value: "torque" },
-  { label: "Not sure yet", value: "general" },
+  { label: "Someone said “put it on the blockchain” (Stratum)", value: "web3" },
+  {
+    label: "The biologics paperwork won’t survive an audit (BioChain)",
+    value: "biochain",
+  },
+  {
+    label: "The money arrived and the community can’t see it (ImpactSoul)",
+    value: "impact",
+  },
+  { label: "It’s a fight now (Torque)", value: "torque" },
 ];
 
 // 16px text keeps iOS Safari from zooming the page when a field is tapped.
@@ -80,8 +89,7 @@ export default function ContactForm({ email }: { email: string }) {
           Message received
         </h3>
         <p className="font-body text-base leading-relaxed text-ed-muted max-w-md mx-auto">
-          Your note is in. A RampRate principal will review it and follow up at
-          the email you provided.
+          Your note is in. A RampRate principal will answer within 24 hours.
         </p>
       </div>
     );
@@ -108,11 +116,10 @@ export default function ContactForm({ email }: { email: string }) {
       </p>
 
       <h2 className="font-display text-2xl sm:text-3xl font-bold text-ed-ink">
-        Tell us what you need
+        Send us a note
       </h2>
       <p className="font-body mt-2 mb-8 text-base leading-relaxed text-ed-muted">
-        A sentence or two is plenty. A principal will review your note and help
-        route it.
+        A sentence or two is plenty.
       </p>
 
       <div className="grid sm:grid-cols-2 gap-x-5 gap-y-5">
@@ -146,7 +153,7 @@ export default function ContactForm({ email }: { email: string }) {
         </div>
         <div className="sm:col-span-2">
           <label htmlFor="contact-message" className={labelClass}>
-            What are you trying to get done?{" "}
+            What’s stuck?{" "}
             <span className="text-ed-muted font-normal">(required)</span>
           </label>
           <textarea
@@ -156,13 +163,13 @@ export default function ContactForm({ email }: { email: string }) {
             maxLength={3000}
             onInput={(event) => event.currentTarget.setCustomValidity("")}
             rows={4}
-            placeholder="What’s the opportunity, decision, or problem?"
+            placeholder="Tell us the part you’d rather not say in a meeting. We’ve heard worse."
             className={`${inputClass} resize-y min-h-32`}
           />
         </div>
         <details className="sm:col-span-2 rounded-lg border border-ed-line px-4">
           <summary className="cursor-pointer py-3 font-body font-medium text-ed-ink">
-            Add company, title or phone (optional)
+            Add details (optional)
           </summary>
           <div className="grid gap-4 pb-4 sm:grid-cols-2">
             <div>
@@ -174,18 +181,6 @@ export default function ContactForm({ email }: { email: string }) {
                 id="contact-company"
                 name="company"
                 autoComplete="organization"
-                className={inputClass}
-              />
-            </div>
-            <div>
-              <label htmlFor="contact-title" className={labelClass}>
-                Title
-              </label>
-              <input
-                type="text"
-                id="contact-title"
-                name="title"
-                autoComplete="organization-title"
                 className={inputClass}
               />
             </div>
@@ -205,7 +200,7 @@ export default function ContactForm({ email }: { email: string }) {
         </details>
         <div>
           <label htmlFor="contact-practice" className={labelClass}>
-            What kind of help? (optional)
+            Where does it hurt? (optional)
           </label>
           {/* appearance-none: Safari otherwise ignores padding/border on a
               native select and draws a shorter, dark-outlined control. */}
@@ -246,12 +241,22 @@ export default function ContactForm({ email }: { email: string }) {
           disabled={status === "sending"}
           className="font-body inline-flex items-center justify-center gap-2 min-h-12 px-8 py-3.5 rounded-lg text-base font-semibold text-white bg-ed-forest transition-colors hover:bg-ed-forest-dark focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-ed-forest disabled:opacity-60"
         >
-          {status === "sending" ? "Sending…" : "Send to a principal"}
+          {status === "sending" ? "Sending…" : "Send it to a human"}
         </button>
         <p className="font-body text-sm text-ed-muted">
-          The first conversation is always free.
+          Fees follow one standard, agreed in writing before any work starts.
         </p>
       </div>
+
+      <p className="font-body mt-3 text-sm text-ed-muted">
+        Rather say it out loud?{" "}
+        <a
+          href="https://calendly.com/ramprate"
+          className="inline-flex min-h-11 items-center font-semibold text-ed-forest underline underline-offset-4"
+        >
+          Pick a time with a principal
+        </a>
+      </p>
 
       {status === "error" && (
         <p
