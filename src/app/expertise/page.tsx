@@ -127,14 +127,13 @@ export default function ExpertisePage() {
           </div>
 
           <h1 className="font-display text-4xl sm:text-5xl md:text-6xl font-bold leading-tight text-white max-w-4xl">
-            Six Practices. <span className="text-amber">One Mission.</span>
+            Find the people who know this problem.
           </h1>
 
           <p className="font-body mt-6 text-base sm:text-lg leading-relaxed max-w-2xl text-white/70">
-            We serve founders, enterprise teams, and community leaders making
-            decisions that are expensive to get wrong. We help them see the
-            trade-offs, act with confidence, and show what changed for the
-            people affected.
+            When there’s a lot riding on the decision, it helps to know who’s
+            seen it before. See where our practices can help and how to tell if
+            the work made a difference.
           </p>
         </div>
       </section>
@@ -282,11 +281,10 @@ export default function ExpertisePage() {
       <section className="py-24 bg-[#0a0f1a]">
         <div className="max-w-3xl mx-auto px-5 sm:px-8 text-center">
           <h2 className="font-display text-3xl sm:text-4xl font-bold text-white mb-6">
-            Not Sure Which Practice Fits?
+            No need to pick a practice first.
           </h2>
           <p className="font-body mb-10 max-w-xl mx-auto text-white/60">
-            Tell us what&apos;s broken. We&apos;ll figure out which team - or
-            combination - gets it done.
+            Tell us what’s on your desk. We’ll help you find the right team.
           </p>
           <Link
             href="/contact"
@@ -296,7 +294,7 @@ export default function ExpertisePage() {
                 "0 8px 32px color-mix(in oklch, oklch(0.82 0.15 75) 20%, transparent)",
             }}
           >
-            Tell Us What&apos;s Broken
+            Talk to a Principal
             <svg
               width="16"
               height="16"
