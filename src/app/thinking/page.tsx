@@ -95,15 +95,15 @@ export default async function ThinkingPage() {
             className="text-4xl sm:text-5xl lg:text-6xl font-bold text-white mb-6 leading-tight"
             style={{ fontFamily: "var(--font-display)" }}
           >
-            25 Years of{" "}
-            <span className="text-[oklch(0.82_0.15_75)]">Thinking</span>
+            Thinking worth coming back to.
           </h1>
           <p
             className="text-white/60 text-lg leading-relaxed max-w-2xl"
             style={{ fontFamily: "var(--font-body)" }}
           >
-            Evergreen analysis on technology, blockchain, enterprise
-            strategy, and conscious business. Not trends - principles.
+            Essays on technology, enterprise strategy and who benefits when the
+            rules change. Start with the question you&rsquo;re still arguing
+            about.
           </p>
         </div>
       </section>
