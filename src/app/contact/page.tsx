@@ -113,15 +113,14 @@ export default async function ContactPage() {
                 16 years
               </h2>
               <p className="font-body mt-2 leading-relaxed text-ed-ink">
-                with Paramount, from the 2005 Viacom/CBS split through the 2020
-                reunion.
+                of advising Phil Wiser’s companies, in his telling.
               </p>
               <blockquote className="font-body mt-3 text-sm leading-relaxed text-ed-muted">
                 “For over 16 years RampRate helped my companies understand the
                 differences between suppliers.”
               </blockquote>
               <p className="font-body mt-2 text-sm text-ed-muted">
-                Phil Wiser, EVP and CTO, ViacomCBS
+                Phil Wiser, then EVP and CTO, ViacomCBS
               </p>
             </div>
             <div className="rounded-2xl border border-ed-line bg-white p-6 sm:p-8">
