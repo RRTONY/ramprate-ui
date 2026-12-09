@@ -28,7 +28,7 @@ const engagements = [
     label: "Paramount",
     stats: "16 years of eliminating risk",
     detail:
-      "From the Viacom/CBS split in 2005 to reuniting in 2020, we were there. From March Madness in 2006 to the Super Bowl in 2019, groundbreaking events ran through us. When failure isn't an option, we're on call.",
+      "From the Viacom/CBS split to their December 2019 merger, we were there. From March Madness in 2006 to the Super Bowl in 2019, groundbreaking events ran through us. When failure isn't an option, we're on call.",
     accent: "oklch(0.6 0.14 40)",
   },
   {
