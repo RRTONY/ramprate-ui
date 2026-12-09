@@ -55,13 +55,13 @@ export const metadata: Metadata = {
     template: "%s | RampRate",
   },
   description:
-    "RampRate: B Lab-certified advisory turning relationships into revenue via technology sourcing and product strategy — $10B+ managed since 2000.",
+    "RampRate: Certified B Corp advisory turning relationships into revenue via technology sourcing and product strategy — $10B+ managed since 2000.",
   keywords: [
     "technology advisory",
     "enterprise IT sourcing",
     "data center procurement",
     "supplier negotiation",
-    "B Lab certified advisory",
+    "Certified B Corp advisory",
     "RampRate",
   ],
   icons: {
@@ -162,7 +162,7 @@ export default async function RootLayout({
             logoWidth,
             logoHeight,
             description:
-              "RampRate is a B Lab certified technology advisory firm helping enterprises optimize technology sourcing, reduce costs, and drive impact.",
+              "RampRate is a Certified B Corp and technology advisory firm helping enterprises optimize technology sourcing, reduce costs, and drive impact.",
             address: settings?.address,
             phone: settings?.phone,
             email: settings?.email,
