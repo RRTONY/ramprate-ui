@@ -73,14 +73,15 @@ export default function HowWeWorkPage() {
           </div>
 
           {/* Heading */}
-          <h1 className="font-display text-4xl sm:text-5xl md:text-6xl font-bold leading-tight text-white max-w-3xl mb-6">
-            We do the homework. Then we do the deal.
+          <h1 className="text-balance font-display text-4xl sm:text-5xl md:text-6xl font-bold leading-tight text-white max-w-3xl mb-6">
+            We do the homework. Then we do the&nbsp;deal.
           </h1>
 
           {/* Body */}
-          <p className="font-body text-base sm:text-lg leading-relaxed max-w-2xl mb-8 text-white/50">
+          <p className="text-pretty font-body text-base sm:text-lg leading-relaxed max-w-2xl mb-8 text-white/50">
             We find where the deal gets stuck and bring in the people who can
-            move it. We agree on scope and fees in writing before work starts.
+            move it. We agree on scope and fees in writing before
+            work&nbsp;starts.
           </p>
 
           {/* Badges */}
