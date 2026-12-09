@@ -5,13 +5,16 @@ import { trackEvent } from "@/lib/analytics/track";
 import { submitNetlifyForm } from "@/lib/netlify-form";
 
 const inquiryTypes = [
-  { label: "IT Sourcing / Cost Optimization", value: "sourcing" },
-  { label: "Growth Advisory / Syzygy", value: "growth" },
-  { label: "Web3 / Stratum", value: "web3" },
-  { label: "Impact / ImpactSoul", value: "impact" },
-  { label: "BioChain Sourcing (Buyer/Clinic)", value: "biochain" },
-  { label: "Peptide Supplier / Become a Vendor", value: "peptide-supplier" },
-  { label: "General Inquiry", value: "general" },
+  {
+    label: "Technology sourcing · choose or renegotiate a supplier",
+    value: "sourcing",
+  },
+  { label: "Syzygy · grow a company or find partners", value: "growth" },
+  { label: "Stratum · build with decentralized infrastructure", value: "web3" },
+  { label: "BioChain · source for healthcare or research", value: "biochain" },
+  { label: "ImpactSoul · make an impact initiative work", value: "impact" },
+  { label: "Torque · resolve a dispute or stalled deal", value: "torque" },
+  { label: "Not sure yet", value: "general" },
 ];
 
 // 16px text keeps iOS Safari from zooming the page when a field is tapped.
@@ -29,6 +32,16 @@ export default function ContactForm({ email }: { email: string }) {
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     const data = new FormData(e.currentTarget);
+    const message = String(data.get("message") ?? "").trim();
+    if (!message) {
+      const field = e.currentTarget.elements.namedItem("message");
+      if (field instanceof HTMLTextAreaElement) {
+        field.setCustomValidity("Tell us what you’re trying to get done.");
+        field.reportValidity();
+      }
+      return;
+    }
+    data.set("message", message);
     setStatus("sending");
     try {
       await submitNetlifyForm(data);
@@ -67,9 +80,8 @@ export default function ContactForm({ email }: { email: string }) {
           Message received
         </h3>
         <p className="font-body text-base leading-relaxed text-ed-muted max-w-md mx-auto">
-          Thank you for reaching out. One of our principals will respond within
-          24 hours. In the meantime, feel free to book a time directly on our
-          calendar.
+          Your note is in. A RampRate principal will review it and follow up at
+          the email you provided.
         </p>
       </div>
     );
@@ -96,11 +108,11 @@ export default function ContactForm({ email }: { email: string }) {
       </p>
 
       <h2 className="font-display text-2xl sm:text-3xl font-bold text-ed-ink">
-        Start a conversation
+        Tell us what you need
       </h2>
       <p className="font-body mt-2 mb-8 text-base leading-relaxed text-ed-muted">
-        Tell us what you are working on. A principal reads every message and
-        replies within one business day.
+        A sentence or two is plenty. A principal will review your note and help
+        route it.
       </p>
 
       <div className="grid sm:grid-cols-2 gap-x-5 gap-y-5">
@@ -132,45 +144,68 @@ export default function ContactForm({ email }: { email: string }) {
             className={inputClass}
           />
         </div>
-        <div>
-          <label htmlFor="contact-company" className={labelClass}>
-            Company
+        <div className="sm:col-span-2">
+          <label htmlFor="contact-message" className={labelClass}>
+            What are you trying to get done?{" "}
+            <span className="text-ed-muted font-normal">(required)</span>
           </label>
-          <input
-            type="text"
-            id="contact-company"
-            name="company"
-            autoComplete="organization"
-            className={inputClass}
+          <textarea
+            id="contact-message"
+            name="message"
+            required
+            maxLength={3000}
+            onInput={(event) => event.currentTarget.setCustomValidity("")}
+            rows={4}
+            placeholder="What’s the opportunity, decision, or problem?"
+            className={`${inputClass} resize-y min-h-32`}
           />
         </div>
-        <div>
-          <label htmlFor="contact-title" className={labelClass}>
-            Title
-          </label>
-          <input
-            type="text"
-            id="contact-title"
-            name="title"
-            autoComplete="organization-title"
-            className={inputClass}
-          />
-        </div>
-        <div>
-          <label htmlFor="contact-phone" className={labelClass}>
-            Phone
-          </label>
-          <input
-            type="tel"
-            id="contact-phone"
-            name="phone"
-            autoComplete="tel"
-            className={inputClass}
-          />
-        </div>
+        <details className="sm:col-span-2 rounded-lg border border-ed-line px-4">
+          <summary className="cursor-pointer py-3 font-body font-medium text-ed-ink">
+            Add company, title or phone (optional)
+          </summary>
+          <div className="grid gap-4 pb-4 sm:grid-cols-2">
+            <div>
+              <label htmlFor="contact-company" className={labelClass}>
+                Company
+              </label>
+              <input
+                type="text"
+                id="contact-company"
+                name="company"
+                autoComplete="organization"
+                className={inputClass}
+              />
+            </div>
+            <div>
+              <label htmlFor="contact-title" className={labelClass}>
+                Title
+              </label>
+              <input
+                type="text"
+                id="contact-title"
+                name="title"
+                autoComplete="organization-title"
+                className={inputClass}
+              />
+            </div>
+            <div>
+              <label htmlFor="contact-phone" className={labelClass}>
+                Phone
+              </label>
+              <input
+                type="tel"
+                id="contact-phone"
+                name="phone"
+                autoComplete="tel"
+                className={inputClass}
+              />
+            </div>
+          </div>
+        </details>
         <div>
           <label htmlFor="contact-practice" className={labelClass}>
-            I&apos;m interested in
+            What kind of help? (optional)
           </label>
           {/* appearance-none: Safari otherwise ignores padding/border on a
               native select and draws a shorter, dark-outlined control. */}
@@ -180,7 +215,7 @@ export default function ContactForm({ email }: { email: string }) {
               name="practice"
               className={`${inputClass} appearance-none pr-11 cursor-pointer`}
             >
-              <option value="">Select a topic</option>
+              <option value="">Choose a topic</option>
               {inquiryTypes.map((t) => (
                 <option key={t.value} value={t.value}>
                   {t.label}
@@ -203,18 +238,6 @@ export default function ContactForm({ email }: { email: string }) {
             </svg>
           </div>
         </div>
-        <div className="sm:col-span-2">
-          <label htmlFor="contact-message" className={labelClass}>
-            How can we help?
-          </label>
-          <textarea
-            id="contact-message"
-            name="message"
-            rows={5}
-            placeholder="A sentence or two is plenty."
-            className={`${inputClass} resize-y min-h-32`}
-          />
-        </div>
       </div>
 
       <div className="mt-8 flex flex-col sm:flex-row sm:items-center gap-4">
@@ -223,7 +246,7 @@ export default function ContactForm({ email }: { email: string }) {
           disabled={status === "sending"}
           className="font-body inline-flex items-center justify-center gap-2 min-h-12 px-8 py-3.5 rounded-lg text-base font-semibold text-white bg-ed-forest transition-colors hover:bg-ed-forest-dark focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-ed-forest disabled:opacity-60"
         >
-          {status === "sending" ? "Sending…" : "Start a Conversation"}
+          {status === "sending" ? "Sending…" : "Send to a principal"}
         </button>
         <p className="font-body text-sm text-ed-muted">
           The first conversation is always free.
