@@ -1,5 +1,7 @@
 "use client";
 
+import { linkRampRateCertification } from "@/components/shared/RampRateCertification";
+
 import { useState } from "react";
 import Link from "next/link";
 import { submitNetlifyForm } from "@/lib/netlify-form";
@@ -805,7 +807,7 @@ export default function AttorneyRFIPage() {
                             fontFamily: "var(--font-body)",
                           }}
                         >
-                          {vp.body}
+                          {linkRampRateCertification(vp.body)}
                         </div>
                       </div>
                     </div>

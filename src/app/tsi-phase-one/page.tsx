@@ -1,3 +1,4 @@
+import { RAMPRATE_B_CORP_PROFILE } from "@/components/shared/RampRateCertification";
 import type { Metadata } from "next";
 import Image from "next/image";
 
@@ -212,15 +213,17 @@ export default function TsiPhaseOneScopePage() {
       <div className="shell">
         <header className="brand-bar">
           <div className="brand-left">
-            <Image
-              src="/tsi-partnership/bcorp-badge.webp"
-              alt="RampRate, Certified B Corp"
-              width={1140}
-              height={246}
-              className="bcorp"
-              unoptimized
-              priority
-            />
+            <a href={RAMPRATE_B_CORP_PROFILE}>
+              <Image
+                src="/tsi-partnership/bcorp-badge.webp"
+                alt="RampRate, Certified B Corp"
+                width={1140}
+                height={246}
+                className="bcorp"
+                unoptimized
+                priority
+              />
+            </a>
           </div>
           <p className="note">
             Confidential discussion materials prepared for TSI.
@@ -838,14 +841,16 @@ export default function TsiPhaseOneScopePage() {
         </section>
 
         <footer className="footer">
-          <Image
-            src="/tsi-partnership/bcorp-badge.webp"
-            alt="RampRate, Certified B Corp"
-            width={1140}
-            height={246}
-            className="bcorp"
-            unoptimized
-          />
+          <a href={RAMPRATE_B_CORP_PROFILE}>
+            <Image
+              src="/tsi-partnership/bcorp-badge.webp"
+              alt="RampRate, Certified B Corp"
+              width={1140}
+              height={246}
+              className="bcorp"
+              unoptimized
+            />
+          </a>
           <p>Confidential discussion materials prepared for TSI.</p>
         </footer>
       </div>
