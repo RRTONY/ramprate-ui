@@ -264,7 +264,11 @@ export default function HomeContent() {
                 <span className="whitespace-nowrap text-rust">Revenue.</span>
               </h1>
 
-              <p className="font-body mt-8 text-lg sm:text-xl leading-[1.75] max-w-xl text-ink text-pretty">
+              <p className="font-body mt-6 text-xs sm:text-sm font-semibold tracking-[0.2em] uppercase text-ink-mid">
+                Technology. Capital. Intelligence. Human Impact.
+              </p>
+
+              <p className="font-body mt-6 text-lg sm:text-xl leading-[1.75] max-w-xl text-ink text-pretty">
                 We help founders grow their businesses and enterprise teams make
                 better technology decisions. Our work spans product strategy,
                 supplier selection, and contract negotiation.

@@ -59,6 +59,9 @@ export default function Footer({
             <Link href="/" className="inline-block mb-4">
               <Logo variant="dark" size="md" />
             </Link>
+            <p className="font-body text-xs font-semibold tracking-[0.2em] uppercase text-ed-ink mb-3">
+              Technology. Capital. Intelligence. Human Impact.
+            </p>
             <p className="font-body text-[15px] text-ed-muted leading-relaxed max-w-md">
               Since 2000, we&apos;ve brought extraordinary people, ideas, and
               organizations together to solve difficult problems, challenge

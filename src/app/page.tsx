@@ -4,9 +4,9 @@ import { getPageSeo, withSeoOverrides } from "@/lib/sanity/seo";
 
 export const revalidate = 60;
 
-const HOME_TITLE = "RampRate | Impact Innovation";
+const HOME_TITLE = "RampRate | Technology. Capital. Intelligence. Human Impact.";
 const HOME_DESCRIPTION =
-  "RampRate: B Lab-certified advisory turning relationships into revenue via technology sourcing and product strategy — $10B+ managed since 2000.";
+  "Certified B Corp. Global advisory firm at the intersection of AI infrastructure, enterprise sourcing, capital, growth and human impact. Turning complexity into opportunity.";
 
 const FALLBACK_METADATA: Metadata = {
   // absolute, not a plain string: the root layout's title template

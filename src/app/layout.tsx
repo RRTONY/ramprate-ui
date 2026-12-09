@@ -51,11 +51,11 @@ import { ConditionalChrome } from "@/components/shared/ConditionalChrome";
 export const metadata: Metadata = {
   metadataBase: new URL("https://ramprate.com"),
   title: {
-    default: "RampRate | Impact Innovation",
+    default: "RampRate | Technology. Capital. Intelligence. Human Impact.",
     template: "%s | RampRate",
   },
   description:
-    "RampRate: B Lab-certified advisory turning relationships into revenue via technology sourcing and product strategy — $10B+ managed since 2000.",
+    "Certified B Corp. Global advisory firm at the intersection of AI infrastructure, enterprise sourcing, capital, growth and human impact. Turning complexity into opportunity.",
   keywords: [
     "technology advisory",
     "enterprise IT sourcing",
@@ -70,10 +70,16 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     siteName: "RampRate",
+    title: "RampRate | Technology. Capital. Intelligence. Human Impact.",
+    description:
+      "Certified B Corp. Global advisory firm at the intersection of AI infrastructure, enterprise sourcing, capital, growth and human impact. Turning complexity into opportunity.",
     images: ["/og.png"],
   },
   twitter: {
     card: "summary_large_image",
+    title: "RampRate | Technology. Capital. Intelligence. Human Impact.",
+    description:
+      "Certified B Corp. Global advisory firm at the intersection of AI infrastructure, enterprise sourcing, capital, growth and human impact. Turning complexity into opportunity.",
     images: ["/og.png"],
   },
   robots: {
@@ -162,7 +168,7 @@ export default async function RootLayout({
             logoWidth,
             logoHeight,
             description:
-              "RampRate is a B Lab certified technology advisory firm helping enterprises optimize technology sourcing, reduce costs, and drive impact.",
+              "Certified B Corp. Global advisory firm at the intersection of AI infrastructure, enterprise sourcing, capital, growth and human impact. Turning complexity into opportunity.",
             address: settings?.address,
             phone: settings?.phone,
             email: settings?.email,
