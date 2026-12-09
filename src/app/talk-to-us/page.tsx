@@ -67,11 +67,12 @@ export default async function TalkToUsPage({
             RampRate &middot; Engagement Intake
           </span>
           <h1 className="text-balance font-display text-4xl sm:text-5xl md:text-6xl font-semibold leading-tight text-white mb-5">
-            Tell us where the deal keeps getting&nbsp;stuck.
+            Which decision are you trying to&nbsp;move?
           </h1>
           <p className="text-pretty font-body text-base sm:text-lg text-white/60 mb-6">
-            Tell us what you&rsquo;re working on and who needs to be at the
-            table. A real person reads your&nbsp;answers.
+            Tell us what you’re about to sign, what’s stalled or who is missing
+            from the discussion. A person reads your answers and routes them to
+            the relevant&nbsp;team.
           </p>
           <p className="font-mono text-xs text-gold/80 mb-1.5">
             $1B+ in contracts sourced and negotiated &middot; 40+ founders taken
