@@ -119,7 +119,7 @@ export default async function SearchPage({
           </span>
 
           <h1
-            className="font-bold text-white mb-5 sm:mb-8 leading-tight"
+            className="text-balance font-bold text-white mb-5 sm:mb-8 leading-tight"
             style={{
               fontFamily: "var(--font-display)",
               fontSize: "clamp(2rem, 5vw, 3.5rem)",
@@ -139,7 +139,7 @@ export default async function SearchPage({
 
           {!q && (
             <p className="text-sm text-white/70 mb-5 text-pretty">
-              Start with a problem, a practice or a name you remember.
+              Start with a problem, a practice or a name you&nbsp;remember.
             </p>
           )}
 
