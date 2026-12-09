@@ -276,10 +276,7 @@ export default function SourcingPage() {
             className="text-4xl sm:text-5xl md:text-6xl font-bold leading-tight text-white max-w-4xl"
             style={{ fontFamily: "var(--font-display)" }}
           >
-            Enterprise Technology{" "}
-            <span style={{ color: "oklch(0.82 0.15 75)" }}>
-              Advisory & Sourcing
-            </span>
+            The cheapest capacity is the one that shows up on time.
           </h1>
 
           <p
@@ -289,10 +286,9 @@ export default function SourcingPage() {
               fontFamily: "var(--font-body)",
             }}
           >
-            RampRate Advisory brings edge, compute, and AI data center
-            intelligence - powered by 24 years of transaction data and validated
-            by advisors who closed the same deal in the last 90 days. Find the
-            leverage. Get the deal you deserve.
+            Buying AI capacity, cloud or enterprise IT? Bring us the quote.
+            We’ll help you compare what’s included, what’s missing and what
+            happens if the supplier misses the date.
           </p>
 
           {/* Stats */}
@@ -777,7 +773,7 @@ export default function SourcingPage() {
                 className="mt-4 text-3xl sm:text-4xl font-bold text-white leading-tight"
                 style={{ fontFamily: "var(--font-display)" }}
               >
-                The SPY Index &mdash; 24 Years of IT Sourcing Benchmark Data
+                The SPY Index: 24 years of what people actually paid.
               </h2>
               <p
                 className="mt-4 text-base leading-relaxed"
@@ -936,7 +932,7 @@ export default function SourcingPage() {
             className="text-3xl sm:text-4xl font-bold mb-12"
             style={{ fontFamily: "var(--font-display)" }}
           >
-            What Our Clients Say
+            Hear it from the people who signed.
           </h2>
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
             {testimonials.map((t, i) => (
