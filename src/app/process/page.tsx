@@ -91,15 +91,15 @@ export default function ProcessPage() {
               className="text-balance text-4xl sm:text-5xl lg:text-6xl font-bold text-white mb-6 leading-tight"
               style={{ fontFamily: "var(--font-display)" }}
             >
-              Find the snag. Get the right people on&nbsp;it.
+              A decision, an owner and a&nbsp;date.
             </h1>
             <p
               className="text-pretty text-white/90 text-lg leading-relaxed mb-8"
               style={{ fontFamily: "var(--font-body)" }}
             >
-              We start with your team, your market and the decision that keeps
-              getting kicked down the road. Then we agree on what progress looks
-              like and review what moved at 90&nbsp;days.
+              We write down what must change and who can authorize it. The team
+              reviews what moved at 90 days and what is still waiting on a
+              decision, rather than counting introductions as&nbsp;results.
             </p>
             <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 sm:gap-4 mb-10">
               {[
