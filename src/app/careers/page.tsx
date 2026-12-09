@@ -161,14 +161,14 @@ export default function CareersPage() {
             </p>
           </div>
 
-          <h1 className="font-bold text-white leading-[1.04] mb-6 text-[clamp(2.8rem,7vw,6rem)] max-w-[700px]">
-            Work beside the people who do the work.
+          <h1 className="text-balance font-bold text-white leading-[1.04] mb-6 text-[clamp(2.8rem,7vw,6rem)] max-w-[700px]">
+            Work beside the people who do the&nbsp;work.
           </h1>
 
-          <p className="mb-9 leading-relaxed text-white/60 text-[clamp(0.93rem,1.8vw,1.08rem)] max-w-[520px]">
+          <p className="text-pretty mb-9 leading-relaxed text-white/60 text-[clamp(0.93rem,1.8vw,1.08rem)] max-w-[520px]">
             Work directly with RampRate’s principals on decisions that matter to
             founders, enterprise teams and communities. You’ll be close enough
-            to see what happens after the meeting.
+            to see what happens after the&nbsp;meeting.
           </p>
 
           <div className="flex flex-col sm:flex-row gap-3 mb-14">
