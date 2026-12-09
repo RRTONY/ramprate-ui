@@ -130,9 +130,9 @@ export default function HomeClient() {
                 Your Nature.
               </h1>
               <p className="text-xl sm:text-2xl md:text-3xl text-white/80 max-w-4xl mx-auto font-light leading-snug">
-                You're not burned out because you work too hard.
-                <br className="hidden md:block" />
-                You're burned out because you're in the wrong seat.
+                Does your best work happen before the meeting, in the room or
+                after everyone leaves? Explore where you naturally contribute
+                and where the handoff gets&nbsp;stuck.
               </p>
             </motion.div>
 
@@ -183,8 +183,8 @@ export default function HomeClient() {
                 Why Teams Break
               </h2>
               <p className="text-xl md:text-2xl text-muted-foreground max-w-3xl mx-auto leading-relaxed">
-                It's not personality conflicts. It's not bad culture. It's
-                physics.
+                It&apos;s not personality conflicts. It&apos;s not bad culture.
+                It&apos;s physics.
               </p>
             </div>
 
@@ -196,9 +196,9 @@ export default function HomeClient() {
                   </div>
                   <h3 className="text-xl font-bold">The Burnout Trap</h3>
                   <p className="text-muted-foreground leading-relaxed">
-                    A natural Spark forced into execution work doesn't just
-                    underperform - they burn out. The stress isn't from the
-                    workload. It's from fighting their own wiring.
+                    A natural Spark forced into execution work doesn&apos;t just
+                    underperform - they burn out. The stress isn&apos;t from the
+                    workload. It&apos;s from fighting their own wiring.
                   </p>
                 </CardContent>
               </Card>
@@ -210,9 +210,9 @@ export default function HomeClient() {
                   </div>
                   <h3 className="text-xl font-bold">The Friction Tax</h3>
                   <p className="text-muted-foreground leading-relaxed">
-                    When energy can't flow from ideation to execution, every
-                    handoff creates friction. Innovation cycles stretch from
-                    weeks to quarters. The best ideas die in committee.
+                    When energy can&apos;t flow from ideation to execution,
+                    every handoff creates friction. Innovation cycles stretch
+                    from weeks to quarters. The best ideas die in committee.
                   </p>
                 </CardContent>
               </Card>
@@ -224,7 +224,7 @@ export default function HomeClient() {
                   </div>
                   <h3 className="text-xl font-bold">The Invisible Gap</h3>
                   <p className="text-muted-foreground leading-relaxed">
-                    Org charts show reporting lines. They don't show energy
+                    Org charts show reporting lines. They don&apos;t show energy
                     flow. A team with three Sparks and no Ground has a circuit
                     break nobody can see - until the project fails.
                   </p>

@@ -273,26 +273,23 @@ export default function SourcingPage() {
           </div>
 
           <h1
-            className="text-4xl sm:text-5xl md:text-6xl font-bold leading-tight text-white max-w-4xl"
+            className="text-balance text-4xl sm:text-5xl md:text-6xl font-bold leading-tight text-white max-w-4xl"
             style={{ fontFamily: "var(--font-display)" }}
           >
-            Enterprise Technology{" "}
-            <span style={{ color: "oklch(0.82 0.15 75)" }}>
-              Advisory & Sourcing
-            </span>
+            A capacity quote is only as good as the delivery&nbsp;date.
           </h1>
 
           <p
-            className="mt-6 text-base sm:text-lg leading-relaxed max-w-2xl"
+            className="text-pretty mt-6 text-base sm:text-lg leading-relaxed max-w-2xl"
             style={{
               color: "rgba(255,255,255,0.5)",
               fontFamily: "var(--font-body)",
             }}
           >
-            RampRate Advisory brings edge, compute, and AI data center
-            intelligence - powered by 24 years of transaction data and validated
-            by advisors who closed the same deal in the last 90 days. Find the
-            leverage. Get the deal you deserve.
+            We compare AI infrastructure, cloud and colocation offers against
+            actual contracts. Ask who owns the power deadline, what the service
+            agreement measures and what you can do if the supplier
+            misses&nbsp;it.
           </p>
 
           {/* Stats */}
@@ -777,7 +774,7 @@ export default function SourcingPage() {
                 className="mt-4 text-3xl sm:text-4xl font-bold text-white leading-tight"
                 style={{ fontFamily: "var(--font-display)" }}
               >
-                The SPY Index &mdash; 24 Years of IT Sourcing Benchmark Data
+                The SPY Index: 24 years of what people actually paid.
               </h2>
               <p
                 className="mt-4 text-base leading-relaxed"
@@ -936,7 +933,7 @@ export default function SourcingPage() {
             className="text-3xl sm:text-4xl font-bold mb-12"
             style={{ fontFamily: "var(--font-display)" }}
           >
-            What Our Clients Say
+            Hear it from the people who signed.
           </h2>
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
             {testimonials.map((t, i) => (

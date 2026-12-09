@@ -73,15 +73,15 @@ export default function HowWeWorkPage() {
           </div>
 
           {/* Heading */}
-          <h1 className="font-display text-4xl sm:text-5xl md:text-6xl font-bold leading-tight text-white max-w-3xl mb-6">
-            How We <span className="text-amber">Work.</span>
+          <h1 className="text-balance font-display text-4xl sm:text-5xl md:text-6xl font-bold leading-tight text-white max-w-3xl mb-6">
+            Who does the work, and who&nbsp;pays?
           </h1>
 
           {/* Body */}
-          <p className="font-body text-base sm:text-lg leading-relaxed max-w-2xl mb-8 text-white/50">
-            25 years. $10B+ in decisions structured. 250+ enterprise clients.
-            One model built on exclusivity, transparency, and win-win outcomes.
-            Prepared for attorney review.
+          <p className="text-pretty font-body text-base sm:text-lg leading-relaxed max-w-2xl mb-8 text-white/50">
+            A principal scopes the work with you. Before work starts, put the
+            deliverables, the payer and the fee in writing. If more than one
+            party pays, disclose the arrangement before anyone&nbsp;commits.
           </p>
 
           {/* Badges */}
@@ -145,8 +145,8 @@ export default function HowWeWorkPage() {
 
       {/* ── CTA ── */}
       <CtaSection
-        heading="Ready to Work With Us?"
-        body="No upfront fees. We eat what we hunt. Let's structure a deal built on exclusivity, transparency, and real alignment."
+        heading="What would make this deal worth doing?"
+        body="Tell us what you’re trying to change. We’ll talk through the first step and how the work could be structured."
         buttonText="Start a Conversation"
         buttonLink="/contact"
       />

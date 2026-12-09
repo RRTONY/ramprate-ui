@@ -254,8 +254,7 @@ function GateScreen({ onUnlock }: { onUnlock: () => void }) {
           Ownership Brief
         </h1>
         <p className="text-sm text-gray-500 leading-relaxed mb-9 max-w-xs mx-auto">
-          This document is for specific recipients only. Enter your access code
-          to continue.
+          Enter the access code from your invitation to open the brief.
         </p>
         <input
           ref={inputRef}

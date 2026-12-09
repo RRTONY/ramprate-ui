@@ -185,9 +185,9 @@ export default function MagicQuestions() {
             </span>
           </h1>
           <p className="text-xl text-muted-foreground max-w-2xl mx-auto leading-relaxed">
-            Based on Tony Greenberg's original framework for kicking assumptions
-            before they kick you. Each question maps to a Flow Circuit role -
-            because every project failure is a relay failure.
+            Before you name a launch date, kick the assumptions and see which
+            ones wobble. Tony Greenberg’s ten questions give the team a place
+            to&nbsp;start.
           </p>
           <a
             href="https://tonygreenberg.com/10-magic-questions-to-make-your-project-go-right-how-to-kick-ass-by-kicking-assumptions/"
@@ -338,7 +338,7 @@ export default function MagicQuestions() {
       <section className="py-20 px-4">
         <div className="max-w-2xl mx-auto text-center">
           <h2 className="text-3xl font-display font-bold mb-4">
-            Now Map Your Team's Wiring
+            Now Map Your Team&apos;s Wiring
           </h2>
           <p className="text-muted-foreground mb-8">
             The 10 questions tell you what your project needs. The assessment
@@ -357,7 +357,7 @@ export default function MagicQuestions() {
             <Link href="/flow/conductor-playbook">
               <Button size="lg" variant="outline" className="font-medium">
                 <Target className="mr-2 w-4 h-4" />
-                Conductor's Playbook
+                Conductor&apos;s Playbook
               </Button>
             </Link>
           </div>

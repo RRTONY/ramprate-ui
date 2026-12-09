@@ -59,10 +59,10 @@ export default function SupplierIntakePage() {
           <span className="font-body text-xs font-semibold tracking-[0.2em] uppercase mb-4 block text-[oklch(0.45_0.10_70)]">
             Peptide Supply Partner Application
           </span>
-          <h1 className="font-display text-4xl sm:text-5xl font-bold text-ink mb-6 leading-tight">
-            Supplier Intake Form
+          <h1 className="text-balance font-display text-4xl sm:text-5xl font-bold text-ink mb-6 leading-tight">
+            Apply to become a BioChain&nbsp;supplier.
           </h1>
-          <p className="font-body text-ink-mid text-lg leading-relaxed mb-10 max-w-2xl">
+          <p className="text-pretty font-body text-ink-mid text-lg leading-relaxed mb-10 max-w-2xl">
             A quick, {STAGE1_TOTAL_FIELD_COUNT}-field first look - no uploads,
             about 2-3 minutes. If there&apos;s a fit, we&apos;ll follow up with
             a longer application to confirm the details. No fee. No obligation.

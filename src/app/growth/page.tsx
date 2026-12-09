@@ -248,21 +248,18 @@ export default function GrowthPage() {
               Syzygy - Since 2018
             </span>
             <h1
-              className="text-4xl sm:text-5xl lg:text-6xl font-bold text-white mb-6 leading-tight"
+              className="text-balance text-4xl sm:text-5xl lg:text-6xl font-bold text-white mb-6 leading-tight"
               style={{ fontFamily: "var(--font-display)" }}
             >
-              Anchor Clients. Advisors. Capital.{" "}
-              <span style={{ color: "oklch(0.55 0.15 30)" }}>
-                All Aligned to Your Vision.
-              </span>
+              Good meetings aren’t signed&nbsp;orders.
             </h1>
             <p
-              className="text-white/70 text-lg leading-relaxed mb-10"
+              className="text-pretty text-white/70 text-lg leading-relaxed mb-10"
               style={{ fontFamily: "var(--font-body)" }}
             >
-              Anchor clients, advisors, capital, impact, strategy, and dispute
-              resolution - all aligned to your vision. For Founders &
-              Impactpreneurs.
+              We help founders name the buyer, test what that buyer will pay for
+              and work through what stands between an introduction and a signed
+              order. Bring the last deal that&nbsp;stalled.
             </p>
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
               {[
@@ -589,13 +586,14 @@ export default function GrowthPage() {
             className="text-3xl sm:text-4xl font-bold text-white mb-4"
             style={{ fontFamily: "var(--font-display)" }}
           >
-            Trust Us With What You Hate to Do
+            Who needs to say yes?
           </h2>
           <p
             className="text-white/80 text-base sm:text-lg leading-relaxed mb-8 max-w-2xl mx-auto"
             style={{ fontFamily: "var(--font-body)" }}
           >
-            And focus on the change you want to create in the world.
+            Tell us who you need at the table and what keeps the conversation
+            from moving.
           </p>
           <div className="flex flex-wrap justify-center gap-4">
             <Link
@@ -606,7 +604,7 @@ export default function GrowthPage() {
                 fontFamily: "var(--font-body)",
               }}
             >
-              Start a Conversation
+              Tell us about your company
               <svg
                 width="16"
                 height="16"

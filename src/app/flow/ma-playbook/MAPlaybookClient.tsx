@@ -127,9 +127,9 @@ export default function MAPlaybook() {
             </span>
           </h1>
           <p className="text-xl text-muted-foreground max-w-2xl mx-auto leading-relaxed">
-            Don't just merge balance sheets - merge nervous systems. The Flow
-            Circuit framework applied to the highest-stakes team integration
-            challenge in business.
+            The deal closes on paper before the two teams learn to work
+            together. Decide who owns the handoffs before and after
+            day&nbsp;one.
           </p>
         </div>
       </section>
@@ -145,11 +145,12 @@ export default function MAPlaybook() {
               </h2>
             </div>
             <p className="text-foreground leading-relaxed mb-4">
-              Widely-cited industry research puts the failure rate for mergers and acquisitions to
-              achieve their stated synergy targets at 70-90%. The reason often isn't financial - it's human. When you
-              merge two organizations, you're merging two circuits. And if you
-              don't understand the wiring of each one, you're not integrating -
-              you're colliding.
+              Widely-cited industry research puts the failure rate for mergers
+              and acquisitions to achieve their stated synergy targets at
+              70-90%. The reason often isn&apos;t financial - it&apos;s human.
+              When you merge two organizations, you&apos;re merging two
+              circuits. And if you don&apos;t understand the wiring of each one,
+              you&apos;re not integrating - you&apos;re colliding.
             </p>
             <p className="text-muted-foreground leading-relaxed">
               The Flow Circuit provides a diagnostic framework that maps the

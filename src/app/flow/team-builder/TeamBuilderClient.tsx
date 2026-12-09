@@ -40,7 +40,8 @@ export default function TeamBuilderClient() {
             TEAM ARCHITECTURE
           </h1>
           <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
-            Map your innovation relay. Identify the friction. Engineer the flow.
+            Start on your own or join with a team code. Compare how people
+            describe their roles and pick one handoff to make&nbsp;easier.
           </p>
         </motion.div>
 
@@ -144,7 +145,7 @@ export default function TeamBuilderClient() {
             <CardContent className="p-8 md:p-12">
               <div className="text-center space-y-6">
                 <h2 className="text-2xl md:text-3xl font-bold">
-                  Want to See What You'll Get?
+                  Want to See What You&apos;ll Get?
                 </h2>
                 <p className="text-lg text-white/70 max-w-xl mx-auto">
                   View a sample team report with 10 pre-filled profiles,

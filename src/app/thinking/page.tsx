@@ -92,18 +92,18 @@ export default async function ThinkingPage() {
             Perspectives
           </span>
           <h1
-            className="text-4xl sm:text-5xl lg:text-6xl font-bold text-white mb-6 leading-tight"
+            className="text-balance text-4xl sm:text-5xl lg:text-6xl font-bold text-white mb-6 leading-tight"
             style={{ fontFamily: "var(--font-display)" }}
           >
-            25 Years of{" "}
-            <span className="text-[oklch(0.82_0.15_75)]">Thinking</span>
+            Decisions worth&nbsp;revisiting.
           </h1>
           <p
-            className="text-white/60 text-lg leading-relaxed max-w-2xl"
+            className="text-pretty text-white/60 text-lg leading-relaxed max-w-2xl"
             style={{ fontFamily: "var(--font-body)" }}
           >
-            Evergreen analysis on technology, blockchain, enterprise
-            strategy, and conscious business. Not trends - principles.
+            Read the argument, the deal or the decision behind the headline.
+            Older essays stay dated so you can judge them against what
+            happened&nbsp;next.
           </p>
         </div>
       </section>
@@ -255,8 +255,9 @@ export default async function ThinkingPage() {
             className="text-white/60 leading-relaxed mb-10 max-w-xl mx-auto"
             style={{ fontFamily: "var(--font-body)" }}
           >
-            You've read the thinking. Now let's put it to work. Tell us what's
-            broken and we'll tell you what it's worth to fix.
+            You&apos;ve read the thinking. Now let&apos;s put it to work. Tell
+            us what&apos;s broken and we&apos;ll tell you what it&apos;s worth
+            to fix.
           </p>
           <Link
             href="/contact"
@@ -268,7 +269,7 @@ export default async function ThinkingPage() {
               boxShadow: "0 10px 30px oklch(0.82 0.15 75 / 0.25)",
             }}
           >
-            Tell Us What's Broken
+            Tell Us What&apos;s Broken
             <svg
               width="16"
               height="16"

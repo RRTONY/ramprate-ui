@@ -259,18 +259,15 @@ export default function TorquePage() {
             </span>
           </div>
           <h1
-            className={`${display} mt-10 max-w-4xl text-[clamp(2.5rem,6vw,4.75rem)] font-medium leading-[1.04] tracking-tight`}
+            className={`text-balance ${display} mt-10 max-w-4xl text-[clamp(2.5rem,6vw,4.75rem)] font-medium leading-[1.04] tracking-tight`}
           >
-            We take the weight.
-            <span className="block italic font-normal text-[oklch(0.691_0.052_133.2)]">
-              You take the afternoon off.
-            </span>
+            A dispute has a clock. Get the record in&nbsp;order.
           </h1>
-          <p className="mt-8 max-w-2xl text-lg leading-relaxed text-[oklch(0.959_0.014_84.6)]/85">
-            When a matter is stuck, it tends to land on your desk and stay
-            there. Torque finds the right specialists, keeps them working to one
-            plan, and tells you what happens next, so you don&apos;t have to
-            chase anyone.
+          <p className="text-pretty mt-8 max-w-2xl text-lg leading-relaxed text-[oklch(0.959_0.014_84.6)]/85">
+            Bring the agreement, the notice dates and the point on which the
+            parties disagree. Torque organizes the facts and coordinates
+            specialists. Licensed counsel handles legal advice
+            and&nbsp;representation.
           </p>
           <div className="mt-10 flex flex-wrap gap-4">
             <BecomeAClient tone="light" />
@@ -495,7 +492,7 @@ export default function TorquePage() {
           <h2
             className={`${display} relative text-3xl sm:text-4xl font-medium`}
           >
-            Ready when you are.
+            Start with what’s at stake.
           </h2>
           <p className="relative mt-4 max-w-xl text-lg text-[oklch(0.959_0.014_84.6)]/85">
             One form, about twelve minutes. We&apos;ll take it from there, and

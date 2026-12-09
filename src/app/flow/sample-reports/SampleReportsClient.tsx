@@ -508,10 +508,8 @@ export default function SampleReportsClient() {
             What Your Team Report Looks Like
           </h1>
           <p className="text-stone-500 text-base max-w-2xl leading-relaxed">
-            This is a preview of the Tribe Energy Map your team receives after
-            completing the assessment. Real reports include personalized
-            friction analysis, individual playbooks, and hiring recommendations
-            specific to your team composition.
+            See a sample team map before starting the assessment. Look for a
+            handoff your own team could talk through this&nbsp;week.
           </p>
         </div>
       </header>
@@ -673,7 +671,7 @@ export default function SampleReportsClient() {
                   Team Archetype
                 </span>
                 <h2 className="text-2xl font-bold text-stone-900 mt-1">
-                  "The Innovation Engine"
+                  &quot;The Innovation Engine&quot;
                 </h2>
                 <p className="text-sm text-stone-600 mt-2 leading-relaxed max-w-xl">
                   With strong Spark and Amplifier energy, this team generates
@@ -740,7 +738,7 @@ export default function SampleReportsClient() {
             Want this for your team?
           </h3>
           <p className="text-stone-500 text-sm mb-6 max-w-md mx-auto">
-            Get your team's real Tribe Energy Map in under 10 minutes per
+            Get your team&apos;s real Tribe Energy Map in under 10 minutes per
             person. Named friction pairs, individual playbooks, and hiring
             recommendations specific to your team composition.
           </p>

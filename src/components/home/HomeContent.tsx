@@ -33,7 +33,7 @@ const engagements = [
   },
   {
     label: "eBay",
-    stats: "$50M in savings while strengthening relationships",
+    stats: "$50M in savings while strengthening relationships",
     detail:
       "Global data center optimization. We designed the impact dashboard behind it. Millions in ongoing value - and supplier relationships stronger than before.",
     accent: "oklch(0.55 0.16 250)",
@@ -87,11 +87,11 @@ const timeline = [
     year: "2000",
     event: "Founded. Private, self-funded, profitable from birth.",
   },
-  { year: "2003", event: "First Fortune 100 engagement." },
+  { year: "2003", event: "First Fortune 100 engagement." },
   { year: "2004", event: "SPY Index - 150K+ data points." },
-  { year: "2008", event: "$2B+ IT expenditure under management." },
+  { year: "2008", event: "$2B+ IT expenditure under management." },
   { year: "2010", event: "Global expansion, 50+ countries." },
-  { year: "2015", event: "Blockchain/Web3 advisory launched." },
+  { year: "2015", event: "Blockchain/Web3 advisory launched." },
   {
     year: "2016",
     event:
@@ -100,7 +100,7 @@ const timeline = [
   {
     year: "2017",
     event:
-      "Peak crypto advisory demand. Guided 12+ token launches through regulatory minefields.",
+      "Peak crypto advisory demand. Guided 12+ token launches through regulatory minefields.",
   },
   { year: "2018", event: "Syzygy Impact division launched." },
   {
@@ -115,7 +115,7 @@ const timeline = [
   {
     year: "2021",
     event:
-      "Deep advisory across stablecoin, custody, and tokenized fund infrastructure.",
+      "Deep advisory across stablecoin, custody, and tokenized fund infrastructure.",
   },
   {
     year: "2022",
@@ -129,7 +129,7 @@ const timeline = [
   {
     year: "2025",
     event:
-      "AI-augmented advisory. Same relationships, faster pattern recognition.",
+      "AI-augmented advisory. Same relationships, faster pattern recognition.",
   },
   {
     year: "2026",
@@ -142,7 +142,7 @@ const operateSteps = [
   {
     num: "01",
     title: "Deep Research",
-    desc: "$10B+ transaction intelligence. Million+ data points. 350+ suppliers across 80 countries. We forecast within 5-10% of outcome.",
+    desc: "$10B+ transaction intelligence. Million+ data points. 350+ suppliers across 80 countries. We forecast within 5-10% of outcome.",
     Icon: Database,
     link: { label: "Our Process", href: "/process" },
   },

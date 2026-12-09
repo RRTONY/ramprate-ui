@@ -177,30 +177,24 @@ export default function ValuesPage() {
             Our Values
           </span>
           <h1
-            className="text-4xl sm:text-5xl lg:text-6xl font-bold text-white mb-6 leading-tight max-w-3xl"
+            className="text-balance text-4xl sm:text-5xl lg:text-6xl font-bold text-white mb-6 leading-tight max-w-3xl"
             style={{
               fontFamily: "var(--font-display)",
               letterSpacing: "-0.02em",
             }}
           >
-            Powering
-            <br />
-            <span style={{ color: "oklch(0.82 0.15 75)" }}>
-              Purpose-driven
-            </span>{" "}
-            Innovation
+            Make trust the way business gets&nbsp;done.
           </h1>
           <p
-            className="text-base sm:text-lg leading-relaxed max-w-2xl"
+            className="text-pretty text-base sm:text-lg leading-relaxed max-w-2xl"
             style={{
               color: "rgba(255,255,255,0.55)",
               fontFamily: "var(--font-body)",
             }}
           >
-            There is a new model for doing business shaped and organized by a
-            company's purpose, values and societal impact. Organizations
-            understand that behavior, aligned with collective intention, is the
-            path to success.
+            Our mission is to make complex technology decisions work for
+            business and people. A deal only counts if both sides would sign
+            it&nbsp;again.
           </p>
         </div>
       </section>
@@ -226,7 +220,7 @@ export default function ValuesPage() {
                   fontFamily: "var(--font-body)",
                 }}
               >
-                Founder's Story
+                Founder&apos;s Story
               </span>
               <h2
                 className="text-3xl sm:text-4xl font-bold leading-tight"
@@ -267,24 +261,24 @@ export default function ValuesPage() {
               }}
             >
               <p>
-                Hi, we're Tony and Alex - we founded RampRate in 2000 on the
-                premise of elevating the way business does business. We could
-                take the same connections that allowed us to cut 24% of each IT
-                budget we touched and use them to kick down the barriers for
-                tech innovators. We could take the same business planning rigor
-                that we used to guide Sony, McKinsey, Microsoft or Intel on
-                entering new markets and use it to help impact-driven startups
-                reach their potential.
+                Hi, we&apos;re Tony and Alex - we founded RampRate in 2000 on
+                the premise of elevating the way business does business. We
+                could take the same connections that allowed us to cut 24% of
+                each IT budget we touched and use them to kick down the barriers
+                for tech innovators. We could take the same business planning
+                rigor that we used to guide Sony, McKinsey, Microsoft or Intel
+                on entering new markets and use it to help impact-driven
+                startups reach their potential.
               </p>
               <p>
-                So that's what we're doing today - we find the next unicorns and
-                gatekeepers to impact that will not just earn millions yet
-                better millions of lives. We grok their vision while putting
-                them through bootcamp to be ready for life-changing
-                opportunities. And then we kick down the barriers to their
-                success by connecting them with our ecosystem and leveraging the
-                trust we've built in the Fortune 1000 over 20-plus years to
-                create opportunities few others can access.
+                So that&apos;s what we&apos;re doing today - we find the next
+                unicorns and gatekeepers to impact that will not just earn
+                millions yet better millions of lives. We grok their vision
+                while putting them through bootcamp to be ready for
+                life-changing opportunities. And then we kick down the barriers
+                to their success by connecting them with our ecosystem and
+                leveraging the trust we&apos;ve built in the Fortune 1000 over
+                20-plus years to create opportunities few others can access.
               </p>
               <p>
                 The purpose driven economy is here. And its leaders, in one way
@@ -311,9 +305,10 @@ export default function ValuesPage() {
             className="text-2xl sm:text-3xl lg:text-4xl font-bold text-white leading-snug"
             style={{ fontFamily: "var(--font-display)" }}
           >
-            "We build an Ecosystem of impact-preneurs and trailblazers powered
-            by opportunities, resources, innovation and{" "}
-            <span style={{ color: "oklch(0.82 0.15 75)" }}>human spirit.</span>"
+            &quot;We build an Ecosystem of impact-preneurs and trailblazers
+            powered by opportunities, resources, innovation and{" "}
+            <span style={{ color: "oklch(0.82 0.15 75)" }}>human spirit.</span>
+            &quot;
           </blockquote>
         </div>
       </section>
@@ -842,14 +837,13 @@ export default function ValuesPage() {
             className="text-3xl sm:text-4xl font-bold text-white mb-5"
             style={{ fontFamily: "var(--font-display)" }}
           >
-            Let's Build Something Different
+            Who else needs this deal to work?
           </h2>
           <p
             className="text-white/75 text-base sm:text-lg leading-relaxed mb-10 max-w-xl mx-auto"
             style={{ fontFamily: "var(--font-body)" }}
           >
-            Ready to align capital with purpose? Tell us what you're trying to
-            change.
+            Tell us what you’re trying to change and who stands to gain.
           </p>
           <Link
             href="/contact"

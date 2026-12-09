@@ -1,6 +1,60 @@
 "use client";
 
 import { usePathname } from "next/navigation";
+import { EditorialEvidence } from "./EditorialEvidence";
+import "./editorial-copy.css";
+
+const flowReadingRoutes = new Set([
+  "/flow",
+  "/flow/bio",
+  "/flow/combined-report",
+  "/flow/conductor-playbook",
+  "/flow/credibility-timeline",
+  "/flow/efficacy",
+  "/flow/find-your-path",
+  "/flow/inspirations",
+  "/flow/intel",
+  "/flow/journey",
+  "/flow/ma-playbook",
+  "/flow/magic-questions",
+  "/flow/origin-story",
+  "/flow/protocol",
+  "/flow/relationship-calculator",
+  "/flow/sample-reports",
+  "/flow/science",
+  "/flow/team-builder",
+  "/flow/why-teams-fail",
+  "/flow/compute-core",
+]);
+const editorialRoutes = new Set([
+  "/talk-to-us",
+  "/payments-advisory",
+  "/payments-advisory/intel",
+  "/payments-advisory/intake",
+  "/service-provider-intelligence-index",
+  "/thinking",
+  "/blog",
+  "/search",
+  "/about",
+  "/proof",
+  "/howwework",
+  "/values",
+  "/process",
+  "/expertise",
+  "/champions",
+  "/careers",
+  "/sourcing",
+  "/sourcing/process",
+  "/growth",
+  "/web3",
+  "/torque",
+  "/impactsoul",
+  "/biochain",
+  "/biochain/process",
+  "/biochain/buyer-intake",
+  "/biochain/supplier-intake",
+  "/practices",
+]);
 
 export function ConditionalChrome({
   header,
@@ -44,10 +98,21 @@ export function ConditionalChrome({
     isStandalonePage ||
     isTorqueCounselPortal;
 
+  const editorial =
+    editorialRoutes.has(pathname ?? "") ||
+    flowReadingRoutes.has(pathname ?? "");
+
   return (
     <>
       {!hideChrome && header}
-      <main className="min-h-screen">{children}</main>
+      <main
+        data-rr-prose={!hideChrome || editorial ? "" : undefined}
+        className="min-h-screen"
+        data-rr-editorial={editorial ? segments[0] : undefined}
+      >
+        {children}
+        {pathname && editorial && <EditorialEvidence pathname={pathname} />}
+      </main>
       {!hideChrome && footer}
     </>
   );

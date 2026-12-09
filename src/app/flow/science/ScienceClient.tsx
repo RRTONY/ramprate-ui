@@ -72,11 +72,11 @@ export default function ScienceClient() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.1 }}
             className="text-xl md:text-2xl text-muted-foreground leading-relaxed max-w-3xl mx-auto"
-            style={{ textWrap: "pretty" as any }}
+            style={{ textWrap: "pretty" }}
           >
-            For decades, organizations have hired for skills, trained for
-            knowledge, and promoted for experience. The data says they've been
-            optimizing the wrong variable.
+            The Flow Circuit draws on research about team roles, stress and
+            attention. Here’s what informed the framework and what remains
+            unvalidated in this&nbsp;assessment.
           </motion.p>
 
           <motion.div
@@ -142,22 +142,22 @@ export default function ScienceClient() {
                   </h3>
                   <p
                     className="text-muted-foreground leading-relaxed"
-                    style={{ textWrap: "pretty" as any }}
+                    style={{ textWrap: "pretty" }}
                   >
                     Your operational energy - whether you naturally generate
                     ideas (Spark), amplify others (Amplifier), refine quality
                     (Filter), execute reliably (Ground), or orchestrate flow
-                    (Conductor) - is not a learned behavior. It's your
+                    (Conductor) - is not a learned behavior. It&apos;s your
                     neurological operating system.
                   </p>
                   <div className="pt-2 border-t border-gray-100">
                     <p
                       className="text-sm text-gray-500 italic"
-                      style={{ textWrap: "pretty" as any }}
+                      style={{ textWrap: "pretty" }}
                     >
-                      "Personality trait consistency climbs from the college
-                      years into adulthood, reaching test-retest correlations
-                      around 0.74 by ages 50–70."
+                      &quot;Personality trait consistency climbs from the
+                      college years into adulthood, reaching test-retest
+                      correlations around 0.74 by ages 50–70.&quot;
                     </p>
                     <p className="text-xs text-gray-400 mt-1">
                       - Roberts & DelVecchio, <em>Psychological Bulletin</em>,
@@ -194,23 +194,24 @@ export default function ScienceClient() {
                   </h3>
                   <p
                     className="text-muted-foreground leading-relaxed"
-                    style={{ textWrap: "pretty" as any }}
+                    style={{ textWrap: "pretty" }}
                   >
-                    When you're forced to operate outside your natural role - a
-                    Spark doing Ground work, a Filter forced to Amplify -
+                    When you&apos;re forced to operate outside your natural role
+                    - a Spark doing Ground work, a Filter forced to Amplify -
                     cortisol rises, cognitive load increases, and performance
-                    degrades. It's not about capability. It's about cost.
+                    degrades. It&apos;s not about capability. It&apos;s about
+                    cost.
                   </p>
                   <div className="pt-2 border-t border-gray-100">
                     <p
                       className="text-xs text-gray-400"
-                      style={{ textWrap: "pretty" as any }}
+                      style={{ textWrap: "pretty" }}
                     >
                       Role misfit - not a skill gap - is one of the most
                       commonly cited drivers of disengagement and turnover in
-                      workplace research. We don't have a single verified
-                      statistic we're comfortable quoting here, so we're not
-                      citing one.
+                      workplace research. We don&apos;t have a single verified
+                      statistic we&apos;re comfortable quoting here, so
+                      we&apos;re not citing one.
                     </p>
                   </div>
                 </CardContent>
@@ -234,21 +235,22 @@ export default function ScienceClient() {
                   </h3>
                   <p
                     className="text-muted-foreground leading-relaxed"
-                    style={{ textWrap: "pretty" as any }}
+                    style={{ textWrap: "pretty" }}
                   >
-                    The highest-IQ teams don't automatically win. Meredith
-                    Belbin's team-role research at Henley Management College
-                    found that "Apollo teams" (all-star, no role diversity)
-                    routinely lost to teams where each member operated in their
-                    natural energy.
+                    The highest-IQ teams don&apos;t automatically win. Meredith
+                    Belbin&apos;s team-role research at Henley Management
+                    College found that &quot;Apollo teams&quot; (all-star, no
+                    role diversity) routinely lost to teams where each member
+                    operated in their natural energy.
                   </p>
                   <div className="pt-2 border-t border-gray-100">
                     <p
                       className="text-sm text-gray-500 italic"
-                      style={{ textWrap: "pretty" as any }}
+                      style={{ textWrap: "pretty" }}
                     >
-                      "The Apollo Syndrome: teams of the brightest individuals
-                      consistently finished last in team competitions."
+                      &quot;The Apollo Syndrome: teams of the brightest
+                      individuals consistently finished last in team
+                      competitions.&quot;
                     </p>
                     <p className="text-xs text-gray-400 mt-1">
                       - Meredith Belbin, <em>Management Teams</em>, 1981 (
@@ -292,17 +294,18 @@ export default function ScienceClient() {
               </h2>
               <p
                 className="text-lg text-gray-400 max-w-3xl mx-auto leading-relaxed"
-                style={{ textWrap: "pretty" as any }}
+                style={{ textWrap: "pretty" }}
               >
                 Every hour spent fighting your natural operational energy is an
                 hour stolen from your best self. The science explains why.
               </p>
               <p
                 className="text-sm text-gray-500 max-w-2xl mx-auto leading-relaxed mt-4"
-                style={{ textWrap: "pretty" as any }}
+                style={{ textWrap: "pretty" }}
               >
-                The studies below describe general findings on stress, cognition, and flow -
-                they were not conducted on The Flow Circuit assessment.
+                The studies below describe general findings on stress,
+                cognition, and flow - they were not conducted on The Flow
+                Circuit assessment.
               </p>
             </motion.div>
 
@@ -321,18 +324,26 @@ export default function ScienceClient() {
                 </div>
                 <p
                   className="text-gray-300 leading-relaxed"
-                  style={{ textWrap: "pretty" as any }}
+                  style={{ textWrap: "pretty" }}
                 >
-                  When forced into an unnatural role, the brain's threat
+                  When forced into an unnatural role, the brain&apos;s threat
                   detection system activates. Sustained stress and elevated
                   cortisol are associated with impaired prefrontal cortex
-                  function - the very region responsible for creative
-                  thinking and decision-making.
+                  function - the very region responsible for creative thinking
+                  and decision-making.
                 </p>
                 <p className="text-xs text-gray-500">
-                  Arnsten, 2009 - "Stress signalling pathways that impair
-                  prefrontal cortex structure and function," <em>Nature Reviews Neuroscience</em> (
-                  <a href="https://www.nature.com/articles/nrn2648" target="_blank" rel="noopener noreferrer" className="underline hover:text-gray-300">source</a>
+                  Arnsten, 2009 - &quot;Stress signalling pathways that impair
+                  prefrontal cortex structure and function,&quot;{" "}
+                  <em>Nature Reviews Neuroscience</em> (
+                  <a
+                    href="https://www.nature.com/articles/nrn2648"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="underline hover:text-gray-300"
+                  >
+                    source
+                  </a>
                   )
                 </p>
               </motion.div>
@@ -351,17 +362,24 @@ export default function ScienceClient() {
                 </div>
                 <p
                   className="text-gray-300 leading-relaxed"
-                  style={{ textWrap: "pretty" as any }}
+                  style={{ textWrap: "pretty" }}
                 >
                   Operating in your natural role draws on System 1 thinking -
                   fast, intuitive, effortless. Operating outside it forces
-                  System 2 - slow, deliberate, effortful. Kahneman's research
-                  shows System 2 reasoning consumes noticeably more cognitive
-                  effort for the same task.
+                  System 2 - slow, deliberate, effortful. Kahneman&apos;s
+                  research shows System 2 reasoning consumes noticeably more
+                  cognitive effort for the same task.
                 </p>
                 <p className="text-xs text-gray-500">
                   Kahneman, 2011 - <em>Thinking, Fast and Slow</em> (
-                  <a href="https://www.amazon.com/Thinking-Fast-Slow-Daniel-Kahneman/dp/0374533555" target="_blank" rel="noopener noreferrer" className="underline hover:text-gray-300">source</a>
+                  <a
+                    href="https://www.amazon.com/Thinking-Fast-Slow-Daniel-Kahneman/dp/0374533555"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="underline hover:text-gray-300"
+                  >
+                    source
+                  </a>
                   )
                 </p>
               </motion.div>
@@ -381,17 +399,17 @@ export default function ScienceClient() {
                 </div>
                 <p
                   className="text-gray-300 leading-relaxed"
-                  style={{ textWrap: "pretty" as any }}
+                  style={{ textWrap: "pretty" }}
                 >
                   Flow states require transient hypofrontality - the
                   deactivation of the inner critic. Role misfit keeps the
                   prefrontal cortex hyperactive (monitoring, compensating,
-                  translating), making flow neurologically impossible. You can't
-                  enter flow while fighting your own wiring.
+                  translating), making flow neurologically impossible. You
+                  can&apos;t enter flow while fighting your own wiring.
                 </p>
                 <p className="text-xs text-gray-500">
-                  Dietrich, 2004 - "Neurocognitive mechanisms underlying the
-                  experience of flow"
+                  Dietrich, 2004 - &quot;Neurocognitive mechanisms underlying
+                  the experience of flow&quot;
                 </p>
               </motion.div>
 
@@ -410,18 +428,29 @@ export default function ScienceClient() {
                 </div>
                 <p
                   className="text-gray-300 leading-relaxed"
-                  style={{ textWrap: "pretty" as any }}
+                  style={{ textWrap: "pretty" }}
                 >
                   When people operate in their natural role, dopamine and
                   norepinephrine are believed to help optimize attention,
-                  pattern recognition, and creative output. This isn't just
+                  pattern recognition, and creative output. This isn&apos;t just
                   motivation - it has a neurochemical basis. Your best self
-                  isn't aspirational. It's operational.
+                  isn&apos;t aspirational. It&apos;s operational.
                 </p>
                 <p className="text-xs text-gray-500">
-                  Kotler, 2014 - <em>The Rise of Superman: Decoding the
-                  Science of Ultimate Human Performance</em> (
-                  <a href="https://www.amazon.com/Rise-Superman-Decoding-Science-Performance/dp/0544286249" target="_blank" rel="noopener noreferrer" className="underline hover:text-gray-300">source</a>
+                  Kotler, 2014 -{" "}
+                  <em>
+                    The Rise of Superman: Decoding the Science of Ultimate Human
+                    Performance
+                  </em>{" "}
+                  (
+                  <a
+                    href="https://www.amazon.com/Rise-Superman-Decoding-Science-Performance/dp/0544286249"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="underline hover:text-gray-300"
+                  >
+                    source
+                  </a>
                   )
                 </p>
               </motion.div>
@@ -435,10 +464,10 @@ export default function ScienceClient() {
             >
               <p
                 className="text-2xl md:text-3xl font-black text-yellow-400 italic"
-                style={{ textWrap: "balance" as any }}
+                style={{ textWrap: "balance" }}
               >
-                "Operating outside your nature doesn't just reduce performance.
-                It reduces your possibility as a human being."
+                &quot;Operating outside your nature doesn&apos;t just reduce
+                performance. It reduces your possibility as a human being.&quot;
               </p>
             </motion.div>
           </div>
@@ -452,25 +481,25 @@ export default function ScienceClient() {
         <div className="grid md:grid-cols-2 gap-16 items-center max-w-5xl mx-auto">
           <div className="space-y-8">
             <h2 className="text-3xl md:text-4xl font-black tracking-tight">
-              Why "Personality Tests" Fail Teams
+              Why &quot;Personality Tests&quot; Fail Teams
             </h2>
             <div className="space-y-6 text-lg text-muted-foreground">
-              <p style={{ textWrap: "pretty" as any }}>
+              <p style={{ textWrap: "pretty" }}>
                 Traditional assessments (MBTI, DISC, Enneagram) are
                 <strong className="text-black"> static snapshots</strong> of
                 individual psychology. They tell you who someone
                 <em> is</em> in isolation.
               </p>
-              <p style={{ textWrap: "pretty" as any }}>
-                But work doesn't happen in isolation. It happens in{" "}
+              <p style={{ textWrap: "pretty" }}>
+                But work doesn&apos;t happen in isolation. It happens in{" "}
                 <strong className="text-black">motion</strong>.
               </p>
-              <p style={{ textWrap: "pretty" as any }}>
+              <p style={{ textWrap: "pretty" }}>
                 The Flow Circuit measures
                 <strong className="text-primary"> Operational Physics</strong>:
                 the transfer of energy, information, and responsibility between
-                people. It's not about who you are in a vacuum - it's about how
-                your energy moves through a system.
+                people. It&apos;s not about who you are in a vacuum - it&apos;s
+                about how your energy moves through a system.
               </p>
             </div>
 
@@ -480,7 +509,7 @@ export default function ScienceClient() {
                   <Brain className="h-8 w-8 text-gray-400 mb-2" />
                   <h3 className="font-bold">Psychology</h3>
                   <p className="text-sm text-muted-foreground">
-                    Internal. Static. Subjective. "Who I am."
+                    Internal. Static. Subjective. &quot;Who I am.&quot;
                   </p>
                 </CardContent>
               </Card>
@@ -489,7 +518,7 @@ export default function ScienceClient() {
                   <Zap className="h-8 w-8 text-primary mb-2" />
                   <h3 className="font-bold text-primary">Physics</h3>
                   <p className="text-sm text-muted-foreground">
-                    External. Kinetic. Objective. "How I move."
+                    External. Kinetic. Objective. &quot;How I move.&quot;
                   </p>
                 </CardContent>
               </Card>
@@ -506,10 +535,10 @@ export default function ScienceClient() {
             <div className="absolute bottom-0 left-0 right-0 p-8 bg-gradient-to-t from-black/90 to-transparent z-20">
               <p
                 className="text-white text-lg font-medium"
-                style={{ textWrap: "pretty" as any }}
+                style={{ textWrap: "pretty" }}
               >
-                "You can't fix a clock by psychoanalyzing the gears. You have to
-                look at how they mesh."
+                &quot;You can&apos;t fix a clock by psychoanalyzing the gears.
+                You have to look at how they mesh.&quot;
               </p>
             </div>
           </div>
@@ -537,16 +566,28 @@ export default function ScienceClient() {
             The Research That Inspired This Framework
           </h2>
           <p className="text-muted-foreground text-lg">
-            Built on decades of established research into human performance and team dynamics.
+            Built on decades of established research into human performance and
+            team dynamics.
           </p>
         </div>
         <div className="max-w-3xl mx-auto mb-12 flex items-start gap-3 bg-amber-50 border border-amber-200 rounded-xl p-4">
           <AlertTriangle className="w-5 h-5 text-amber-600 shrink-0 mt-0.5" />
-          <p className="text-sm text-amber-800 leading-relaxed" style={{ textWrap: "pretty" as any }}>
-            <strong>Important:</strong> the studies below explain the general science behind flow states,
-            stress, and team dynamics. They were the inspiration for The Flow Circuit's design - they are
-            not studies of The Flow Circuit itself. We have not yet published an independent validation
-            study of this assessment. See our <a href="#validation-status" className="underline hover:text-amber-900">current validation status</a> below.
+          <p
+            className="text-sm text-amber-800 leading-relaxed"
+            style={{ textWrap: "pretty" }}
+          >
+            <strong>Important:</strong> the studies below explain the general
+            science behind flow states, stress, and team dynamics. They were the
+            inspiration for The Flow Circuit&apos;s design - they are not
+            studies of The Flow Circuit itself. We have not yet published an
+            independent validation study of this assessment. See our{" "}
+            <a
+              href="#validation-status"
+              className="underline hover:text-amber-900"
+            >
+              current validation status
+            </a>{" "}
+            below.
           </p>
         </div>
         <div className="grid md:grid-cols-3 gap-8 max-w-5xl mx-auto">
@@ -563,13 +604,21 @@ export default function ScienceClient() {
             <CardContent>
               <p
                 className="text-muted-foreground"
-                style={{ textWrap: "pretty" as any }}
+                style={{ textWrap: "pretty" }}
               >
-                Fahden's insight that innovation is a relay between distinct cognitive roles
-                (Creator, Advancer, Refiner, Executor) - and that forcing someone out of their
-                natural role stalls both the work and the person - is the direct ancestor of
-                the Flow Circuit's five-role model.{" "}
-                <a href="https://www.amazon.com/Innovation-Demand-Allen-Fahden/dp/0962966312" target="_blank" rel="noopener noreferrer" className="underline hover:text-primary">source</a>
+                Fahden&apos;s insight that innovation is a relay between
+                distinct cognitive roles (Creator, Advancer, Refiner, Executor)
+                - and that forcing someone out of their natural role stalls both
+                the work and the person - is the direct ancestor of the Flow
+                Circuit&apos;s five-role model.{" "}
+                <a
+                  href="https://www.amazon.com/Innovation-Demand-Allen-Fahden/dp/0962966312"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="underline hover:text-primary"
+                >
+                  source
+                </a>
               </p>
             </CardContent>
           </Card>
@@ -587,12 +636,13 @@ export default function ScienceClient() {
             <CardContent>
               <p
                 className="text-muted-foreground"
-                style={{ textWrap: "pretty" as any }}
+                style={{ textWrap: "pretty" }}
               >
-                Flow states are associated with deactivation of the prefrontal cortex (the inner
-                critic). We designed the Flow Circuit's role model around the idea that removing
-                social friction and role ambiguity should make that state easier to reach - a
-                hypothesis, not yet something we've measured directly.
+                Flow states are associated with deactivation of the prefrontal
+                cortex (the inner critic). We designed the Flow Circuit&apos;s
+                role model around the idea that removing social friction and
+                role ambiguity should make that state easier to reach - a
+                hypothesis, not yet something we&apos;ve measured directly.
               </p>
             </CardContent>
           </Card>
@@ -610,11 +660,12 @@ export default function ScienceClient() {
             <CardContent>
               <p
                 className="text-muted-foreground"
-                style={{ textWrap: "pretty" as any }}
+                style={{ textWrap: "pretty" }}
               >
-                Individuals who self-induce flow are "autotelic." Our framework borrows this
-                concept for what we call the Autotelic Team - a group that finds purpose
-                in the process of collaboration itself.
+                Individuals who self-induce flow are &quot;autotelic.&quot; Our
+                framework borrows this concept for what we call the Autotelic
+                Team - a group that finds purpose in the process of
+                collaboration itself.
               </p>
             </CardContent>
           </Card>
@@ -624,7 +675,10 @@ export default function ScienceClient() {
       {/* ═══════════════════════════════════════════════════════════ */}
       {/* VALIDATION STATUS                                         */}
       {/* ═══════════════════════════════════════════════════════════ */}
-      <section id="validation-status" className="container mx-auto px-4 mb-32 relative z-10">
+      <section
+        id="validation-status"
+        className="container mx-auto px-4 mb-32 relative z-10"
+      >
         <div className="max-w-3xl mx-auto">
           <div className="text-center mb-8">
             <h2 className="text-3xl md:text-4xl font-black mb-4">
@@ -642,17 +696,26 @@ export default function ScienceClient() {
                 In Development - Pending Independent Validation
               </span>
             </div>
-            <p className="text-gray-700 leading-relaxed" style={{ textWrap: "pretty" as any }}>
-              The Flow Circuit is a new assessment. Instruments like Kolbe A, Belbin, and DISC
-              have decades of published, peer-reviewed research behind their validity numbers.
-              We don't have that yet - and we're not going to publish a validity score for our
-              own tool until an independent researcher has actually run the study.
+            <p
+              className="text-gray-700 leading-relaxed"
+              style={{ textWrap: "pretty" }}
+            >
+              The Flow Circuit is a new assessment. Instruments like Kolbe A,
+              Belbin, and DISC have decades of published, peer-reviewed research
+              behind their validity numbers. We don&apos;t have that yet - and
+              we&apos;re not going to publish a validity score for our own tool
+              until an independent researcher has actually run the study.
             </p>
-            <p className="text-gray-700 leading-relaxed" style={{ textWrap: "pretty" as any }}>
-              What the Flow Circuit is built on today is the established research summarized
-              above, plus our own design reasoning about how those findings should translate
-              into a team-context tool. That's a hypothesis worth testing - not proof the tool
-              itself has been tested. We'll publish real validation data here the moment it exists.
+            <p
+              className="text-gray-700 leading-relaxed"
+              style={{ textWrap: "pretty" }}
+            >
+              What the Flow Circuit is built on today is the established
+              research summarized above, plus our own design reasoning about how
+              those findings should translate into a team-context tool.
+              That&apos;s a hypothesis worth testing - not proof the tool itself
+              has been tested. We&apos;ll publish real validation data here the
+              moment it exists.
             </p>
           </div>
         </div>
@@ -668,7 +731,7 @@ export default function ScienceClient() {
           </h2>
           <p
             className="text-muted-foreground text-lg"
-            style={{ textWrap: "pretty" as any }}
+            style={{ textWrap: "pretty" }}
           >
             Most leaders underestimate the financial impact of role
             misalignment. Use this calculator to see the hidden tax on your
@@ -697,10 +760,11 @@ export default function ScienceClient() {
 
             <p
               className="text-lg text-white/70 leading-relaxed"
-              style={{ textWrap: "pretty" as any }}
+              style={{ textWrap: "pretty" }}
             >
-              Download our white paper laying out the research that shaped The Flow Circuit's
-              design - and where the framework's own validation currently stands.
+              Download our white paper laying out the research that shaped The
+              Flow Circuit&apos;s design - and where the framework&apos;s own
+              validation currently stands.
             </p>
 
             <div className="flex flex-col sm:flex-row gap-4">
@@ -714,7 +778,11 @@ export default function ScienceClient() {
                 size="lg"
                 variant="outline"
                 className="border-white/20 text-white hover:bg-white/10 font-bold h-14 px-8 rounded-xl"
-                onClick={() => document.getElementById('validation-status')?.scrollIntoView({ behavior: 'smooth' })}
+                onClick={() =>
+                  document
+                    .getElementById("validation-status")
+                    ?.scrollIntoView({ behavior: "smooth" })
+                }
               >
                 View Validation Status
               </Button>
@@ -731,11 +799,11 @@ export default function ScienceClient() {
           <h2 className="text-3xl font-bold">Fuel the Science</h2>
           <p
             className="text-lg text-muted-foreground max-w-2xl mx-auto"
-            style={{ textWrap: "pretty" as any }}
+            style={{ textWrap: "pretty" }}
           >
-            We are constantly researching the "Invisible Architecture" of human
-            performance. Your contribution helps us expand the open-source
-            dataset and refine the algorithms.
+            We are constantly researching the &quot;Invisible Architecture&quot;
+            of human performance. Your contribution helps us expand the
+            open-source dataset and refine the algorithms.
           </p>
           <div className="flex flex-wrap justify-center gap-4">
             <Button

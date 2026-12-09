@@ -93,7 +93,10 @@ const CASES = [
     image: "/proof/case-xprize.webp",
     alt: "Water is carefully distributed across seeds, prototypes and living projects on a worktable.",
     title: "XPRIZE and DEVxDAO: convening a grant collaboration",
-    link: { href: "/blog/devxdao-xprize-grant", label: "XPRIZE" },
+    link: {
+      href: "https://www.globenewswire.com/news-release/2023/01/19/2591648/0/en/a-new-collaboration-in-advanced-communities.html",
+      label: "XPRIZE’s public announcement",
+    },
     desc: "A January 2023 collaboration brought DEVxDAO, XPRIZE and partners together around decentralized community governance. RampRate's published role was convening and coordinating partners, impact strategy and ecosystem development.",
     tags: [
       "Public relationship",
@@ -141,14 +144,15 @@ const WORK_NOTES = [
     title: "Advisory boards & partners",
     desc: (
       <>
-        Define missing expertise and decision rights, prepare advisors for the
-        opportunity, and follow through on roles and terms. For NOIA, RampRate
-        publicly reports four years of advisory and substantial board and
-        investor recruitment.{" "}
-        <Link href="/" className="underline underline-offset-2">
-          See the historical example
-        </Link>
-        .
+        RampRate reported four years of advisory work with NOIA, including board
+        and investor recruitment. That describes the earlier engagement. The
+        company later became Synternet and entered liquidation in January 2026.{" "}
+        <a
+          href="https://www.pwc.gi/services/business_recoveries/BusinessRecoveriesFAQs.html"
+          className="underline underline-offset-2"
+        >
+          Read the liquidator’s public notice.
+        </a>
       </>
     ),
   },
@@ -372,13 +376,13 @@ export default function ProofPage() {
             <span className="text-xs font-semibold tracking-[0.2em] uppercase text-[oklch(0.88_0.08_162)] font-body mb-4 block">
               Proof of Judgment Under Pressure
             </span>
-            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold text-white mb-6 leading-tight font-display">
-              We solve the problems that do not fit in a box.
+            <h1 className="text-balance text-4xl sm:text-5xl lg:text-6xl font-bold text-white mb-6 leading-tight font-display">
+              What clients trusted us to&nbsp;do.
             </h1>
-            <p className="text-[oklch(0.94_0.03_162)] text-lg sm:text-xl leading-relaxed mb-4 font-display italic">
-              For 25 years, leaders have called RampRate when the decision was
-              expensive, the facts were incomplete and the consequences were
-              real.
+            <p className="text-pretty text-[oklch(0.94_0.03_162)] text-lg sm:text-xl leading-relaxed mb-4 font-display">
+              Each case says what the client faced, what RampRate did and what
+              result is on the record. Where the client is confidential, we
+              say&nbsp;so.
             </p>
             <p className="text-white/70 text-base leading-relaxed mb-10 font-body">
               The work now spans critical situations, governance, recovery,
@@ -518,8 +522,8 @@ export default function ProofPage() {
               What the work actually takes
             </h3>
             <p className="mt-3 max-w-2xl text-sm leading-relaxed text-[oklch(0.42_0.02_168)] font-body">
-              We diagnose the decision, bring the right expertise into the room,
-              and stay through the terms and follow-through.
+              We help the people who own the decision agree on the terms and
+              what they’ll check after signing.
             </p>
             <div className="mt-6">
               {WORK_NOTES.map((note) => (
@@ -700,7 +704,7 @@ export default function ProofPage() {
             </a>
             <div>
               <h2 className="text-3xl sm:text-4xl font-bold tracking-tight font-display text-[oklch(0.24_0.02_172)]">
-                A rare score. A rarer climb.
+                A published score and a record of change.
               </h2>
               <p className="mt-4 text-sm leading-relaxed text-[oklch(0.42_0.02_168)] font-body">
                 <a
@@ -780,7 +784,7 @@ export default function ProofPage() {
       <section className="py-16 sm:py-20 text-center bg-[oklch(0.28_0.04_178)]">
         <div className="max-w-[1180px] mx-auto px-5 sm:px-8">
           <h2 className="text-3xl sm:text-4xl font-bold text-white mb-4 font-display">
-            Bring us the knot. In the first hour, we find the thread.
+            Show us the decision you’re facing.
           </h2>
           <p className="text-white/80 text-base sm:text-lg leading-relaxed mb-8 max-w-2xl mx-auto font-body">
             Bring us the crisis, the stalled goal or the opportunity you cannot
@@ -793,7 +797,7 @@ export default function ProofPage() {
               href="/contact"
               className="inline-flex items-center gap-2 px-7 py-3.5 rounded-md text-sm font-semibold bg-[oklch(0.88_0.08_162)] text-[oklch(0.28_0.04_178)] hover:bg-[oklch(0.94_0.05_162)] transition-all shadow-lg font-body"
             >
-              Start With the First Hour
+              Tell Us What’s Stuck
             </Link>
             <Link
               href="/process"
