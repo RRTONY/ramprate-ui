@@ -41,17 +41,17 @@ export default function PaymentsIntakePage() {
             Client Intake
           </span>
           <h1
-            className="text-3xl sm:text-4xl font-bold text-white mb-4 leading-tight"
+            className="text-balance text-3xl sm:text-4xl font-bold text-white mb-4 leading-tight"
             style={{ fontFamily: "var(--font-display)" }}
           >
-            Tell us how you get paid today.
+            Tell us how you get paid&nbsp;today.
           </h1>
           <p
-            className="text-white/70 text-base leading-relaxed max-w-2xl"
+            className="text-pretty text-white/70 text-base leading-relaxed max-w-2xl"
             style={{ fontFamily: "var(--font-body)" }}
           >
             Set aside about 15 minutes. Your answers help us write the RFP and
-            match it to processors. Each section explains why we ask.
+            match it to processors. Each section explains why we&nbsp;ask.
           </p>
         </div>
       </section>
