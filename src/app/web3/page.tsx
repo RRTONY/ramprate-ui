@@ -311,16 +311,15 @@ export default function Web3Page() {
               className="text-balance text-4xl sm:text-5xl lg:text-6xl font-bold text-white mb-6 leading-tight"
               style={{ fontFamily: "var(--font-display)" }}
             >
-              Sometimes the right blockchain is a&nbsp;spreadsheet.
+              Who gets to change the&nbsp;rules?
             </h1>
             <p
               className="text-pretty text-white/70 text-lg leading-relaxed mb-10"
               style={{ fontFamily: "var(--font-body)" }}
             >
-              If two sides can’t agree who owns what, another database won’t fix
-              it. We help enterprise teams sort out when blockchain earns its
-              keep, from stablecoin reserves to tokenization
-              and&nbsp;governance.
+              Before you choose a blockchain, decide who can change a fee,
+              freeze an asset or approve an upgrade. Stratum works on those
+              decisions before it recommends a ledger or a&nbsp;token.
             </p>
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
               {[
