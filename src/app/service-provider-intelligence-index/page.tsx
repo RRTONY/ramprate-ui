@@ -216,7 +216,7 @@ export default function SpiiPage() {
           </div>
 
           <h1
-            className="font-bold text-white mb-3"
+            className="text-balance font-bold text-white mb-3"
             style={{
               fontFamily: "var(--font-display)",
               fontSize: "clamp(2.5rem, 6vw, 4.5rem)",
@@ -229,13 +229,13 @@ export default function SpiiPage() {
           </h1>
 
           <p
-            className="text-xs font-semibold uppercase tracking-[0.3em] mb-6"
+            className="text-pretty text-xs font-semibold uppercase tracking-[0.3em] mb-6"
             style={{
               color: "rgba(255,255,255,0.35)",
               fontFamily: "var(--font-mono)",
             }}
           >
-            Compare IT suppliers before you sit down to negotiate.
+            Compare IT suppliers before you sit down to&nbsp;negotiate.
           </p>
 
           <p
