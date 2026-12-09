@@ -106,6 +106,7 @@ export function ConditionalChrome({
     <>
       {!hideChrome && header}
       <main
+        data-rr-prose={!hideChrome || editorial ? "" : undefined}
         className="min-h-screen"
         data-rr-editorial={editorial ? segments[0] : undefined}
       >
