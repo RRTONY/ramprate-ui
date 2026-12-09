@@ -5,10 +5,12 @@ import { usePathname } from "next/navigation";
 export function ConditionalChrome({
   header,
   footer,
+  compactFooter,
   children,
 }: {
   header: React.ReactNode;
   footer: React.ReactNode;
+  compactFooter: React.ReactNode;
   children: React.ReactNode;
 }) {
   const pathname = usePathname();
@@ -48,7 +50,7 @@ export function ConditionalChrome({
     <>
       {!hideChrome && header}
       <main className="min-h-screen">{children}</main>
-      {!hideChrome && footer}
+      {hideChrome ? compactFooter : footer}
     </>
   );
 }
