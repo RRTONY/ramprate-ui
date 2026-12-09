@@ -69,7 +69,8 @@ const figtree = localFont({
 });
 
 // The Google Form that holds the acknowledgments and the matter intake.
-const CLIENT_FORM_URL = "__CLIENT_FORM_URL__";
+const CLIENT_FORM_URL =
+  "https://docs.google.com/forms/d/e/1FAIpQLSe0lrFLu3-uUy4OzXZ6kbY7TI-r9CYkvREHP6mSKUjz-jwfpg/viewform";
 
 const display = "font-[family-name:var(--font-torque-display)]";
 const eyebrowLight =
