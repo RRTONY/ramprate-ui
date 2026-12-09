@@ -251,7 +251,7 @@ export default function ContactForm({ email }: { email: string }) {
       <p className="font-body mt-3 text-sm text-ed-muted">
         Rather say it out loud?{" "}
         <a
-          href="https://calendly.com/ramprate"
+          href="https://calendly.com/tonyg/15-minute-1-1"
           className="inline-flex min-h-11 items-center font-semibold text-ed-forest underline underline-offset-4"
         >
           Pick a time with a principal
