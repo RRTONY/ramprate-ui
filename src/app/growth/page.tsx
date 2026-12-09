@@ -251,15 +251,15 @@ export default function GrowthPage() {
               className="text-balance text-4xl sm:text-5xl lg:text-6xl font-bold text-white mb-6 leading-tight"
               style={{ fontFamily: "var(--font-display)" }}
             >
-              Everyone loves your pitch. Let’s find the ones who’ll&nbsp;sign.
+              Good meetings aren’t signed&nbsp;orders.
             </h1>
             <p
               className="text-pretty text-white/70 text-lg leading-relaxed mb-10"
               style={{ fontFamily: "var(--font-body)" }}
             >
-              A promising meeting isn’t a customer. We help founders sharpen the
-              offer and reach the buyers and partners who can move
-              it&nbsp;forward.
+              We help founders name the buyer, test what that buyer will pay for
+              and work through what stands between an introduction and a signed
+              order. Bring the last deal that&nbsp;stalled.
             </p>
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
               {[
