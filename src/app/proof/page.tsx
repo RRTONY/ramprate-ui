@@ -373,12 +373,12 @@ export default function ProofPage() {
               Proof of Judgment Under Pressure
             </span>
             <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold text-white mb-6 leading-tight font-display">
-              We solve the problems that do not fit in a box.
+              Our clients do the bragging. We keep the receipts.
             </h1>
-            <p className="text-[oklch(0.94_0.03_162)] text-lg sm:text-xl leading-relaxed mb-4 font-display italic">
-              For 25 years, leaders have called RampRate when the decision was
-              expensive, the facts were incomplete and the consequences were
-              real.
+            <p className="text-[oklch(0.94_0.03_162)] text-lg sm:text-xl leading-relaxed mb-4 font-display">
+              Here’s what happened when clients brought us expensive decisions
+              with imperfect information. The details matter more than the logo
+              wall.
             </p>
             <p className="text-white/70 text-base leading-relaxed mb-10 font-body">
               The work now spans critical situations, governance, recovery,
@@ -780,7 +780,7 @@ export default function ProofPage() {
       <section className="py-16 sm:py-20 text-center bg-[oklch(0.28_0.04_178)]">
         <div className="max-w-[1180px] mx-auto px-5 sm:px-8">
           <h2 className="text-3xl sm:text-4xl font-bold text-white mb-4 font-display">
-            Bring us the knot. In the first hour, we find the thread.
+            Bring us the knot. Let’s find the thread.
           </h2>
           <p className="text-white/80 text-base sm:text-lg leading-relaxed mb-8 max-w-2xl mx-auto font-body">
             Bring us the crisis, the stalled goal or the opportunity you cannot
@@ -793,7 +793,7 @@ export default function ProofPage() {
               href="/contact"
               className="inline-flex items-center gap-2 px-7 py-3.5 rounded-md text-sm font-semibold bg-[oklch(0.88_0.08_162)] text-[oklch(0.28_0.04_178)] hover:bg-[oklch(0.94_0.05_162)] transition-all shadow-lg font-body"
             >
-              Start With the First Hour
+              Tell Us What’s Stuck
             </Link>
             <Link
               href="/process"
