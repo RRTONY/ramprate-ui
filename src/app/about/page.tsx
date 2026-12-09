@@ -189,7 +189,7 @@ export default async function AboutPage() {
             className="text-balance text-4xl sm:text-5xl md:text-6xl font-bold leading-tight text-white max-w-4xl"
             style={{ fontFamily: "var(--font-display)" }}
           >
-            We started on the buyer’s side of the table. We never&nbsp;left.
+            Why we started on the buyer’s&nbsp;side.
           </h1>
 
           <p
@@ -199,9 +199,11 @@ export default async function AboutPage() {
               fontFamily: "var(--font-body)",
             }}
           >
-            Since 2000, RampRate has helped founders grow and enterprise teams
-            make better technology decisions. We bring buyers and partners
-            together around deals worth&nbsp;keeping.
+            A supplier sees the prices and terms it offers across its customer
+            base. A buyer sees one quote. RampRate was founded in 2000 to close
+            that information gap. We now bring the same discipline to
+            partnerships and to the decisions founders make before taking a
+            product to&nbsp;market.
           </p>
 
           <div className="mt-10 grid grid-cols-2 sm:grid-cols-4 gap-6 max-w-2xl">
@@ -280,7 +282,7 @@ export default async function AboutPage() {
             className="mt-4 text-3xl sm:text-4xl font-bold tracking-tight"
             style={{ fontFamily: "var(--font-display)" }}
           >
-            The seller brought a spreadsheet the size of Ohio.
+            The buyer walked in with one quote.
           </h2>
           <div
             className="mt-8 space-y-5 text-base leading-relaxed"
@@ -297,8 +299,8 @@ export default async function AboutPage() {
             <p>
               We started by comparing real contracts. We stayed long enough to
               see which terms survived the first renewal and which relationships
-              outlasted the deal. Some of those relationships are older than our
-              interns.
+              outlasted the deal. Those relationships carried across companies
+              and renewals.
             </p>
             <p>
               That experience now works on both sides of the table. We help
