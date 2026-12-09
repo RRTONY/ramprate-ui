@@ -308,18 +308,19 @@ export default function Web3Page() {
               Stratum - Since 2015
             </span>
             <h1
-              className="text-4xl sm:text-5xl lg:text-6xl font-bold text-white mb-6 leading-tight"
+              className="text-balance text-4xl sm:text-5xl lg:text-6xl font-bold text-white mb-6 leading-tight"
               style={{ fontFamily: "var(--font-display)" }}
             >
-              Sometimes the right blockchain is a spreadsheet.
+              Sometimes the right blockchain is a&nbsp;spreadsheet.
             </h1>
             <p
-              className="text-white/70 text-lg leading-relaxed mb-10"
+              className="text-pretty text-white/70 text-lg leading-relaxed mb-10"
               style={{ fontFamily: "var(--font-body)" }}
             >
               If two sides can’t agree who owns what, another database won’t fix
               it. We help enterprise teams sort out when blockchain earns its
-              keep, from stablecoin reserves to tokenization and governance.
+              keep, from stablecoin reserves to tokenization
+              and&nbsp;governance.
             </p>
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
               {[
