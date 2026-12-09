@@ -214,16 +214,12 @@ export default function BioChainProcessPage() {
           <div className="max-w-3xl">
             <span className={`${eyebrow} block mb-4`}>How Sourcing Works</span>
             <h1 className="font-display text-4xl sm:text-5xl lg:text-6xl font-bold text-ink mb-6 leading-tight">
-              From First Call to{" "}
-              <span className="text-[oklch(0.52_0.12_70)]">
-                Verified Supplier
-              </span>{" "}
-              in 90 Days.
+              Before you compare prices, compare the proof.
             </h1>
             <p className="font-body text-lg leading-relaxed text-ink-mid mb-10">
-              First we confirm the compound you need. Then the testing standard
-              it has to meet. Then the suppliers who can deliver it. The same
-              process RampRate has refined over 25 years.
+              We start with your sourcing requirements and the records a
+              supplier needs to provide. Then we build a shortlist you can
+              explain to the people who have to sign off.
             </p>
             <dl className="grid grid-cols-3 gap-6 mb-10 max-w-lg">
               {[
@@ -368,7 +364,7 @@ export default function BioChainProcessPage() {
           <div className="mb-12">
             <span className={eyebrow}>Phase 2 - Activate</span>
             <h2 className={h2}>
-              Build the shortlist. Name the requirements. Set the standards.
+              Put your requirements in writing. Then build the shortlist.
             </h2>
           </div>
           <div className="grid md:grid-cols-3 gap-10">
@@ -387,9 +383,7 @@ export default function BioChainProcessPage() {
         <div className="max-w-7xl mx-auto px-5 sm:px-8">
           <div className="mb-12">
             <span className={eyebrow}>Phase 3 - Execute &amp; Deliver</span>
-            <h2 className={h2}>
-              Process over promises. Verification over paperwork.
-            </h2>
+            <h2 className={h2}>Check what the paperwork actually proves.</h2>
           </div>
           <div className="grid md:grid-cols-2 gap-10">
             {executeSteps.map((s) => (
@@ -452,7 +446,7 @@ export default function BioChainProcessPage() {
       <section className="py-20 sm:py-24 bg-[oklch(0.52_0.12_70)]">
         <div className="max-w-3xl mx-auto px-5 sm:px-8 text-center">
           <h2 className="font-display text-3xl sm:text-4xl md:text-5xl font-bold text-white leading-tight">
-            Tell Us What&apos;s Broken.
+            Start with the supplier you’re least sure about.
           </h2>
           <p className="font-body mt-6 text-base sm:text-lg text-white/90 max-w-xl mx-auto">
             A principal replies within 24 hours. No associates, no screening
