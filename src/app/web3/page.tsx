@@ -1,7 +1,10 @@
 import Link from "next/link";
 import type { Metadata } from "next";
 import { getPageSeo, withSeoOverrides } from "@/lib/sanity/seo";
-import JsonLd, { serviceJsonLd, breadcrumbJsonLd } from "@/components/shared/JsonLd";
+import JsonLd, {
+  serviceJsonLd,
+  breadcrumbJsonLd,
+} from "@/components/shared/JsonLd";
 
 const FALLBACK_METADATA: Metadata = {
   title: "Stratum - Web3 & Enterprise Blockchain Advisory",
@@ -308,18 +311,15 @@ export default function Web3Page() {
               className="text-4xl sm:text-5xl lg:text-6xl font-bold text-white mb-6 leading-tight"
               style={{ fontFamily: "var(--font-display)" }}
             >
-              Connect Blockchain to Enterprise for{" "}
-              <span style={{ color: "oklch(0.55 0.15 30)" }}>
-                Transformative Technology
-              </span>
+              Sometimes the right blockchain is a spreadsheet.
             </h1>
             <p
               className="text-white/70 text-lg leading-relaxed mb-10"
               style={{ fontFamily: "var(--font-body)" }}
             >
-              Enterprise blockchain and stablecoin advisory: transparent
-              reserve structures, tokenization strategy, and regulatory
-              navigation for Fortune 500 teams entering Web3.
+              If two sides can’t agree who owns what, another database won’t fix
+              it. We help enterprise teams sort out when blockchain earns its
+              keep, from stablecoin reserves to tokenization and governance.
             </p>
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
               {[
@@ -368,7 +368,7 @@ export default function Web3Page() {
             className="mt-4 text-3xl sm:text-4xl font-bold tracking-tight"
             style={{ fontFamily: "var(--font-display)" }}
           >
-            Non-Dilutive Capital & Zero-Cost Transformative Tech
+            Non-dilutive capital and technology, without the hype tax.
           </h2>
           <div
             className="mt-8 space-y-5 text-base leading-relaxed"
@@ -712,13 +712,13 @@ export default function Web3Page() {
             className="text-3xl sm:text-4xl font-bold text-white mb-4"
             style={{ fontFamily: "var(--font-display)" }}
           >
-            Trust Us With What You Hate to Do
+            What would a blockchain actually fix?
           </h2>
           <p
             className="text-white/80 text-base sm:text-lg leading-relaxed mb-8 max-w-2xl mx-auto"
             style={{ fontFamily: "var(--font-body)" }}
           >
-            And focus on the change you want to create in the world.
+            Show us where trust breaks down today. That’s where we start.
           </p>
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
             <Link
@@ -729,7 +729,7 @@ export default function Web3Page() {
                 fontFamily: "var(--font-body)",
               }}
             >
-              Start a Conversation
+              Tell us what you’re building
               <svg
                 width="16"
                 height="16"
