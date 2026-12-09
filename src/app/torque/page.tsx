@@ -259,15 +259,15 @@ export default function TorquePage() {
             </span>
           </div>
           <h1
-            className={`${display} mt-10 max-w-4xl text-[clamp(2.5rem,6vw,4.75rem)] font-medium leading-[1.04] tracking-tight`}
+            className={`text-balance ${display} mt-10 max-w-4xl text-[clamp(2.5rem,6vw,4.75rem)] font-medium leading-[1.04] tracking-tight`}
           >
-            It’s a fight now. Get organized before the other side does.
+            It’s a fight now. Get organized before the other side&nbsp;does.
           </h1>
-          <p className="mt-8 max-w-2xl text-lg leading-relaxed text-[oklch(0.959_0.014_84.6)]/85">
+          <p className="text-pretty mt-8 max-w-2xl text-lg leading-relaxed text-[oklch(0.959_0.014_84.6)]/85">
             When a matter is stuck, it tends to land on your desk and stay
             there. Torque finds the right specialists, keeps them working to one
             plan, and tells you what happens next, so you don&apos;t have to
-            chase anyone.
+            chase&nbsp;anyone.
           </p>
           <div className="mt-10 flex flex-wrap gap-4">
             <BecomeAClient tone="light" />
