@@ -152,7 +152,7 @@ export default function SourcingProcessPage() {
               How Sourcing Works
             </span>
             <h1
-              className="text-4xl sm:text-5xl lg:text-6xl font-bold text-white mb-6 leading-tight"
+              className="text-balance text-4xl sm:text-5xl lg:text-6xl font-bold text-white mb-6 leading-tight"
               style={{ fontFamily: "var(--font-display)" }}
             >
               From First Audit to{" "}
@@ -162,12 +162,12 @@ export default function SourcingProcessPage() {
               in 90 Days.
             </h1>
             <p
-              className="text-white/70 text-lg leading-relaxed mb-8"
+              className="text-pretty text-white/70 text-lg leading-relaxed mb-8"
               style={{ fontFamily: "var(--font-body)" }}
             >
               First we find what you’re buying and what it costs. Then we
               compare providers and work through the terms that will matter
-              after you sign.
+              after you&nbsp;sign.
             </p>
             <div className="grid grid-cols-3 gap-4 mb-10">
               {[
