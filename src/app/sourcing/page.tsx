@@ -276,7 +276,7 @@ export default function SourcingPage() {
             className="text-balance text-4xl sm:text-5xl md:text-6xl font-bold leading-tight text-white max-w-4xl"
             style={{ fontFamily: "var(--font-display)" }}
           >
-            The cheapest capacity is the one that shows up on&nbsp;time.
+            A capacity quote is only as good as the delivery&nbsp;date.
           </h1>
 
           <p
@@ -286,9 +286,10 @@ export default function SourcingPage() {
               fontFamily: "var(--font-body)",
             }}
           >
-            Buying AI capacity, cloud or enterprise IT? Bring us the quote.
-            We’ll help you compare what’s included, what’s missing and what
-            happens if the supplier misses the&nbsp;date.
+            We compare AI infrastructure, cloud and colocation offers against
+            actual contracts. Ask who owns the power deadline, what the service
+            agreement measures and what you can do if the supplier
+            misses&nbsp;it.
           </p>
 
           {/* Stats */}
