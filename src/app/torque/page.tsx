@@ -261,10 +261,7 @@ export default function TorquePage() {
           <h1
             className={`${display} mt-10 max-w-4xl text-[clamp(2.5rem,6vw,4.75rem)] font-medium leading-[1.04] tracking-tight`}
           >
-            We take the weight.
-            <span className="block italic font-normal text-[oklch(0.691_0.052_133.2)]">
-              You take the afternoon off.
-            </span>
+            It’s a fight now. Get organized before the other side does.
           </h1>
           <p className="mt-8 max-w-2xl text-lg leading-relaxed text-[oklch(0.959_0.014_84.6)]/85">
             When a matter is stuck, it tends to land on your desk and stay
@@ -495,7 +492,7 @@ export default function TorquePage() {
           <h2
             className={`${display} relative text-3xl sm:text-4xl font-medium`}
           >
-            Ready when you are.
+            Start with what’s at stake.
           </h2>
           <p className="relative mt-4 max-w-xl text-lg text-[oklch(0.959_0.014_84.6)]/85">
             One form, about twelve minutes. We&apos;ll take it from there, and
