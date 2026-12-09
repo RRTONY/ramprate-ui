@@ -42,6 +42,21 @@ export default function IntakeForm() {
   function buildSummary(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const data = new FormData(event.currentTarget);
+    for (const { label, required } of fields) {
+      if (required && !String(data.get(label) ?? "").trim()) {
+        const field = event.currentTarget.elements.namedItem(label);
+        if (
+          field instanceof HTMLInputElement ||
+          field instanceof HTMLTextAreaElement
+        ) {
+          field.setCustomValidity(
+            "Enter an answer before building your summary.",
+          );
+          field.reportValidity();
+          return;
+        }
+      }
+    }
     const lines = fields.flatMap(({ label }) => {
       const value = String(data.get(label) ?? "").trim();
       return value ? [label + ": " + value] : [];
@@ -53,8 +68,27 @@ export default function IntakeForm() {
     <form
       method="post"
       onSubmit={buildSummary}
-      onChange={() => setSummary("")}
-      onReset={() => setSummary("")}
+      onChange={(event) => {
+        const field = event.target;
+        if (
+          field instanceof HTMLInputElement ||
+          field instanceof HTMLTextAreaElement
+        ) {
+          field.setCustomValidity("");
+        }
+        setSummary("");
+      }}
+      onReset={(event) => {
+        for (const field of Array.from(event.currentTarget.elements)) {
+          if (
+            field instanceof HTMLInputElement ||
+            field instanceof HTMLTextAreaElement
+          ) {
+            field.setCustomValidity("");
+          }
+        }
+        setSummary("");
+      }}
       className="space-y-5"
     >
       <p>
