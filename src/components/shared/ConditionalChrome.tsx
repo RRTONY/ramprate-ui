@@ -4,6 +4,28 @@ import { usePathname } from "next/navigation";
 import { EditorialEvidence } from "./EditorialEvidence";
 import "./editorial-copy.css";
 
+const flowReadingRoutes = new Set([
+  "/flow",
+  "/flow/bio",
+  "/flow/combined-report",
+  "/flow/conductor-playbook",
+  "/flow/credibility-timeline",
+  "/flow/efficacy",
+  "/flow/find-your-path",
+  "/flow/inspirations",
+  "/flow/intel",
+  "/flow/journey",
+  "/flow/ma-playbook",
+  "/flow/magic-questions",
+  "/flow/origin-story",
+  "/flow/protocol",
+  "/flow/relationship-calculator",
+  "/flow/sample-reports",
+  "/flow/science",
+  "/flow/team-builder",
+  "/flow/why-teams-fail",
+  "/flow/compute-core",
+]);
 const editorialRoutes = new Set([
   "/talk-to-us",
   "/payments-advisory",
@@ -77,7 +99,8 @@ export function ConditionalChrome({
     isTorqueCounselPortal;
 
   const editorial =
-    editorialRoutes.has(pathname ?? "") || segments[0] === "flow";
+    editorialRoutes.has(pathname ?? "") ||
+    flowReadingRoutes.has(pathname ?? "");
 
   return (
     <>
