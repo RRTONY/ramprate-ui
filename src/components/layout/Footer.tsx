@@ -73,13 +73,19 @@ export default function Footer({
             >
               <Image
                 src="/b-lab-certified.svg"
-                alt="B Lab certified"
+                alt=""
                 width={30}
                 height={44}
                 className="h-11 w-auto"
                 unoptimized
               />
-              View our B Lab profile
+              View our Certified B Corp profile
+            </a>
+            <a
+              href="https://www.bcorp.com/"
+              className="mt-2 block text-xs text-ed-ink underline underline-offset-4"
+            >
+              Learn more at bcorp.com
             </a>
           </div>
 

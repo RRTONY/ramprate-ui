@@ -66,8 +66,8 @@ const whyCards = [
   {
     emoji: "🌐",
     title: "Real Global Impact",
-    body: "B Corp Certified from the start. We operate across 50+ countries with NGOs, enterprises, startups, and impact-driven founders reshaping the world.",
-    tag: "50+ COUNTRIES · B CORP",
+    body: "Certified B Corp since December 2022. We operate across 50+ countries with NGOs, enterprises, startups, and impact-driven founders reshaping the world.",
+    tag: "50+ COUNTRIES · CERTIFIED B CORP",
   },
   {
     emoji: "🔧",
@@ -118,7 +118,7 @@ const compareRows = [
   {
     dimension: "Impact & ethics",
     theRest: "Impact treated as an afterthought or a PR exercise.",
-    ramprate: "B Corp certified - impact is in our DNA",
+    ramprate: "Certified B Corp - impact is in our DNA",
   },
 ];
 
@@ -148,9 +148,9 @@ export default function CareersPage() {
               className={`${sectionLabel} inline-flex items-center gap-2 px-4 py-2 rounded-full border border-white/15 bg-white/4 text-white/60 whitespace-nowrap`}
             >
               <span className="w-1.5 h-1.5 shrink-0 rounded-full bg-(--gold)" />
-              <span className="sm:hidden">B Corp Certified · Careers</span>
+              <span className="sm:hidden">Certified B Corp · Careers</span>
               <span className="hidden sm:inline">
-                B Corp Certified &nbsp;·&nbsp; Careers at RampRate
+                Certified B Corp &nbsp;·&nbsp; Careers at RampRate
               </span>
             </p>
           </div>
@@ -189,7 +189,7 @@ export default function CareersPage() {
               "25 Years",
               "$10B+ in Decisions",
               "50+ Countries",
-              "B Corp Certified",
+              "Certified B Corp",
             ].map((stat, i, arr) => (
               <span key={stat} className="flex items-center gap-3 sm:gap-5">
                 <span className="w-1 h-1 shrink-0 rounded-full bg-(--gold) opacity-60" />
@@ -343,7 +343,7 @@ export default function CareersPage() {
                   A different operating model
                 </p>
                 <p className="text-xs text-(--text-mid) mt-1 leading-relaxed">
-                  25 years. B Corp. No layers. Outcomes only.
+                  25 years. Certified B Corp. No layers. Outcomes only.
                 </p>
               </div>
               <ul className="px-7 py-6 space-y-5 flex-1">

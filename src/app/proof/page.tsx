@@ -16,7 +16,7 @@ const FALLBACK_METADATA: Metadata = {
     "client results",
     "critical issue management",
     "enterprise advisory results",
-    "B Corp certified advisory",
+    "Certified B Corp advisory",
   ],
   alternates: { canonical: "/proof" },
   openGraph: {
@@ -687,7 +687,7 @@ export default function ProofPage() {
             >
               <Image
                 src="/b-lab-certified.svg"
-                alt="B Lab certified"
+                alt="Certified B Corp"
                 width={88}
                 height={129}
                 className="h-16 sm:h-[110px] w-auto shrink-0"

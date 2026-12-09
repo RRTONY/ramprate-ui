@@ -6,7 +6,7 @@ export const revalidate = 60;
 
 const HOME_TITLE = "RampRate | Impact Innovation";
 const HOME_DESCRIPTION =
-  "RampRate: B Lab-certified advisory turning relationships into revenue via technology sourcing and product strategy — $10B+ managed since 2000.";
+  "RampRate: Certified B Corp advisory turning relationships into revenue via technology sourcing and product strategy — $10B+ managed since 2000.";
 
 const FALLBACK_METADATA: Metadata = {
   // absolute, not a plain string: the root layout's title template
@@ -21,7 +21,7 @@ const FALLBACK_METADATA: Metadata = {
     "enterprise IT sourcing",
     "data center procurement",
     "supplier negotiation",
-    "B Lab certified advisory",
+    "Certified B Corp advisory",
     "RampRate",
   ],
   alternates: { canonical: "/" },

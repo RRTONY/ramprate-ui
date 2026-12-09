@@ -397,7 +397,8 @@ export default async function AttorneyPage() {
             Tony Greenberg
           </div>
           <div className="text-xs font-bold uppercase tracking-widest mt-2 text-gray-600">
-            Founder &amp; CEO · RampRate · ImpactSoul B Corp · Santa Monica, CA
+            Founder &amp; CEO · RampRate (Certified B Corp) · ImpactSoul · Santa
+            Monica, CA
           </div>
         </div>
 
