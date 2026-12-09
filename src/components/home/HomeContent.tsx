@@ -52,7 +52,7 @@ const diffRows = [
   {
     trad: "Sells analysis",
     broker: "Sells intros",
-    ramp: "Benchmarks real contracts against 150K+ data points",
+    ramp: "Benchmarks actual contract terms against market data",
   },
   {
     trad: "Bills time",
@@ -88,7 +88,7 @@ const timeline = [
     event: "Founded. Private, self-funded, profitable from birth.",
   },
   { year: "2003", event: "First Fortune 100 engagement." },
-  { year: "2004", event: "SPY Index - 150K+ data points." },
+  { year: "2004", event: "SPY Index expands contract benchmarking." },
   { year: "2008", event: "$2B+ IT expenditure under management." },
   { year: "2010", event: "Global expansion, 50+ countries." },
   { year: "2015", event: "Blockchain/Web3 advisory launched." },
@@ -102,7 +102,7 @@ const timeline = [
     event:
       "Peak crypto advisory demand. Guided 12+ token launches through regulatory minefields.",
   },
-  { year: "2018", event: "B Lab Certified. Syzygy Impact division launched." },
+  { year: "2018", event: "Syzygy Impact division launched." },
   {
     year: "2019",
     event:
@@ -117,7 +117,7 @@ const timeline = [
     event:
       "Deep advisory across stablecoin, custody, and tokenized fund infrastructure.",
   },
-  { year: "2022", event: "$3M+ grant funding managed for XPRIZE." },
+  { year: "2022", event: "B Lab certified in December 2022." },
   {
     year: "2023",
     event: "ImpactSoul incubated. Consciousness-aligned capital framework.",
@@ -139,7 +139,7 @@ const operateSteps = [
   {
     num: "01",
     title: "Deep Research",
-    desc: "$10B+ transaction intelligence. Million+ data points. 350+ suppliers across 80 countries. We forecast within 5-10% of outcome.",
+    desc: "Contract benchmarking, supplier research and documented pricing analysis.",
     Icon: Database,
     link: { label: "Our Process", href: "/process" },
   },
@@ -252,7 +252,7 @@ export default function HomeContent() {
                     >
                       B Lab Certified
                     </a>{" "}
-                    · Since 2000
+                    · Certified since 2022
                   </span>
                 </span>
               </div>
