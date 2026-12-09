@@ -90,17 +90,15 @@ export default function PaymentsAdvisoryPage() {
             className="text-4xl sm:text-5xl lg:text-6xl font-bold text-white mb-6 leading-tight"
             style={{ fontFamily: "var(--font-display)" }}
           >
-            We Write the RFP. <span style={{ color: gold }}>We Shop It.</span>{" "}
-            You Choose.
+            What are you really paying to get paid?
           </h1>
           <p
             className="text-white/70 text-lg leading-relaxed mb-4 max-w-2xl"
             style={{ fontFamily: "var(--font-body)" }}
           >
-            Tell us about your business. RampRate authors your payment
-            processing RFP, takes it to our network of 25+ vetted processors,
-            scores every response, and negotiates the contract - all on your
-            behalf, at no cost to you.
+            Tell us about your business. We write your payment processing RFP,
+            compare proposals from vetted processors and negotiate on your
+            behalf. You choose the processor.
           </p>
           <p
             className="text-sm mb-10 max-w-2xl"
@@ -118,7 +116,7 @@ export default function PaymentsAdvisoryPage() {
               className="inline-flex items-center gap-2 px-7 py-3.5 rounded-md text-sm font-semibold text-white transition-all shadow-lg"
               style={{ background: gold, fontFamily: "var(--font-body)" }}
             >
-              Start Your Intake
+              Tell us how you get paid
               <svg
                 width="16"
                 height="16"
