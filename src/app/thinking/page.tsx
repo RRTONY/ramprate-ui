@@ -92,18 +92,18 @@ export default async function ThinkingPage() {
             Perspectives
           </span>
           <h1
-            className="text-4xl sm:text-5xl lg:text-6xl font-bold text-white mb-6 leading-tight"
+            className="text-balance text-4xl sm:text-5xl lg:text-6xl font-bold text-white mb-6 leading-tight"
             style={{ fontFamily: "var(--font-display)" }}
           >
-            Thinking worth coming back to.
+            Thinking worth coming back&nbsp;to.
           </h1>
           <p
-            className="text-white/60 text-lg leading-relaxed max-w-2xl"
+            className="text-pretty text-white/60 text-lg leading-relaxed max-w-2xl"
             style={{ fontFamily: "var(--font-body)" }}
           >
             Essays on technology, enterprise strategy and who benefits when the
-            rules change. Start with the question you&rsquo;re still arguing
-            about.
+            rules change. Start with the question you&rsquo;re still
+            arguing&nbsp;about.
           </p>
         </div>
       </section>
