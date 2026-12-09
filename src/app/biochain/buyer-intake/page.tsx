@@ -57,13 +57,13 @@ export default function ClientIntakePage() {
           <span className="font-body text-xs font-semibold tracking-[0.2em] uppercase mb-4 block text-[oklch(0.52_0.12_70)]">
             RampRate BioChain Sourcing
           </span>
-          <h1 className="font-display text-4xl sm:text-5xl font-bold text-ink mb-6 leading-tight">
-            Tell us what you need to source.
+          <h1 className="text-balance font-display text-4xl sm:text-5xl font-bold text-ink mb-6 leading-tight">
+            Tell us what you need to&nbsp;source.
           </h1>
-          <p className="font-body text-ink-mid text-lg leading-relaxed mb-10 max-w-2xl">
+          <p className="text-pretty font-body text-ink-mid text-lg leading-relaxed mb-10 max-w-2xl">
             An 8-section intake covering your organization, current sourcing,
             full product catalog, and goals, so we can scope your sourcing audit
-            before the first call. No fee. No obligation. Confidential.
+            before the first call. No fee. No obligation.&nbsp;Confidential.
           </p>
           <Link
             href="/biochain/catalogue-access"
