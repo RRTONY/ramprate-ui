@@ -5,7 +5,8 @@ import IntakeForm from "./IntakeForm";
 
 export const metadata: Metadata = {
   title: "Torque Intake",
-  description: "Prepare a short summary for RampRate’s Torque team.",
+  description:
+    "Start a conversation with Torque, RampRate’s proactive advisory and advocacy practice.",
   robots: { index: false, follow: false },
 };
 
@@ -25,15 +26,22 @@ export default function TorqueIntakePage() {
           className="mt-5 aspect-[2/1] w-full rounded-xl object-cover"
           priority
         />
-        <h1 className="mt-4 font-display text-4xl">Where’s it stuck?</h1>
+        <p className="mt-5 text-sm font-semibold uppercase tracking-wider">
+          Proactive advisory and advocacy
+        </p>
+        <h1 className="mt-2 font-display text-4xl">Where’s it stuck?</h1>
         <p className="my-4">
           Give us the short version. Who’s involved, what’s the clock doing, and
           what would count as a good ending?
         </p>
         <p className="mb-8">
-          Torque is a RampRate advisory practice. It is not a law firm and does
-          not provide legal advice. Leave out confidential legal advice,
-          sensitive documents, and account details.
+          Torque helps you spot what needs attention, bring in the right
+          specialists, and keep the next move from getting lost in the shuffle.
+        </p>
+        <p className="mb-8">
+          Torque is a RampRate practice. It is not a law firm and does not
+          provide legal advice. Leave out confidential legal advice, sensitive
+          documents, and account details.
         </p>
         <IntakeForm />
       </div>
