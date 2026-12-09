@@ -113,14 +113,21 @@ export default async function ContactPage() {
                 16 years
               </h2>
               <p className="font-body mt-2 leading-relaxed text-ed-ink">
-                of advising Phil Wiser’s companies, in his telling.
+                of work with Phil Wiser’s&nbsp;companies.
               </p>
               <blockquote className="font-body mt-3 text-sm leading-relaxed text-ed-muted">
-                “For over 16 years RampRate helped my companies understand the
-                differences between suppliers.”
+                “They saved us millions, created agility and new budget out of
+                thin air with each&nbsp;engagement.”
               </blockquote>
               <p className="font-body mt-2 text-sm text-ed-muted">
-                Phil Wiser, then EVP and CTO, ViacomCBS
+                <a
+                  href="https://www.linkedin.com/in/philwiser"
+                  className="font-semibold text-ed-forest underline underline-offset-4"
+                >
+                  Phil Wiser
+                </a>{" "}
+                · Former CTO at Paramount, Hearst, and Sony Corporation
+                of&nbsp;America
               </p>
             </div>
             <div className="rounded-2xl border border-ed-line bg-white p-6 sm:p-8">
