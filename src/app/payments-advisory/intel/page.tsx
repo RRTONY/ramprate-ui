@@ -38,17 +38,17 @@ export default function PaymentsIntelPage() {
             Market Intelligence
           </span>
           <h1
-            className="text-3xl sm:text-4xl font-bold text-white mb-4"
+            className="text-balance text-3xl sm:text-4xl font-bold text-white mb-4"
             style={{ fontFamily: "var(--font-display)" }}
           >
-            Find processors that know your business.
+            Find processors that know your&nbsp;business.
           </h1>
           <p
-            className="text-white/60 text-base"
+            className="text-pretty text-white/60 text-base"
             style={{ fontFamily: "var(--font-body)" }}
           >
             Pick your industry to see which processors fit and how their rates
-            and minimum volumes compare.
+            and minimum volumes&nbsp;compare.
           </p>
         </div>
       </section>
