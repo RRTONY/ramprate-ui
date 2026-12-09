@@ -177,24 +177,24 @@ export default function ValuesPage() {
             Our Values
           </span>
           <h1
-            className="text-4xl sm:text-5xl lg:text-6xl font-bold text-white mb-6 leading-tight max-w-3xl"
+            className="text-balance text-4xl sm:text-5xl lg:text-6xl font-bold text-white mb-6 leading-tight max-w-3xl"
             style={{
               fontFamily: "var(--font-display)",
               letterSpacing: "-0.02em",
             }}
           >
-            Make trust the way business gets done.
+            Make trust the way business gets&nbsp;done.
           </h1>
           <p
-            className="text-base sm:text-lg leading-relaxed max-w-2xl"
+            className="text-pretty text-base sm:text-lg leading-relaxed max-w-2xl"
             style={{
               color: "rgba(255,255,255,0.55)",
               fontFamily: "var(--font-body)",
             }}
           >
             Our mission is to make complex technology decisions work for
-            business and people. A deal only counts if both sides would sign it
-            again.
+            business and people. A deal only counts if both sides would sign
+            it&nbsp;again.
           </p>
         </div>
       </section>
