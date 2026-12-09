@@ -91,15 +91,15 @@ export default function ProcessPage() {
               className="text-4xl sm:text-5xl lg:text-6xl font-bold text-white mb-6 leading-tight"
               style={{ fontFamily: "var(--font-display)" }}
             >
-              How We Work With You
+              Find the snag. Get the right people on it.
             </h1>
             <p
               className="text-white/90 text-lg leading-relaxed mb-8"
               style={{ fontFamily: "var(--font-body)" }}
             >
-              We start by finding where work is getting stuck. Then we put the
-              right people on it, make targeted introductions, and review what
-              moved at 90 days.
+              We start with your team, your market and the decision that keeps
+              getting kicked down the road. Then we agree on what progress looks
+              like and review what moved at 90 days.
             </p>
             <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 sm:gap-4 mb-10">
               {[
