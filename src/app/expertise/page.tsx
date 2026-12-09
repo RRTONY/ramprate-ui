@@ -63,11 +63,11 @@ const practices: { slug: PracticeSlug; stats: string[] }[] = [
   { slug: "biochain", stats: [] },
   {
     slug: "impactsoul",
-    stats: ["B Lab certified", "$3M+ Grants", "Regenerative Focus"],
+    stats: ["Certified B Corp", "$3M+ Grants", "Regenerative Focus"],
   },
   {
     slug: "torque",
-    stats: ["25 Years", "$10B+ Transacted", "B Lab certified"],
+    stats: ["25 Years", "$10B+ Transacted", "Certified B Corp"],
   },
 ];
 
