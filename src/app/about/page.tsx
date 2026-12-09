@@ -186,14 +186,14 @@ export default async function AboutPage() {
           </div>
 
           <h1
-            className="text-4xl sm:text-5xl md:text-6xl font-bold leading-tight text-white max-w-4xl"
+            className="text-balance text-4xl sm:text-5xl md:text-6xl font-bold leading-tight text-white max-w-4xl"
             style={{ fontFamily: "var(--font-display)" }}
           >
-            We started on the buyer’s side of the table. We never left.
+            We started on the buyer’s side of the table. We never&nbsp;left.
           </h1>
 
           <p
-            className="mt-6 text-base sm:text-lg leading-relaxed max-w-2xl"
+            className="text-pretty mt-6 text-base sm:text-lg leading-relaxed max-w-2xl"
             style={{
               color: "rgba(255,255,255,0.5)",
               fontFamily: "var(--font-body)",
@@ -201,7 +201,7 @@ export default async function AboutPage() {
           >
             Since 2000, RampRate has helped founders grow and enterprise teams
             make better technology decisions. We bring buyers and partners
-            together around deals worth keeping.
+            together around deals worth&nbsp;keeping.
           </p>
 
           <div className="mt-10 grid grid-cols-2 sm:grid-cols-4 gap-6 max-w-2xl">
@@ -280,7 +280,7 @@ export default async function AboutPage() {
             className="mt-4 text-3xl sm:text-4xl font-bold tracking-tight"
             style={{ fontFamily: "var(--font-display)" }}
           >
-            Elevating the Way Business Does Business
+            The seller brought a spreadsheet the size of Ohio.
           </h2>
           <div
             className="mt-8 space-y-5 text-base leading-relaxed"
@@ -290,28 +290,20 @@ export default async function AboutPage() {
             }}
           >
             <p>
-              Hi, We&apos;re Tony and Alex, we founded RampRate in 2000 on the
-              premise of elevating the way business does business. We could take
-              the same connections that allowed us to cut 24% of each IT budget
-              we touched and use them to kick down the barriers for tech
-              innovators. We could take the same business planning rigor that we
-              used to guide Sony, McKinsey, Microsoft or Intel on entering new
-              markets and use it to help impact-driven startups reach their
-              potential.
+              In 2000, technology buyers were walking into data center and
+              telecom negotiations with less information than the people selling
+              to them. RampRate was built to even the table.
             </p>
             <p>
-              So that&apos;s what we&apos;re doing today - we find the next
-              unicorns and gatekeepers to impact that will not just earn
-              millions yet better millions of lives. We grok their vision while
-              putting them through bootcamp to be ready for life-changing
-              opportunities. And then we kick down the barriers to their success
-              by connecting them with our ecosystem and leveraging the trust
-              we&apos;ve built in the Fortune 1000 over 20 plus years to create
-              opportunities few others can access.
+              We started by comparing real contracts. We stayed long enough to
+              see which terms survived the first renewal and which relationships
+              outlasted the deal. Some of those relationships are older than our
+              interns.
             </p>
             <p>
-              The purpose driven economy is here. And its leaders, in one way or
-              another, will be powered by RampRate.
+              That experience now works on both sides of the table. We help
+              enterprise teams buy on better terms and founders build something
+              worth buying.
             </p>
           </div>
         </div>
@@ -342,10 +334,8 @@ export default async function AboutPage() {
               fontFamily: "var(--font-body)",
             }}
           >
-            Every engagement is led by the same senior team that has been
-            serving Fortune 500 companies for 25 years. No junior associates. No
-            handoff to unknown delivery teams. The people whose names are on the
-            testimonials are the people who serve you.
+            A principal leads the engagement. When we bring in a specialist, you
+            know who they are and why they’re there.
           </p>
           <div className="mt-8 flex flex-wrap gap-4">
             {[
