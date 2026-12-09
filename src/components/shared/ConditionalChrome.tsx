@@ -40,6 +40,7 @@ export function ConditionalChrome({
     segments[0] === "torque" && segments[1] === "counsel";
   const hideChrome =
     pathname?.startsWith("/flow") ||
+    pathname === "/practices" ||
     isStandaloneArtifact ||
     isStandalonePage ||
     isTorqueCounselPortal;
