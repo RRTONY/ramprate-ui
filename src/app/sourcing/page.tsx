@@ -273,14 +273,14 @@ export default function SourcingPage() {
           </div>
 
           <h1
-            className="text-4xl sm:text-5xl md:text-6xl font-bold leading-tight text-white max-w-4xl"
+            className="text-balance text-4xl sm:text-5xl md:text-6xl font-bold leading-tight text-white max-w-4xl"
             style={{ fontFamily: "var(--font-display)" }}
           >
-            The cheapest capacity is the one that shows up on time.
+            The cheapest capacity is the one that shows up on&nbsp;time.
           </h1>
 
           <p
-            className="mt-6 text-base sm:text-lg leading-relaxed max-w-2xl"
+            className="text-pretty mt-6 text-base sm:text-lg leading-relaxed max-w-2xl"
             style={{
               color: "rgba(255,255,255,0.5)",
               fontFamily: "var(--font-body)",
@@ -288,7 +288,7 @@ export default function SourcingPage() {
           >
             Buying AI capacity, cloud or enterprise IT? Bring us the quote.
             We’ll help you compare what’s included, what’s missing and what
-            happens if the supplier misses the date.
+            happens if the supplier misses the&nbsp;date.
           </p>
 
           {/* Stats */}
