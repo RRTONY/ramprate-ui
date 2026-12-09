@@ -213,13 +213,13 @@ export default function BioChainProcessPage() {
         <div className="max-w-7xl mx-auto px-5 sm:px-8">
           <div className="max-w-3xl">
             <span className={`${eyebrow} block mb-4`}>How Sourcing Works</span>
-            <h1 className="font-display text-4xl sm:text-5xl lg:text-6xl font-bold text-ink mb-6 leading-tight">
-              Before you compare prices, compare the proof.
+            <h1 className="text-balance font-display text-4xl sm:text-5xl lg:text-6xl font-bold text-ink mb-6 leading-tight">
+              Before you compare prices, compare the&nbsp;proof.
             </h1>
-            <p className="font-body text-lg leading-relaxed text-ink-mid mb-10">
+            <p className="text-pretty font-body text-lg leading-relaxed text-ink-mid mb-10">
               We start with your sourcing requirements and the records a
               supplier needs to provide. Then we build a shortlist you can
-              explain to the people who have to sign off.
+              explain to the people who have to sign&nbsp;off.
             </p>
             <dl className="grid grid-cols-3 gap-6 mb-10 max-w-lg">
               {[
