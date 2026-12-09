@@ -223,7 +223,7 @@ export default function HomeContent() {
   return (
     <div className="min-h-screen bg-warm-light">
       {/* ═══ HERO ═══ */}
-      <section className="relative flex flex-col overflow-hidden bg-warm-bg [color-scheme:light] lg:min-h-[700px] xl:min-h-[760px]">
+      <section className="relative flex flex-col overflow-hidden bg-warm-bg [color-scheme:only_light] lg:min-h-[700px] xl:min-h-[760px]">
         <div className="relative mt-20 aspect-[3/2] lg:absolute lg:inset-0 lg:mt-0 lg:aspect-auto">
           <Image
             src="/home/homepage-sunset.jpg"
@@ -237,7 +237,7 @@ export default function HomeContent() {
 
         <div className="relative z-10 flex-1 flex items-center">
           <div className="max-w-7xl mx-auto px-5 sm:px-8 w-full pt-10 pb-14 lg:pt-32 lg:pb-20">
-            <div className="max-w-2xl lg:w-[54%] lg:bg-warm-bg lg:px-8 lg:py-8 xl:w-auto xl:px-10">
+            <div className="max-w-2xl lg:w-[48%] lg:max-w-[34rem] lg:bg-warm-bg lg:px-7 lg:py-7 xl:px-8">
               <div className="mb-8">
                 <span className="inline-flex items-center gap-2.5 py-1 border-b border-ink/25">
                   <span className="w-1.5 h-1.5 rounded-full bg-gold" />
@@ -255,7 +255,7 @@ export default function HomeContent() {
                 </span>
               </div>
 
-              <h1 className="font-display font-medium text-ink leading-[1.12] tracking-[-0.025em] text-balance text-[clamp(3rem,7vw,5.1rem)]">
+              <h1 className="font-display font-medium text-ink leading-[1.12] tracking-[-0.025em] text-balance text-[clamp(3rem,7vw,5.1rem)] lg:text-[clamp(2.85rem,4.35vw,4.25rem)]">
                 Where Relationships
                 <br />
                 Become{" "}
