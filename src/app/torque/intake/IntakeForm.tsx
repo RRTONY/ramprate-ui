@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState, type FormEvent } from "react";
+import { useState, useSyncExternalStore, type FormEvent } from "react";
 
 const fields = [
   { label: "Nearest deadline or hearing", type: "date" },
@@ -29,10 +29,15 @@ const fields = [
 const inputClass =
   "mt-1 block w-full rounded-lg border border-black/25 bg-white p-3 text-ink";
 
+const subscribe = () => () => {};
+
 export default function IntakeForm() {
   const [summary, setSummary] = useState("");
-  const [ready, setReady] = useState(false);
-  useEffect(() => setReady(true), []);
+  const ready = useSyncExternalStore(
+    subscribe,
+    () => true,
+    () => false,
+  );
 
   function buildSummary(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
