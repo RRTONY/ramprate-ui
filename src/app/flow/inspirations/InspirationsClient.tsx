@@ -377,7 +377,8 @@ const researchCitations = [
     finding:
       "Teams composed entirely of high-IQ individuals consistently underperformed balanced teams. Cognitive diversity in team roles predicted success better than raw intelligence.",
     relevance: "Foundation for 'who you ARE > what you KNOW'",
-    sourceUrl: "https://www.belbin.com/resources/articles-directory/belbin-apollo-teams",
+    sourceUrl:
+      "https://www.belbin.com/resources/articles-directory/belbin-apollo-teams",
   },
   {
     study: "Neurocognitive Mechanisms Underlying Flow",
@@ -397,11 +398,13 @@ const researchCitations = [
       "Chronic elevation of stress hormones like cortisol is associated with impaired hippocampal function, affecting memory and decision-making quality.",
     relevance:
       "General biological plausibility for why sustained role-misfit stress could degrade performance",
-    sourceUrl: "https://www.sciencedirect.com/science/article/abs/pii/S0278262607000322",
+    sourceUrl:
+      "https://www.sciencedirect.com/science/article/abs/pii/S0278262607000322",
   },
   {
     study: "Project Aristotle",
-    authors: "Google re:Work, drawing on Amy Edmondson's psychological safety research",
+    authors:
+      "Google re:Work, drawing on Amy Edmondson's psychological safety research",
     year: "2015",
     finding:
       "After studying 180+ internal teams, Google found psychological safety was the strongest predictor of team effectiveness it measured - ahead of who was on the team.",
@@ -445,15 +448,11 @@ export default function Inspirations() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.1 }}
             className="text-xl md:text-2xl text-muted-foreground leading-relaxed max-w-3xl mx-auto"
-            style={{ textWrap: "pretty" as any }}
+            style={{ textWrap: "pretty" }}
           >
-            The Flow Circuit didn't emerge from thin air. It was forged in the
-            crucible of decades of research by people who dared to ask the
-            uncomfortable question:
-            <span className="text-foreground font-semibold">
-              {" "}
-              what if we've been building teams wrong this entire time?
-            </span>
+            Meet the people whose work shaped this framework. Follow the sources
+            and see where their research ends and our
+            interpretation&nbsp;begins.
           </motion.p>
 
           <motion.p
@@ -510,7 +509,7 @@ export default function Inspirations() {
                       {/* Contribution */}
                       <p
                         className="text-base text-muted-foreground leading-relaxed mb-4"
-                        style={{ textWrap: "pretty" as any }}
+                        style={{ textWrap: "pretty" }}
                       >
                         {thinker.contribution}
                       </p>
@@ -522,7 +521,7 @@ export default function Inspirations() {
                         </p>
                         <p
                           className="text-sm text-foreground/90 leading-relaxed"
-                          style={{ textWrap: "pretty" as any }}
+                          style={{ textWrap: "pretty" }}
                         >
                           {thinker.connectionToFlowCircuit}
                         </p>
@@ -531,7 +530,7 @@ export default function Inspirations() {
                       {/* Quote */}
                       {thinker.quote && (
                         <blockquote className="text-sm italic text-muted-foreground/80 border-l-2 border-muted-foreground/20 pl-4 mb-5">
-                          "{thinker.quote}"
+                          &quot;{thinker.quote}&quot;
                         </blockquote>
                       )}
 
@@ -609,18 +608,24 @@ export default function Inspirations() {
             </h2>
             <p
               className="text-lg text-muted-foreground max-w-2xl mx-auto"
-              style={{ textWrap: "pretty" as any }}
+              style={{ textWrap: "pretty" }}
             >
-              The Flow Circuit's design draws on decades of established research from
-              some of the most rigorous institutions in the world.
+              The Flow Circuit&apos;s design draws on decades of established
+              research from some of the most rigorous institutions in the world.
             </p>
             <p
               className="text-sm text-amber-700 max-w-2xl mx-auto mt-4 bg-amber-50 border border-amber-200 rounded-xl p-3"
-              style={{ textWrap: "pretty" as any }}
+              style={{ textWrap: "pretty" }}
             >
-              These are general findings that inspired the framework's design - not studies
-              of The Flow Circuit itself. See our{" "}
-              <a href="/flow/science#validation-status" className="underline hover:text-amber-900">current validation status</a>.
+              These are general findings that inspired the framework&apos;s
+              design - not studies of The Flow Circuit itself. See our{" "}
+              <a
+                href="/flow/science#validation-status"
+                className="underline hover:text-amber-900"
+              >
+                current validation status
+              </a>
+              .
             </p>
           </motion.div>
 
@@ -648,7 +653,8 @@ export default function Inspirations() {
                           {citation.authors} &middot; {citation.year}
                           {citation.sourceUrl && (
                             <>
-                              {" "}&middot;{" "}
+                              {" "}
+                              &middot;{" "}
                               <a
                                 href={citation.sourceUrl}
                                 target="_blank"
@@ -662,7 +668,7 @@ export default function Inspirations() {
                         </p>
                         <p
                           className="text-sm text-muted-foreground leading-relaxed mb-2"
-                          style={{ textWrap: "pretty" as any }}
+                          style={{ textWrap: "pretty" }}
                         >
                           {citation.finding}
                         </p>
@@ -697,7 +703,7 @@ export default function Inspirations() {
                 </h3>
                 <p
                   className="text-muted-foreground leading-relaxed max-w-2xl mx-auto mb-6"
-                  style={{ textWrap: "pretty" as any }}
+                  style={{ textWrap: "pretty" }}
                 >
                   The Flow Circuit is built with React, TypeScript, Tailwind
                   CSS, Framer Motion, Recharts, and dozens of other open source
@@ -714,8 +720,8 @@ export default function Inspirations() {
 
                 <div className="border-t border-border/30 pt-8 mt-2">
                   <p className="text-sm text-muted-foreground mb-6">
-                    Know someone whose work should be on this page? We're always
-                    learning.
+                    Know someone whose work should be on this page? We&apos;re
+                    always learning.
                   </p>
                   <Link href="/flow/feedback">
                     <Button
@@ -749,7 +755,8 @@ export default function Inspirations() {
               in the Circuit?
             </h2>
             <p className="text-lg text-muted-foreground">
-              These thinkers built the science. Now it's your turn to live it.
+              These thinkers built the science. Now it&apos;s your turn to live
+              it.
             </p>
             <div className="flex flex-col sm:flex-row gap-3 justify-center">
               <Link href="/flow/assessment">
