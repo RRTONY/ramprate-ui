@@ -3,7 +3,6 @@ import Image from "next/image";
 import dynamic from "next/dynamic";
 import {
   ArrowRight,
-  ArrowDown,
   Target,
   Users,
   Shield,
@@ -223,23 +222,25 @@ export default function HomeContent() {
   return (
     <div className="min-h-screen bg-warm-light">
       {/* ═══ HERO ═══ */}
-      <section className="relative min-h-[700px] sm:min-h-[760px] flex flex-col overflow-hidden bg-warm-bg">
-        <div className="absolute inset-0">
+      <section className="relative flex flex-col overflow-hidden bg-warm-bg lg:min-h-[720px]">
+        <div className="relative order-2 aspect-[4/3] sm:aspect-[16/9] lg:absolute lg:inset-y-0 lg:right-0 lg:w-[53%] lg:aspect-auto">
           <Image
             src="/home/homepage-sunset.jpg"
             alt="A diverse group approaches a warmly lit glass building under a colorful sunset, with stronger golden illumination near the entrance."
             fill
             priority
-            sizes="100vw"
-            className="object-cover object-right"
+            sizes="(min-width: 1024px) 53vw, 100vw"
+            className="object-cover object-right saturate-125 contrast-105"
           />
-          <div className="absolute inset-0 bg-gradient-to-r from-warm-bg via-warm-bg/95 to-warm-bg/15" />
-          <div className="absolute inset-0 bg-gradient-to-t from-warm-bg/50 via-transparent to-warm-bg/10" />
+          <div
+            aria-hidden="true"
+            className="absolute inset-y-0 left-0 hidden w-[18%] bg-linear-to-r from-warm-bg to-transparent lg:block"
+          />
         </div>
 
-        <div className="relative z-10 flex-1 flex items-center">
-          <div className="max-w-7xl mx-auto px-5 sm:px-8 w-full pt-32 pb-20">
-            <div className="max-w-2xl">
+        <div className="relative z-10 order-1 flex flex-1 items-center">
+          <div className="max-w-7xl mx-auto px-5 sm:px-8 w-full pt-28 pb-12 lg:pt-32 lg:pb-20">
+            <div className="max-w-2xl lg:w-1/2">
               <div className="mb-8">
                 <span className="inline-flex items-center gap-2.5 py-1 border-b border-ink/25">
                   <span className="w-1.5 h-1.5 rounded-full bg-gold" />
@@ -257,7 +258,7 @@ export default function HomeContent() {
                 </span>
               </div>
 
-              <h1 className="font-display font-medium text-ink leading-[1.12] tracking-[-0.025em] text-balance text-[clamp(3rem,7vw,5.1rem)]">
+              <h1 className="font-display font-medium text-ink leading-[1.12] tracking-[-0.025em] text-balance text-[clamp(2.5rem,7vw,5.1rem)] lg:text-[clamp(3rem,5vw,5.1rem)]">
                 Where Relationships
                 <br />
                 Become{" "}
@@ -285,15 +286,6 @@ export default function HomeContent() {
                 </Link>
               </div>
             </div>
-          </div>
-        </div>
-
-        <div className="relative z-10 pb-10 flex justify-center">
-          <div className="flex flex-col items-center gap-2 text-ink-mid">
-            <span className="font-mono text-[10px] tracking-[0.3em] uppercase block">
-              Scroll
-            </span>
-            <ArrowDown size={16} />
           </div>
         </div>
       </section>
