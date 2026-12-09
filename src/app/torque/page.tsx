@@ -1,3 +1,7 @@
+import {
+  RampRateCertificationLink,
+  linkRampRateCertification,
+} from "@/components/shared/RampRateCertification";
 import Link from "next/link";
 import type { Metadata } from "next";
 import localFont from "next/font/local";
@@ -290,7 +294,9 @@ export default function TorquePage() {
               },
             ].map((s) => (
               <div key={s.value}>
-                <dt className={`${display} text-3xl font-medium`}>{s.value}</dt>
+                <dt className={`${display} text-3xl font-medium`}>
+                  {linkRampRateCertification(s.value)}
+                </dt>
                 <dd className="mt-1 text-sm text-[oklch(0.959_0.014_84.6)]/70">
                   {s.label}
                 </dd>
@@ -444,14 +450,16 @@ export default function TorquePage() {
 
           <div className="mt-16 grid gap-6 border-t border-[oklch(0.896_0.024_85.8)] pt-10 md:grid-cols-3">
             <div>
-              <p className={eyebrowLight}>Certified B Corp</p>
+              <p className={eyebrowLight}>
+                <RampRateCertificationLink />
+              </p>
               <h3 className={`${display} mt-3 text-xl font-medium`}>
                 Held to a public standard.
               </h3>
             </div>
             <p className="leading-relaxed text-[oklch(0.44_0.013_182.4)] md:col-span-2">
-              RampRate A Team, Inc. is a Certified B Corp, verified for its
-              social and environmental performance, accountability and
+              RampRate A Team, Inc. is a <RampRateCertificationLink />, verified
+              for its social and environmental performance, accountability and
               transparency.
             </p>
           </div>
