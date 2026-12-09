@@ -62,7 +62,8 @@ export default function ProtocolClient() {
             The Protocol
           </motion.h1>
           <p className="text-xl md:text-2xl text-muted-foreground">
-            The Operating Manual for High-Performance Teams.
+            An idea changes hands before it becomes work. Here’s who carries it
+            next and where to look when it&nbsp;stalls.
           </p>
         </div>
 
@@ -156,9 +157,10 @@ export default function ProtocolClient() {
             </h2>
             <div className="prose prose-lg prose-invert">
               <p>
-                As we integrate AI agents into the workforce, the "Human OS"
-                becomes even more critical. AI is the ultimate "Ground" role-it
-                executes perfectly but lacks the Spark of creation.
+                As we integrate AI agents into the workforce, the &quot;Human
+                OS&quot; becomes even more critical. AI is the ultimate
+                &quot;Ground&quot; role-it executes perfectly but lacks the
+                Spark of creation.
               </p>
               <p>
                 <strong>
