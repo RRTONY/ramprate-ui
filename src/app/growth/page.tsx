@@ -248,17 +248,18 @@ export default function GrowthPage() {
               Syzygy - Since 2018
             </span>
             <h1
-              className="text-4xl sm:text-5xl lg:text-6xl font-bold text-white mb-6 leading-tight"
+              className="text-balance text-4xl sm:text-5xl lg:text-6xl font-bold text-white mb-6 leading-tight"
               style={{ fontFamily: "var(--font-display)" }}
             >
-              Everyone loves your pitch. Let’s find the ones who’ll sign.
+              Everyone loves your pitch. Let’s find the ones who’ll&nbsp;sign.
             </h1>
             <p
-              className="text-white/70 text-lg leading-relaxed mb-10"
+              className="text-pretty text-white/70 text-lg leading-relaxed mb-10"
               style={{ fontFamily: "var(--font-body)" }}
             >
               A promising meeting isn’t a customer. We help founders sharpen the
-              offer and reach the buyers and partners who can move it forward.
+              offer and reach the buyers and partners who can move
+              it&nbsp;forward.
             </p>
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
               {[
