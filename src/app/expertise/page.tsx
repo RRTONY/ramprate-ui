@@ -127,13 +127,13 @@ export default function ExpertisePage() {
           </div>
 
           <h1 className="text-balance font-display text-4xl sm:text-5xl md:text-6xl font-bold leading-tight text-white max-w-4xl">
-            Find the people who know this&nbsp;problem.
+            Who has worked on a problem like&nbsp;yours?
           </h1>
 
           <p className="text-pretty font-body mt-6 text-base sm:text-lg leading-relaxed max-w-2xl text-white/70">
-            When there’s a lot riding on the decision, it helps to know who’s
-            seen it before. See where our practices can help and how to tell if
-            the work made a&nbsp;difference.
+            Start with the decision in front of you. Does a founder need a first
+            buyer? Does an enterprise need a supplier it can hold to a date?
+            Does a community need terms it can actually&nbsp;enforce?
           </p>
         </div>
       </section>
