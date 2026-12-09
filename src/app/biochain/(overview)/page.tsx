@@ -315,13 +315,13 @@ export default function BioChainSourcingPage() {
               BioChain Sourcing - Regenerative &amp; Healing Industries
             </span>
             <h1
-              className="text-4xl sm:text-5xl lg:text-6xl font-bold mb-6 leading-tight"
+              className="text-balance text-4xl sm:text-5xl lg:text-6xl font-bold mb-6 leading-tight"
               style={{ fontFamily: "var(--font-display)" }}
             >
-              The price looks good. Will the paperwork hold up?
+              The price looks good. Will the paperwork hold&nbsp;up?
             </h1>
             <p
-              className="text-lg leading-relaxed mb-10"
+              className="text-pretty text-lg leading-relaxed mb-10"
               style={{
                 color: "oklch(0.4 0.02 50)",
                 fontFamily: "var(--font-body)",
@@ -329,7 +329,7 @@ export default function BioChainSourcingPage() {
             >
               BioChain helps buyers compare suppliers. Start with where the
               supply comes from, what the records show and what the quote
-              actually includes.
+              actually&nbsp;includes.
             </p>
             <div className="flex flex-wrap gap-4 mb-12">
               <Link
