@@ -266,9 +266,11 @@ export default function HomeContent() {
               </h1>
 
               <p className="font-body mt-8 text-lg sm:text-xl leading-[1.75] max-w-xl text-ink text-pretty">
-                We help founders grow their businesses and enterprise teams make
-                better technology decisions. Our work spans product strategy,
-                supplier selection, and contract negotiation.
+                AI has the phone number and email address. We know who’ll pick
+                up, what they’ll say no to, and what gets the deal done. That’s
+                how we help founders shape products that sell and enterprises
+                choose the right tech partners and negotiate contracts both
+                sides want to keep.
               </p>
 
               <div className="mt-10 flex flex-wrap gap-4">
