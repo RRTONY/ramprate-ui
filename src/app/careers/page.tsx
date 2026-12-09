@@ -197,10 +197,7 @@ export default function CareersPage() {
               "50+ Countries",
               "Certified B Corp",
             ].map((stat, i, arr) => (
-              <span
-                key={linkRampRateCertification(stat)}
-                className="flex items-center gap-3 sm:gap-5"
-              >
+              <span key={stat} className="flex items-center gap-3 sm:gap-5">
                 <span className="w-1 h-1 shrink-0 rounded-full bg-(--gold) opacity-60" />
                 <span className={`${sectionLabel} text-white/30`}>
                   {linkRampRateCertification(stat)}
