@@ -74,14 +74,14 @@ export default function HowWeWorkPage() {
 
           {/* Heading */}
           <h1 className="text-balance font-display text-4xl sm:text-5xl md:text-6xl font-bold leading-tight text-white max-w-3xl mb-6">
-            We do the homework. Then we do the&nbsp;deal.
+            Who does the work, and who&nbsp;pays?
           </h1>
 
           {/* Body */}
           <p className="text-pretty font-body text-base sm:text-lg leading-relaxed max-w-2xl mb-8 text-white/50">
-            We find where the deal gets stuck and bring in the people who can
-            move it. We agree on scope and fees in writing before
-            work&nbsp;starts.
+            A principal scopes the work with you. Before work starts, put the
+            deliverables, the payer and the fee in writing. If more than one
+            party pays, disclose the arrangement before anyone&nbsp;commits.
           </p>
 
           {/* Badges */}
