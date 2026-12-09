@@ -225,7 +225,7 @@ export const practiceGuide: Record<PracticeSlug, Practice> = {
   torque: {
     slug: "torque",
     name: "Torque",
-    area: "Critical issue coordination",
+    area: "Critical issue coordination",
     tagline: "Before you pull harder, look at the knot.",
     href: "/torque",
     alt: "A woodworking vise holds a violet rope knot beside a tiny silver spoon.",
