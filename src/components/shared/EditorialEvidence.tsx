@@ -70,7 +70,7 @@ const reading: Record<string, Reading> = {
     "Practical guidance on stakeholder engagement and remediation when harm occurs.",
   ],
   adr: [
-    "https://www.adr.org/sites/default/files/document_repository/Guide_Mediation_Arbitration_BusinessPeople_2024.pdf",
+    "https://www.adr.org/news-and-insights/mediation-explained/",
     "American Arbitration Association: dispute resolution",
     "A reference for distinguishing negotiation, mediation and arbitration.",
   ],
