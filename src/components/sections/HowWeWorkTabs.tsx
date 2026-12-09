@@ -47,7 +47,7 @@ const steps = [
   {
     num: "07",
     title: "Through-Close Support",
-    body: "We don't disappear after introductions. We manage the process, close gaps in communication, and ensure both sides reach a deal they're proud of. Our fee is tied to success. That alignment is the whole model.",
+    body: "We don't disappear after introductions. We manage the process, close gaps in communication, and ensure both sides reach a deal they're proud of. Refundable advance retainers are often put in place for mutual success. Our success fee is tied to your deal closing.",
   },
 ];
 
@@ -272,11 +272,13 @@ export default function HowWeWorkTabs() {
             {/* Pull quote */}
             <div className="mt-10 p-6 sm:p-8 rounded-lg border-l-4 bg-gold/6 border-l-amber">
               <p className="font-display text-lg sm:text-xl font-bold text-white leading-snug mb-3">
-                &ldquo;We don&apos;t charge upfront. We eat what we hunt.&rdquo;
+                Refundable advance retainers are often put in place for mutual
+                success.
               </p>
               <p className={`${bodyText} text-white/45`}>
-                Our fee is tied to your deal closing. In 25 years we have never
-                invoiced and disappeared. That alignment is the whole model.
+                Our success fee is tied to your deal closing. In 25 years we
+                have never invoiced and disappeared. We stay engaged through
+                completion.
               </p>
             </div>
           </div>
@@ -293,7 +295,10 @@ export default function HowWeWorkTabs() {
             <h2 className={`${h2Class} mb-3`}>Full Transparency. By Design.</h2>
             <p className={`${bodyText} mb-10 text-white/40`}>
               Prepared for attorney review. Every party in every deal knows
-              exactly who pays us, how much, and how it flows.
+              exactly who pays us, how much, and how it flows. Refundable
+              advance retainers are often put in place to establish mutual
+              commitment, dedicate resources, and accelerate successful
+              outcomes.
             </p>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-5 mb-5">
@@ -332,8 +337,8 @@ export default function HowWeWorkTabs() {
               <p className="font-body text-sm leading-relaxed text-white/45">
                 Regardless of structure, every party in every deal - including
                 brokers and channel partners - knows exactly who is paying
-                RampRate, how much, and how it flows into the margin. Verified
-                by our B Corp certification for 25 years.
+                RampRate, how much, and how it flows into the margin. RampRate
+                is B Lab certified.
               </p>
             </div>
 
