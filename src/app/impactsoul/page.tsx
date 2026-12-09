@@ -300,17 +300,15 @@ export default function ImpactSoulPage() {
               className="text-4xl sm:text-5xl lg:text-6xl font-bold text-white mb-6 leading-tight"
               style={{ fontFamily: "var(--font-display)" }}
             >
-              Tokenize Assets to Rally{" "}
-              <span style={{ color: "oklch(0.55 0.15 30)" }}>
-                Impact Movements
-              </span>
+              The money arrived. Can the community see it?
             </h1>
             <p
               className="text-white/70 text-lg leading-relaxed mb-10"
               style={{ fontFamily: "var(--font-body)" }}
             >
-              Turn cultural treasures and purpose into powerful economic
-              engines. For NGOs & Stewards of Art & Artifacts.
+              We help nonprofits and stewards of art and cultural heritage build
+              funding around the work they protect, with a clear account of who
+              benefits.
             </p>
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
               {[
@@ -359,7 +357,7 @@ export default function ImpactSoulPage() {
             className="mt-4 text-3xl sm:text-4xl font-bold tracking-tight"
             style={{ fontFamily: "var(--font-display)" }}
           >
-            Millions for Impact. 3× Revenue. Up to 10× Value.
+            Put the community in the room where the money moves.
           </h2>
           <div
             className="mt-8 space-y-5 text-base leading-relaxed"
@@ -730,13 +728,13 @@ export default function ImpactSoulPage() {
             className="text-3xl sm:text-4xl font-bold text-white mb-4"
             style={{ fontFamily: "var(--font-display)" }}
           >
-            Trust Us With What You Hate to Do
+            Who is the money meant to reach?
           </h2>
           <p
             className="text-white/80 text-base sm:text-lg leading-relaxed mb-8 max-w-2xl mx-auto"
             style={{ fontFamily: "var(--font-body)" }}
           >
-            And focus on the change you want to create in the world.
+            Tell us what people need to see to know it reached them.
           </p>
           <div className="flex flex-wrap justify-center gap-4">
             <Link
