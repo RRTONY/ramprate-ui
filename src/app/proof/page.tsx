@@ -372,13 +372,13 @@ export default function ProofPage() {
             <span className="text-xs font-semibold tracking-[0.2em] uppercase text-[oklch(0.88_0.08_162)] font-body mb-4 block">
               Proof of Judgment Under Pressure
             </span>
-            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold text-white mb-6 leading-tight font-display">
-              Our clients do the bragging. We keep the receipts.
+            <h1 className="text-balance text-4xl sm:text-5xl lg:text-6xl font-bold text-white mb-6 leading-tight font-display">
+              Our clients do the bragging. We keep the&nbsp;receipts.
             </h1>
-            <p className="text-[oklch(0.94_0.03_162)] text-lg sm:text-xl leading-relaxed mb-4 font-display">
+            <p className="text-pretty text-[oklch(0.94_0.03_162)] text-lg sm:text-xl leading-relaxed mb-4 font-display">
               Here’s what happened when clients brought us expensive decisions
-              with imperfect information. The details matter more than the logo
-              wall.
+              with imperfect information. The details matter more than the
+              logo&nbsp;wall.
             </p>
             <p className="text-white/70 text-base leading-relaxed mb-10 font-body">
               The work now spans critical situations, governance, recovery,
