@@ -40,14 +40,6 @@ export async function generateMetadata(): Promise<Metadata> {
   return withSeoOverrides(FALLBACK_METADATA, data?.seo);
 }
 
-const offices = [
-  { city: "Cheyenne, WY", role: "US Headquarters" },
-  { city: "Ibiza, Spain", role: "EU Headquarters" },
-  { city: "Massachusetts", role: "East Coast" },
-  { city: "North Carolina", role: "Southeast" },
-  { city: "Florida", role: "Southeast" },
-];
-
 const B_CORP_PROFILE =
   "https://www.bcorporation.net/en-us/find-a-b-corp/company/ramp-rate-a-team-inc/";
 
@@ -62,7 +54,7 @@ export default async function ContactPage() {
   const email = settings?.email || "hello@ramprate.com";
 
   return (
-    <div className="bg-ed-ivory text-ed-ink">
+    <div className="bg-ed-ivory text-ed-ink [color-scheme:only_light]">
       <JsonLd
         data={breadcrumbJsonLd([
           { name: "Home", url: "https://ramprate.com" },
@@ -71,24 +63,18 @@ export default async function ContactPage() {
       />
 
       {/* ── HERO ── */}
-      <section className="pt-32 pb-12 sm:pt-40 sm:pb-16">
+      <section className="pt-28 pb-8 sm:pt-32 sm:pb-12">
         <div className="max-w-6xl mx-auto px-4 sm:px-8">
           <span className="font-body text-sm font-semibold tracking-[0.18em] uppercase text-ed-forest">
             Contact
           </span>
           <h1 className="font-display mt-4 text-[clamp(2.25rem,6vw,4rem)] font-bold leading-[1.08] tracking-tight max-w-3xl">
-            Trust Us With What You{" "}
-            <span className="relative isolate whitespace-nowrap">
-              Hate to Do
-              <span
-                aria-hidden="true"
-                className="absolute left-0 right-0 -bottom-1 h-2 rounded-full bg-ed-coral/60 -z-10"
-              />
-            </span>
+            What are you trying to make happen?
           </h1>
           <p className="font-body mt-6 text-lg sm:text-xl leading-relaxed max-w-2xl text-ed-muted">
-            And focus on the change you want to create in the world. The first
-            conversation is always free.
+            Grow a company, make a technology decision, move an impact project
+            forward, or get an agreement unstuck. Start with what matters to
+            you. We’ll find the right person to help.
           </p>
 
           <ul className="mt-10 flex flex-wrap items-center gap-x-8 gap-y-4 font-body text-[15px] text-ed-ink">
@@ -98,13 +84,6 @@ export default async function ContactPage() {
                 className="h-2 w-2 rounded-full bg-ed-forest"
               />
               Serving clients since 2000
-            </li>
-            <li className="flex items-center gap-2.5">
-              <span
-                aria-hidden="true"
-                className="h-2 w-2 rounded-full bg-ed-forest"
-              />
-              Offices in the US and Europe
             </li>
             <li>
               <a
@@ -139,32 +118,20 @@ export default async function ContactPage() {
             className="lg:col-span-5 space-y-6 lg:sticky lg:top-28"
             aria-label="Other ways to reach us"
           >
-            <div className="rounded-2xl bg-ed-sage p-6 sm:p-8 border-l-4 border-ed-coral">
-              <h2 className="font-display text-xl sm:text-2xl font-bold">
-                The RampRate Guarantee
-              </h2>
-              <p className="font-body mt-3 text-base leading-relaxed text-ed-ink/85">
-                The audit is always free. If we don&apos;t deliver 300%+ ROI on
-                our sourcing engagements, you don&apos;t pay. We put skin in the
-                game because we believe in what we do.
-              </p>
-            </div>
-
             <div className="rounded-2xl bg-white border border-ed-line p-6 sm:p-8">
               <h2 className="font-display text-xl sm:text-2xl font-bold">
-                Prefer to talk first?
+                Rather talk first?
               </h2>
               <p className="font-body mt-2 text-base leading-relaxed text-ed-muted">
-                Pick a time that suits you and one of our principals will be on
-                the call.
+                Book a conversation with RampRate.
               </p>
               <a
                 href="https://calendly.com/ramprate"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="font-body mt-5 inline-flex items-center justify-center gap-2 min-h-12 w-full sm:w-auto px-6 py-3 rounded-lg border-2 border-ed-forest text-base font-semibold text-ed-forest transition-colors hover:bg-ed-forest hover:text-white"
+                className="font-body mt-2 inline-flex items-center gap-2 min-h-11 text-base font-semibold text-ed-forest underline underline-offset-4"
               >
-                Schedule a Call
+                Pick a time
                 <span className="sr-only">(opens in a new tab)</span>
                 <svg
                   width="16"
@@ -187,7 +154,7 @@ export default async function ContactPage() {
                   <dd className="mt-1">
                     <a
                       href={`mailto:${email}`}
-                      className="text-base font-medium text-ed-ink underline decoration-ed-line underline-offset-4 hover:decoration-ed-forest break-all"
+                      className="text-base font-medium text-ed-ink underline decoration-ed-line underline-offset-4 hover:decoration-ed-forest [overflow-wrap:anywhere]"
                     >
                       {email}
                     </a>
@@ -205,33 +172,15 @@ export default async function ContactPage() {
                   </dd>
                 </div>
               </dl>
-
-              <div className="mt-6 pt-6 border-t border-ed-line">
-                <h3 className="font-body text-sm font-semibold text-ed-muted">
-                  Offices
-                </h3>
-                <ul className="mt-3 grid grid-cols-2 gap-x-4 gap-y-3 font-body">
-                  {offices.map((o) => (
-                    <li key={o.city}>
-                      <span className="block text-[15px] font-medium">
-                        {o.city}
-                      </span>
-                      <span className="block text-sm text-ed-muted">
-                        {o.role}
-                      </span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
             </div>
 
             <p className="font-body text-base text-ed-muted px-1">
               Not ready to talk?{" "}
               <Link
-                href="/process"
+                href="/expertise"
                 className="font-semibold text-ed-violet underline underline-offset-4"
               >
-                See how we work
+                Explore all six practices
               </Link>
             </p>
           </aside>
