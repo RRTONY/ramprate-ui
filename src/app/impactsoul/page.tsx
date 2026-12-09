@@ -1,3 +1,7 @@
+import {
+  RampRateCertificationLink,
+  RAMPRATE_B_CORP_PROFILE,
+} from "@/components/shared/RampRateCertification";
 import Image from "next/image";
 import Link from "next/link";
 import type { Metadata } from "next";
@@ -499,10 +503,10 @@ export default function ImpactSoulPage() {
         <div className="glass-orb glass-orb-amber w-[180px] h-[180px] top-10 -left-20" />
         <div className="relative z-10 max-w-5xl mx-auto px-5 sm:px-8">
           <div className="bg-white rounded-2xl p-8 sm:p-10 shadow-sm border border-black/5 flex flex-col sm:flex-row items-center gap-8">
-            <a href="https://www.bcorp.com/" className="shrink-0">
+            <a href={RAMPRATE_B_CORP_PROFILE} className="shrink-0">
               <Image
                 src="/b-lab-certified.svg"
-                alt="Learn more about Certified B Corporations"
+                alt="View RampRate’s Certified B Corp profile"
                 width={54}
                 height={79}
                 className="h-20 w-auto"
@@ -514,7 +518,7 @@ export default function ImpactSoulPage() {
                 className="text-xl font-bold mb-2"
                 style={{ fontFamily: "var(--font-display)" }}
               >
-                Certified B Corp
+                <RampRateCertificationLink />
               </h3>
               <p
                 className="text-sm leading-relaxed"
@@ -523,10 +527,10 @@ export default function ImpactSoulPage() {
                   fontFamily: "var(--font-body)",
                 }}
               >
-                RampRate is a Certified B Corp, meeting standards for social and
-                environmental performance, public transparency, and legal
-                accountability. We don&apos;t just advise on impact - we live
-                it.
+                RampRate is a <RampRateCertificationLink />, meeting standards
+                for social and environmental performance, public transparency,
+                and legal accountability. We don&apos;t just advise on impact -
+                we live it.
               </p>
             </div>
           </div>
