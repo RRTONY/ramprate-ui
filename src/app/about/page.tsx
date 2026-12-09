@@ -189,10 +189,7 @@ export default async function AboutPage() {
             className="text-4xl sm:text-5xl md:text-6xl font-bold leading-tight text-white max-w-4xl"
             style={{ fontFamily: "var(--font-display)" }}
           >
-            Impact and Technology-Focused Advisor for{" "}
-            <span style={{ color: "oklch(0.82 0.15 75)" }}>
-              Enterprise & Startups
-            </span>
+            We started on the buyer’s side of the table. We never left.
           </h1>
 
           <p
@@ -202,9 +199,9 @@ export default async function AboutPage() {
               fontFamily: "var(--font-body)",
             }}
           >
-            RampRate is a global advisory firm focused on the most impactful,
-            positive opportunities in tech and wellness. Founded in 2000.
-            Private &amp; self-funded. Profitable since birth.
+            Since 2000, RampRate has helped founders grow and enterprise teams
+            make better technology decisions. We bring buyers and partners
+            together around deals worth keeping.
           </p>
 
           <div className="mt-10 grid grid-cols-2 sm:grid-cols-4 gap-6 max-w-2xl">
@@ -990,13 +987,13 @@ export default async function AboutPage() {
             className="text-3xl sm:text-4xl font-bold text-white mb-4"
             style={{ fontFamily: "var(--font-display)" }}
           >
-            Trust Us With What You Hate to Do
+            What decision keeps coming back to your desk?
           </h2>
           <p
             className="text-white/80 text-base sm:text-lg leading-relaxed mb-8 max-w-2xl mx-auto"
             style={{ fontFamily: "var(--font-body)" }}
           >
-            And focus on the change you want to create in the world.
+            Tell us what’s at stake and what a better outcome would look like.
           </p>
           <Link
             href="/contact"
