@@ -58,7 +58,8 @@ export default function KumbayaPage() {
         <KumbayaStaticIntro />
         <KumbayaForm />
         <div className="footer">
-          Kumbaya · The Shared Upside Protocol · RampRate × ImpactSoul · B Lab Certified
+          Kumbaya · The Shared Upside Protocol · RampRate (Certified B Corp) ×
+          ImpactSoul
         </div>
       </main>
     </div>
