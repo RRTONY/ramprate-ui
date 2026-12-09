@@ -230,7 +230,7 @@ export default function HomeContent() {
             fill
             priority
             sizes="(min-width: 1024px) 53vw, 100vw"
-            className="object-cover object-right"
+            className="object-cover object-right saturate-125 contrast-105"
           />
           <div
             aria-hidden="true"
