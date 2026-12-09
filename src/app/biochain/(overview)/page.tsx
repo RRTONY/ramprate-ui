@@ -318,7 +318,7 @@ export default function BioChainSourcingPage() {
               className="text-balance text-4xl sm:text-5xl lg:text-6xl font-bold mb-6 leading-tight"
               style={{ fontFamily: "var(--font-display)" }}
             >
-              The price looks good. Will the paperwork hold&nbsp;up?
+              Who can stand behind this&nbsp;shipment?
             </h1>
             <p
               className="text-pretty text-lg leading-relaxed mb-10"
@@ -327,9 +327,9 @@ export default function BioChainSourcingPage() {
                 fontFamily: "var(--font-body)",
               }}
             >
-              BioChain helps buyers compare suppliers. Start with where the
-              supply comes from, what the records show and what the quote
-              actually&nbsp;includes.
+              Start with the supplier, the lot records and the documentation
+              your quality team needs. BioChain helps buyers compare the
+              evidence before choosing a&nbsp;supplier.
             </p>
             <div className="flex flex-wrap gap-4 mb-12">
               <Link
