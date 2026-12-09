@@ -2,7 +2,10 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import CtaSection from "@/components/sections/CtaSection";
-import JsonLd, { serviceJsonLd, breadcrumbJsonLd } from "@/components/shared/JsonLd";
+import JsonLd, {
+  serviceJsonLd,
+  breadcrumbJsonLd,
+} from "@/components/shared/JsonLd";
 
 export const metadata: Metadata = {
   title: "Service Provider Intelligence Index (SPY Index)",
@@ -232,16 +235,16 @@ export default function SpiiPage() {
               fontFamily: "var(--font-mono)",
             }}
           >
-            The First Platform for IT Sourcing Decisions &amp; Planning
+            Compare IT suppliers before you sit down to negotiate.
           </p>
 
           <p
             className="max-w-2xl mb-14 text-base sm:text-lg leading-relaxed"
             style={{ color: "rgba(255,255,255,0.6)" }}
           >
-            The SPY Index™ easily and quickly matches buyer needs with IT
-            service providers in a supplier-neutral analysis - taking the
-            guesswork out of supplier selection and contract negotiations.
+            Use the SPY Index™ to match what you need with what IT providers can
+            deliver. Bring a shortlist and better questions to the bargaining
+            table.
           </p>
 
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-5 mb-10">
