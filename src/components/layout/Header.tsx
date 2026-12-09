@@ -130,13 +130,17 @@ export default function Header() {
           ))}
 
           <HeaderSearch scrolled={dark} />
-          {pathname !== "/" && <SiteSearch scrolled={dark} />}
+          {pathname !== "/" && pathname !== "/contact" && (
+            <SiteSearch scrolled={dark} />
+          )}
         </div>
 
         {/* Mobile toggle */}
         <div className="lg:hidden flex items-center gap-2">
           <HeaderSearch scrolled={dark} />
-          {pathname !== "/" && <SiteSearch scrolled={dark} />}
+          {pathname !== "/" && pathname !== "/contact" && (
+            <SiteSearch scrolled={dark} />
+          )}
           <button
             className={`p-3 transition-colors ${mobileIconClass}`}
             onClick={() => setMobileOpen(!mobileOpen)}
