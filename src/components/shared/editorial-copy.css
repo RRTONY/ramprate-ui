@@ -1,0 +1,21 @@
+@layer base {
+  [data-rr-editorial] :where(h1, h2, h3, h4) {
+    text-wrap: balance;
+    overflow-wrap: anywhere;
+  }
+
+  [data-rr-editorial] :where(p, blockquote, figcaption, dd) {
+    text-wrap: pretty;
+    overflow-wrap: anywhere;
+  }
+
+  [data-rr-editorial] :where(ul, ol) > li {
+    text-wrap: pretty;
+  }
+
+  @media (max-width: 375px) {
+    [data-rr-editorial="practices"] .practice-editorial-title {
+      font-size: clamp(1.9rem, 8vw, 2.25rem);
+    }
+  }
+}
