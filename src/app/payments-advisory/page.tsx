@@ -87,18 +87,18 @@ export default function PaymentsAdvisoryPage() {
             RampRate A-Team · <RampRateCertificationLink /> · $10B+ Transacted
           </span>
           <h1
-            className="text-4xl sm:text-5xl lg:text-6xl font-bold text-white mb-6 leading-tight"
+            className="text-balance text-4xl sm:text-5xl lg:text-6xl font-bold text-white mb-6 leading-tight"
             style={{ fontFamily: "var(--font-display)" }}
           >
-            What are you really paying to get paid?
+            What are you really paying to get&nbsp;paid?
           </h1>
           <p
-            className="text-white/70 text-lg leading-relaxed mb-4 max-w-2xl"
+            className="text-pretty text-white/70 text-lg leading-relaxed mb-4 max-w-2xl"
             style={{ fontFamily: "var(--font-body)" }}
           >
             Tell us about your business. We write your payment processing RFP,
             compare proposals from vetted processors and negotiate on your
-            behalf. You choose the processor.
+            behalf. You choose the&nbsp;processor.
           </p>
           <p
             className="text-sm mb-10 max-w-2xl"
