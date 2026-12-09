@@ -109,8 +109,8 @@ export default function PracticesPage() {
       <section className="pt-28 pb-10 sm:pt-36 sm:pb-14">
         <div className="mx-auto max-w-5xl px-5 sm:px-8">
           <p className={eyebrow}>Our practices</p>
-          <h1 className="font-display mt-4 max-w-3xl text-balance text-[clamp(2.45rem,7vw,4.75rem)] font-bold leading-[1.05]">
-            Six practices. One phone&nbsp;number.
+          <h1 className="font-display mt-4 max-w-3xl text-balance text-[clamp(2.05rem,7vw,4.75rem)] font-bold leading-[1.05]">
+            Six practices. One&nbsp;phone&nbsp;number.
           </h1>
           <p className="font-body mt-5 max-w-2xl text-pretty text-lg leading-relaxed text-ed-muted sm:text-xl">
             {keepEnding(
