@@ -158,9 +158,9 @@ export function Card({
           <p className="font-body text-[10px] font-semibold tracking-[0.18em] uppercase text-[oklch(0.55_0.08_70)]">
             Step {stepNumber} of {totalSteps}
           </p>
-          <h3 className="font-display text-base font-bold text-[oklch(0.2_0.02_50)]">
+          <h2 className="font-display text-base font-bold text-[oklch(0.2_0.02_50)]">
             {title}
-          </h3>
+          </h2>
         </div>
       </div>
       <div className="p-4 sm:p-7">{children}</div>
