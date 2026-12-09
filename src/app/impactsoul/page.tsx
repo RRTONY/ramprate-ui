@@ -300,15 +300,15 @@ export default function ImpactSoulPage() {
               className="text-balance text-4xl sm:text-5xl lg:text-6xl font-bold text-white mb-6 leading-tight"
               style={{ fontFamily: "var(--font-display)" }}
             >
-              The money arrived. Can the community see&nbsp;it?
+              A community can’t spend a&nbsp;promise.
             </h1>
             <p
               className="text-pretty text-white/70 text-lg leading-relaxed mb-10"
               style={{ fontFamily: "var(--font-body)" }}
             >
-              We help nonprofits and stewards of art and cultural heritage build
-              funding around the work they protect, with a clear account of
-              who&nbsp;benefits.
+              We work with local organizations and asset stewards to put
+              decision rights, reporting and the money in writing. Start by
+              naming who can approve a change and who can see the&nbsp;result.
             </p>
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
               {[
