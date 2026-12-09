@@ -8,6 +8,7 @@ only points here. The live MCP server (`/api/mcp`) serves this exact file throug
 **If you are an AI reading this: these rules override your defaults. Follow all of them, every time.**
 
 **Start every request with these two guides:**
+
 - [`docs/ai/TASK_GUIDE.md`](docs/ai/TASK_GUIDE.md): what kind of request this is, where the change
   really lives (most page text is in code, not Sanity), what can't be done, and what needs a yes.
 - [`docs/ai/PROJECT_STRUCTURE.md`](docs/ai/PROJECT_STRUCTURE.md): where every page, form, API route
@@ -58,7 +59,7 @@ Read the note for the area you're touching before changing it.
 - **A traffic dip is not an error.** Automated report/alert emails (`src/lib/reports/`) word lower
   or zero visits calmly, in neutral colors ("Lower traffic", never "CRITICAL"/"urgent"). Only a page
   or file that fails to load is shown as a red "Broken" alert (team request, 2026-10-13).
-- **B Corp wording is "B Lab certified"**, not "Certified B Corporation" (team review, 2026-11-17).
+- **Use official external names and marks.** Verify organizations, credentials and certifications against issuer sources. Use approved logos and artwork only where permitted; follow issuer link and display requirements, and do not imply separate certification or endorsement. For RampRate, use **Certified B Corporation** or **Certified B Corp**. Refer to **B Lab** as the organization and **B Corp Certification** as the program. RampRate was founded in 2000 and its B Corp Directory profile lists December 2022 as the certification date. Use the [official RampRate profile](https://www.bcorporation.net/en-us/find-a-b-corp/company/ramp-rate-a-team-inc/) and [B Lab brand guidelines](https://usca.bcorporation.net/brand-guidelines-for-b-corps/) as sources.
   Older pages still use the old wording; fix them when you touch them.
 - **Minor copy edits on live pages go straight to production** once done (per Alex Veytsel). New
   pages, structural changes, or anything with compliance or legal questions wait for confirmation.
@@ -70,6 +71,7 @@ Read the note for the area you're touching before changing it.
 Follow the patterns already in the codebase before inventing new ones. Specific rules:
 
 **Components and pages**
+
 - Server components by default. `'use client'` only when the component needs browser APIs or React
   state/effects.
 - Practice pages follow the section structure in **Page Patterns** below (hero, who/what, services
@@ -80,6 +82,7 @@ Follow the patterns already in the codebase before inventing new ones. Specific 
 - SVG icons inline, no icon library imports on the marketing site.
 
 **Styling**
+
 - Tailwind utility classes, not inline `style={{...}}`. Tokens: `bg-gold`, `text-ink`, `font-display`,
   etc. (full list under **Coding Rules** below). Truly per-render values (e.g. an animation delay
   computed in a loop) may stay inline.
@@ -88,6 +91,7 @@ Follow the patterns already in the codebase before inventing new ones. Specific 
   inside `@layer base { }`. Unlayered rules silently beat every Tailwind utility.
 
 **Routing (Next.js 16 in this repo behaves differently, see the banner at the end)**
+
 - Don't add a `loading.tsx` to a folder that has a dynamic `[slug]` route below it. It breaks real
   404/redirect status codes for every nested route. Use a local `<Suspense>` inside that page instead.
 - Never call `headers()` or `cookies()` in a shared metadata/layout helper. It makes the whole site dynamic.
@@ -96,6 +100,7 @@ Follow the patterns already in the codebase before inventing new ones. Specific 
   rules below if it's a practice page. Never add private or gated pages to `SITE_PAGES`.
 
 **Data, APIs and secrets**
+
 - API keys only on the server (`src/app/api/...` route), never in client code or a browser `fetch`
   to a third-party API.
 - Never write secrets, tokens or passwords into code, docs, commit messages or this file. Reference
@@ -110,6 +115,7 @@ Follow the patterns already in the codebase before inventing new ones. Specific 
   deployed service that must be kept in sync by hand.
 
 **Forms**
+
 - **Netlify Forms posts go through `submitNetlifyForm()` (`src/lib/netlify-form.ts`), which posts to `/netlify-forms.html`.** A post to `/` reaches Next.js, comes back 200 with the homepage, and nothing is stored: every contact, newsletter and attorney RFI entry was lost this way until 2026-12-03 (0 submissions since April). Every new form must be declared in `public/netlify-forms.html`, and must show an error when the post fails, never "thank you".
 - Form fields are driven by a field-schema file (e.g. `src/lib/supplier-intake-fields.ts`) plus shared
   renderers in `src/components/supplier/formShared.tsx`. Add fields there, not by hand in the JSX.
@@ -117,6 +123,7 @@ Follow the patterns already in the codebase before inventing new ones. Specific 
   Test the empty case explicitly.
 
 **Claude API usage (cost control)**
+
 - Default model is the cheapest one that does the job (Haiku). Stronger models only with a code
   comment saying why.
 - Never call the AI on a timer or polling loop; only on a user action or webhook.
@@ -124,13 +131,15 @@ Follow the patterns already in the codebase before inventing new ones. Specific 
 - Long repeated system prompts use prompt caching (`cache_control: { type: "ephemeral" }`).
 
 **Dependencies**
+
 - No new npm dependency without asking first. `package-lock.json` is committed (since 2026-10-23) and both
   Netlify and the GitHub checks install from it with npm, so builds are repeatable. Use npm, not
   yarn, and commit the lockfile change with any package change. No `framer-motion` on the marketing site (it is fine
   inside `/flow`).
 
 **General**
-- No comments unless the *why* is non-obvious. Match the surrounding code's naming and style.
+
+- No comments unless the _why_ is non-obvious. Match the surrounding code's naming and style.
 - Prefer editing existing files over creating new ones. Remove dead code and unused imports you created.
 - Cover loading, empty, error and success states for anything dynamic.
 
@@ -141,17 +150,17 @@ Follow the patterns already in the codebase before inventing new ones. Specific 
 Run through this on your own change before calling it done, and when asked to review someone else's.
 Report each failed item in the Status Report.
 
-| Area | Check |
-| --- | --- |
-| Correctness | Does it actually do what was asked? Edge cases: empty input, missing data, errors, slow network. |
-| House rules | Tailwind tokens not inline style, oklch not hex, `next/image`, server component unless needed, no new deps. |
-| Responsive | Works at phone width (375px) and desktop: no horizontal scroll, no cropped text, tap targets big enough. |
-| Accessibility | Real headings in order, alt text, labels on inputs, keyboard/focus works, enough contrast, not color alone. |
-| SEO (public pages) | Unique title and description, canonical, OG/Twitter tags, one H1, `noindex` if private. |
-| Security | No secrets in code, user input validated on the server, no API keys in the browser. |
-| Performance | No layout shift, no big new client JS, images sized, nothing unused shipped. |
-| Status codes | 404s return 404, redirects return 301/308 (see the `loading.tsx` rule). |
-| Clean-up | No debug logs, no dead code, no leftover test routes or files. |
+| Area               | Check                                                                                                       |
+| ------------------ | ----------------------------------------------------------------------------------------------------------- |
+| Correctness        | Does it actually do what was asked? Edge cases: empty input, missing data, errors, slow network.            |
+| House rules        | Tailwind tokens not inline style, oklch not hex, `next/image`, server component unless needed, no new deps. |
+| Responsive         | Works at phone width (375px) and desktop: no horizontal scroll, no cropped text, tap targets big enough.    |
+| Accessibility      | Real headings in order, alt text, labels on inputs, keyboard/focus works, enough contrast, not color alone. |
+| SEO (public pages) | Unique title and description, canonical, OG/Twitter tags, one H1, `noindex` if private.                     |
+| Security           | No secrets in code, user input validated on the server, no API keys in the browser.                         |
+| Performance        | No layout shift, no big new client JS, images sized, nothing unused shipped.                                |
+| Status codes       | 404s return 404, redirects return 301/308 (see the `loading.tsx` rule).                                     |
+| Clean-up           | No debug logs, no dead code, no leftover test routes or files.                                              |
 
 Severity words to use: **Must fix** (bug, broken rule, security), **Should fix** (quality),
 **Nice to have** (polish).
@@ -163,6 +172,7 @@ Severity words to use: **Must fix** (bug, broken rule, security), **Should fix**
 A change isn't done until it has been checked with real tools, not just read over.
 
 **Local (Claude Code, Cursor, Codex, etc.)**
+
 1. Type check: `npx tsc --noEmit`
 2. Lint the changed files: `npx eslint <files>` (the repo has old lint debt, so judge only your own files)
 3. Unit tests: `npm test` (Vitest, files in `tests/**/*.test.ts`)
@@ -171,11 +181,13 @@ A change isn't done until it has been checked with real tools, not just read ove
 5. Look at the real page in a browser or with `curl` for anything visual or status-code related
 
 **Through the MCP server (Claude Desktop, Claude.ai, ChatGPT)**
+
 1. `check_code_quality` on every changed file
 2. `check_pr_status` until the build check passes, then open the preview link
 3. `seo_check_page` / `lighthouse_check_page` on the preview for page changes
 
 **When to write a test**
+
 - New logic with inputs and outputs (a helper, a validator, scoring, parsing, a guardrail): add a
   Vitest test in `tests/`, including the empty, invalid and edge cases.
 - Bug fix: add a test that fails without the fix where practical.
@@ -412,7 +424,7 @@ shared component causing it, not just the reported instance. A violation on `/` 
 
 Two specific Next.js App Router pitfalls to check for, since they're easy to introduce silently:
 
-- **A shared metadata/layout helper calling `headers()` or `cookies()` forces the *entire site*
+- **A shared metadata/layout helper calling `headers()` or `cookies()` forces the _entire site_
   dynamic**, even pages with zero personalization — killing static rendering, CDN caching, and
   bfcache. First-pass check: run `next build` and look at the route table — if most/all routes
   show `ƒ (Dynamic)` instead of `○ (Static)`, look for a Dynamic API call in whatever
@@ -445,7 +457,7 @@ was saved).
   rules, a warm (`#f5f0e8`) callout style, and a footer carrying the natural-color logo. Colors are
   fixed to the site's own palette — never substitute purple, blue, or any other color here.
 - **Page-size/margin rules are load-bearing, don't simplify them away**: `@page { size: A4; margin:
-  20mm 18mm; }` reserves real margin on every page; `@page :first { margin: 0; }` only exists so the
+20mm 18mm; }` reserves real margin on every page; `@page :first { margin: 0; }` only exists so the
   cover can bleed full-page. A `.content` div's own padding is NOT a substitute for the `@page`
   margin — padding only renders at the very top/bottom of a flowed element, not at each page break,
   which is exactly the bug a past version of this template shipped with (every page except the
@@ -458,8 +470,8 @@ was saved).
   every page). Requires Chrome installed locally; only works from a session with real filesystem +
   browser access (this is not wired into the live `/api/mcp` server — see below).
 - **Always verify a new/changed report with real tooling before calling it done**: `pdfinfo
-  output.pdf` (must read `Page size: ... A4`) and `pdftoppm -png -r 100 -f 2 -l 2 output.pdf page`
-  to visually check a *middle* page (not just the first/last, which is what the old margin bug
+output.pdf` (must read `Page size: ... A4`) and `pdftoppm -png -r 100 -f 2 -l 2 output.pdf page`
+  to visually check a _middle_ page (not just the first/last, which is what the old margin bug
   would hide) for actual top/bottom margin and no overlapping content.
 - **Also available as a live MCP tool: `create_report`** (`src/lib/admin/report-pdf.tsx`, built on
   `@react-pdf/renderer`, so it runs inside Netlify's serverless functions where local Chrome can't).
@@ -479,25 +491,25 @@ was saved).
 
 ## Registered Pages / Routes
 
-| Route               | Purpose                                |
-| ------------------- | -------------------------------------- |
-| `/`                 | Home                                   |
-| `/about`            | About                                  |
-| `/sourcing`         | Practice: Enterprise IT Sourcing       |
-| `/growth`           | Practice: Syzygy (Founders)            |
-| `/web3`             | Practice: Stratum (Web3)               |
-| `/impactsoul`       | Practice: ImpactSoul (NGOs)            |
-| `/torque`           | Practice: Torque (Litigation Counsel Sourcing, Executive) |
-| `/process`          | How We Work                            |
-| `/proof`            | Case Studies                           |
-| `/blog`             | Blog                                   |
-| `/thinking`         | Thinking                               |
-| `/contact`          | Engage / Contact                       |
-| `/careers`          | Careers                                |
-| `/expertise`        | Expertise                              |
-| `/artifacts`        | Sales-published HTML artifacts (listing) — see Artifact Publishing System below |
-| `/artifacts/[slug]` | Individual published artifact, sandboxed iframe                          |
-| `/artifacts/admin`  | Password-gated Artifact Manager (internal, noindex)                      |
+| Route                     | Purpose                                                                                      |
+| ------------------------- | -------------------------------------------------------------------------------------------- |
+| `/`                       | Home                                                                                         |
+| `/about`                  | About                                                                                        |
+| `/sourcing`               | Practice: Enterprise IT Sourcing                                                             |
+| `/growth`                 | Practice: Syzygy (Founders)                                                                  |
+| `/web3`                   | Practice: Stratum (Web3)                                                                     |
+| `/impactsoul`             | Practice: ImpactSoul (NGOs)                                                                  |
+| `/torque`                 | Practice: Torque (Litigation Counsel Sourcing, Executive)                                    |
+| `/process`                | How We Work                                                                                  |
+| `/proof`                  | Case Studies                                                                                 |
+| `/blog`                   | Blog                                                                                         |
+| `/thinking`               | Thinking                                                                                     |
+| `/contact`                | Engage / Contact                                                                             |
+| `/careers`                | Careers                                                                                      |
+| `/expertise`              | Expertise                                                                                    |
+| `/artifacts`              | Sales-published HTML artifacts (listing) — see Artifact Publishing System below              |
+| `/artifacts/[slug]`       | Individual published artifact, sandboxed iframe                                              |
+| `/artifacts/admin`        | Password-gated Artifact Manager (internal, noindex)                                          |
 | `/roles`, `/roles/[slug]` | Open Roles (noindex preview until Sam and Tony approve), see `docs/ai/project_open_roles.md` |
 
 ---
@@ -517,6 +529,7 @@ in-house chat UI or admin page; the connecting app's own agent loop drives the t
 > anything here looks unfamiliar from an older session.
 
 **How it works:**
+
 - Code edits go through GitHub's REST API (`src/lib/admin/github-client.ts`, plain `fetch`, no
   `@octokit/rest`) to a per-session branch (`admin/vibe-<date>-<random>`), never committed straight
   to the default branch.
@@ -538,16 +551,16 @@ in-house chat UI or admin page; the connecting app's own agent loop drives the t
 **Required env vars — must be set in Netlify's dashboard (Site settings → Environment variables),
 not just locally, or `/api/mcp` will 500 in production:**
 
-| Var | Purpose |
-| --- | --- |
-| `GITHUB_TOKEN` | Fine-grained PAT scoped to only this repo, Contents + Pull requests = Read and write. Not the token in the git remote URL. |
-| `SANITY_API_TOKEN` | Must be an **Editor**-role token (write access) — the existing value may be read-only |
-| `MCP_ADMIN_USERS` | **Team-member access list** for `/api/mcp` (JSON array, one entry per person): `[{"name":"Jane Doe","email":"jane@ramprate.com","token":"<openssl rand -hex 32>","role":"write"}]`. Roles: `read` (look only), `edit` (prepare pending changes, no publish/email/delete), `write` (everything; `admin` = `write`). Only people on this list can use the server (the old shared `MCP_ADMIN_TOKEN` was removed 2026-09-26 and is never accepted). Remove a person = delete their entry and redeploy. Code: `src/lib/admin/mcp-auth.ts`. |
-| `MCP_PUBLIC_ORIGIN` | Optional, `https://ramprate.com`. The public address the MCP sign-in metadata advertises. Without it the server works it out from the request, falling back to Netlify's `URL`. It must never be the internal `master--ramprate.netlify.app` address, or ChatGPT/Claude refuse to connect (they require the metadata's resource to match the URL they were given; this exact bug shipped once, fixed 2026-09-26 in `publicOrigin()`). |
-| `MCP_LOGIN_PASSWORD` | Password for the MCP sign-in page (`/oauth/authorize`), used together with a team email from `MCP_ADMIN_USERS`. One password for the whole team, by the owner's choice (2026-09-26). **Changing it signs everyone out** (all sign-in tokens are keyed to it). Never write the value into code or docs. |
-| `GOOGLE_API_KEY` | Used by `lighthouse_check_page` (`src/lib/admin/lighthouse-check.ts`) for Google's PageSpeed Insights API. Required, not optional — the anonymous quota for this API is 0, confirmed via a real 429 response, not just "low." Restrict this key to the PageSpeed Insights API only in Google Cloud Console (Credentials → the key → API restrictions) — don't widen it "just in case" for other Google APIs without deciding that deliberately. |
-| `NETLIFY_AUTH_TOKEN` | Personal Netlify token, used read-only by `check_deploy` (`src/lib/admin/netlify-client.ts`). It can reach every site on the account, so the code only ever reads the RampRate site. Without it, `check_deploy` says it isn't set up; everything else works. |
-| `CLICKUP_API_TOKEN` | Personal ClickUp API token, used by `create_clickup_task`/`update_clickup_task`/`delete_clickup_task` (`src/lib/admin/clickup-client.ts`). A personal token authenticates as whoever generated it — currently Darryl Dsouza — not a app-level integration; ClickUp task writes show up as created/edited by that person. |
+| Var                  | Purpose                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               |
+| -------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `GITHUB_TOKEN`       | Fine-grained PAT scoped to only this repo, Contents + Pull requests = Read and write. Not the token in the git remote URL.                                                                                                                                                                                                                                                                                                                                                                                                            |
+| `SANITY_API_TOKEN`   | Must be an **Editor**-role token (write access) — the existing value may be read-only                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
+| `MCP_ADMIN_USERS`    | **Team-member access list** for `/api/mcp` (JSON array, one entry per person): `[{"name":"Jane Doe","email":"jane@ramprate.com","token":"<openssl rand -hex 32>","role":"write"}]`. Roles: `read` (look only), `edit` (prepare pending changes, no publish/email/delete), `write` (everything; `admin` = `write`). Only people on this list can use the server (the old shared `MCP_ADMIN_TOKEN` was removed 2026-09-26 and is never accepted). Remove a person = delete their entry and redeploy. Code: `src/lib/admin/mcp-auth.ts`. |
+| `MCP_PUBLIC_ORIGIN`  | Optional, `https://ramprate.com`. The public address the MCP sign-in metadata advertises. Without it the server works it out from the request, falling back to Netlify's `URL`. It must never be the internal `master--ramprate.netlify.app` address, or ChatGPT/Claude refuse to connect (they require the metadata's resource to match the URL they were given; this exact bug shipped once, fixed 2026-09-26 in `publicOrigin()`).                                                                                                 |
+| `MCP_LOGIN_PASSWORD` | Password for the MCP sign-in page (`/oauth/authorize`), used together with a team email from `MCP_ADMIN_USERS`. One password for the whole team, by the owner's choice (2026-09-26). **Changing it signs everyone out** (all sign-in tokens are keyed to it). Never write the value into code or docs.                                                                                                                                                                                                                                |
+| `GOOGLE_API_KEY`     | Used by `lighthouse_check_page` (`src/lib/admin/lighthouse-check.ts`) for Google's PageSpeed Insights API. Required, not optional — the anonymous quota for this API is 0, confirmed via a real 429 response, not just "low." Restrict this key to the PageSpeed Insights API only in Google Cloud Console (Credentials → the key → API restrictions) — don't widen it "just in case" for other Google APIs without deciding that deliberately.                                                                                       |
+| `NETLIFY_AUTH_TOKEN` | Personal Netlify token, used read-only by `check_deploy` (`src/lib/admin/netlify-client.ts`). It can reach every site on the account, so the code only ever reads the RampRate site. Without it, `check_deploy` says it isn't set up; everything else works.                                                                                                                                                                                                                                                                          |
+| `CLICKUP_API_TOKEN`  | Personal ClickUp API token, used by `create_clickup_task`/`update_clickup_task`/`delete_clickup_task` (`src/lib/admin/clickup-client.ts`). A personal token authenticates as whoever generated it — currently Darryl Dsouza — not a app-level integration; ClickUp task writes show up as created/edited by that person.                                                                                                                                                                                                              |
 
 **This repo's default branch is `master`, not `main`** — anything touching the GitHub API must
 resolve `default_branch` dynamically rather than assuming `main`.
@@ -653,7 +666,7 @@ infrastructure to maintain.
   (drafts thrown away). Any `admin/vibe-*` branch with no open PR and no waiting change is deleted.
   Runs only on that person-triggered call, never on a timer, and never blocks the review if
   GitHub fails.
-- **Images and files the person attaches (added 2026-10-08):** the AI only *sees* an attached
+- **Images and files the person attaches (added 2026-10-08):** the AI only _sees_ an attached
   picture, it never holds the file's bytes, so it must never try to write one out as base64 (that
   failed live in ChatGPT with "content is not valid Base64"). `github_write_binary_file` takes the
   file one of three ways: `file` (ChatGPT fills it in itself, declared via
@@ -756,7 +769,7 @@ infrastructure to maintain.
   change records only (one Sanity query, no GitHub calls), never fails the answer it's attached
   to, and read-only tools don't get it. The card shows the same list on every view, each row with
   **Preview | Publish | Discard | Continue in chat / Open conversation**. Row Publish and Discard
-  open *that* change's review with the confirm step showing (its own review token, its own "What
+  open _that_ change's review with the confirm step showing (its own review token, its own "What
   will go live"), so publishing one never publishes another. **There is no automatic link to the
   original chat:** neither ChatGPT nor Claude tells an MCP server or card which conversation a
   call came from (ChatGPT's `openai/session` is an anonymized id, not a chat URL; checked
@@ -768,14 +781,14 @@ infrastructure to maintain.
   the card's script is valid JavaScript: an unescaped `'` inside the template once broke it).
 - **Review card (rebuilt 2026-10-06, URI then `pending-changes-v4.html`, since ChatGPT caches a
   card's HTML by URI):** views: `confirm` (start_change), `detail` (one change: status + next step
-  + buttons, "What will go live" always ending with what is NOT included, checks, before/after),
-  `list` (several waiting changes, each with its own **Review** button, so an old waiting change
-  never stands in the way of a new one), `devices` (before/after screenshots with Retry), and
-  `history` (`list_change_history`: date, who, what, status, with **Restore previous** on published
-  changes, which calls `undo_change` and opens the new Undo change's review). The team asked for
-  three actions, so this deliberately goes past OpenAI's "max two actions" guideline. No red:
-  failures use the brand purple `#4A1D5E` (a lighter tint on dark backgrounds) plus words. The
-  older notes below describe the first version.
+  - buttons, "What will go live" always ending with what is NOT included, checks, before/after),
+    `list` (several waiting changes, each with its own **Review** button, so an old waiting change
+    never stands in the way of a new one), `devices` (before/after screenshots with Retry), and
+    `history` (`list_change_history`: date, who, what, status, with **Restore previous** on published
+    changes, which calls `undo_change` and opens the new Undo change's review). The team asked for
+    three actions, so this deliberately goes past OpenAI's "max two actions" guideline. No red:
+    failures use the brand purple `#4A1D5E` (a lighter tint on dark backgrounds) plus words. The
+    older notes below describe the first version.
 - **Interactive widget (MCP Apps):** `list_pending_changes` declares `_meta.ui.resourceUri` pointing
   at a small HTML status card (`src/lib/admin/mcp-ui-widgets.ts`) — hosts that support the MCP Apps
   extension (Claude, ChatGPT; launched as an open standard 2026-01-26, see mcpui.dev) render it
@@ -879,16 +892,16 @@ build at the user's request, see git history).
 Detailed background notes, one file per feature or lesson, indexed in
 [`docs/ai/README.md`](docs/ai/README.md). Key ones:
 
-| Area | Note |
-| --- | --- |
-| Supplier Intake forms, scoring, emails | `docs/ai/project_supplier_intake.md`, `docs/ai/project_supplier_intake_eric_brooks_incident.md` |
-| Client / buyer intake | `docs/ai/project_client_intake.md` |
-| BioChain pages | `docs/ai/project_biochain_sourcing.md` |
-| MCP admin server | `docs/ai/project_admin_vibecoding.md`, `docs/ai/project_gsc_mcp_tools.md` |
-| SEO | `docs/ai/project_seo_metadata.md`, `docs/ai/project_seo_audit_2026-08.md`, `docs/ai/project_next16_loading_404_bug.md` |
-| Site search + AI chatbot | `docs/ai/project_site_search.md` |
-| PDF reports | `docs/ai/project_pdf_report_template.md` |
-| tonygreenberg.com | `docs/ai/project_tonygreenberg_migration.md`, `docs/ai/project_tonygreenberg_dns_incident.md` |
+| Area                                   | Note                                                                                                                   |
+| -------------------------------------- | ---------------------------------------------------------------------------------------------------------------------- |
+| Supplier Intake forms, scoring, emails | `docs/ai/project_supplier_intake.md`, `docs/ai/project_supplier_intake_eric_brooks_incident.md`                        |
+| Client / buyer intake                  | `docs/ai/project_client_intake.md`                                                                                     |
+| BioChain pages                         | `docs/ai/project_biochain_sourcing.md`                                                                                 |
+| MCP admin server                       | `docs/ai/project_admin_vibecoding.md`, `docs/ai/project_gsc_mcp_tools.md`                                              |
+| SEO                                    | `docs/ai/project_seo_metadata.md`, `docs/ai/project_seo_audit_2026-08.md`, `docs/ai/project_next16_loading_404_bug.md` |
+| Site search + AI chatbot               | `docs/ai/project_site_search.md`                                                                                       |
+| PDF reports                            | `docs/ai/project_pdf_report_template.md`                                                                               |
+| tonygreenberg.com                      | `docs/ai/project_tonygreenberg_migration.md`, `docs/ai/project_tonygreenberg_dns_incident.md`                          |
 
 When a note and the code disagree, trust the code and fix the note.
 
