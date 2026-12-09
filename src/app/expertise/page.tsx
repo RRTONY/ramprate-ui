@@ -126,14 +126,14 @@ export default function ExpertisePage() {
             </span>
           </div>
 
-          <h1 className="font-display text-4xl sm:text-5xl md:text-6xl font-bold leading-tight text-white max-w-4xl">
-            Find the people who know this problem.
+          <h1 className="text-balance font-display text-4xl sm:text-5xl md:text-6xl font-bold leading-tight text-white max-w-4xl">
+            Find the people who know this&nbsp;problem.
           </h1>
 
-          <p className="font-body mt-6 text-base sm:text-lg leading-relaxed max-w-2xl text-white/70">
+          <p className="text-pretty font-body mt-6 text-base sm:text-lg leading-relaxed max-w-2xl text-white/70">
             When there’s a lot riding on the decision, it helps to know who’s
             seen it before. See where our practices can help and how to tell if
-            the work made a difference.
+            the work made a&nbsp;difference.
           </p>
         </div>
       </section>
