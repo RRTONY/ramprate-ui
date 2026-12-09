@@ -60,7 +60,7 @@ export default function SupplierIntakePage() {
             Peptide Supply Partner Application
           </span>
           <h1 className="font-display text-4xl sm:text-5xl font-bold text-ink mb-6 leading-tight">
-            Supplier Intake Form
+            Apply to become a BioChain supplier.
           </h1>
           <p className="font-body text-ink-mid text-lg leading-relaxed mb-10 max-w-2xl">
             A quick, {STAGE1_TOTAL_FIELD_COUNT}-field first look - no uploads,
