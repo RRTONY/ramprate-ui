@@ -71,7 +71,7 @@ export default function SupplierIntakePage() {
       </section>
 
       {/* Tabbed form */}
-      <section className="section-warm py-16 sm:py-20">
+      <section className="section-light py-16 sm:py-20">
         <div className="max-w-4xl mx-auto px-5 sm:px-8">
           <SupplierIntakeStage1Form />
         </div>
