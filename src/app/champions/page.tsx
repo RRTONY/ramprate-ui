@@ -330,13 +330,13 @@ export default function ChampionsPage() {
             Champion Program
           </p>
           <h1
-            className="text-4xl sm:text-5xl md:text-6xl font-bold text-white leading-tight max-w-3xl"
+            className="text-balance text-4xl sm:text-5xl md:text-6xl font-bold text-white leading-tight max-w-3xl"
             style={{ fontFamily: "var(--font-display)" }}
           >
-            Make the introduction. Keep your day job.
+            Make the introduction. Keep your day&nbsp;job.
           </h1>
           <p
-            className="mt-6 text-lg sm:text-xl leading-relaxed max-w-2xl"
+            className="text-pretty mt-6 text-lg sm:text-xl leading-relaxed max-w-2xl"
             style={{
               color: "var(--champion-hero-text)",
               fontFamily: "var(--font-body)",
@@ -344,7 +344,7 @@ export default function ChampionsPage() {
           >
             Know a company we can help? Introduce us. We qualify the
             opportunity, run the engagement and pay eligible referral fees under
-            the program terms.
+            the program&nbsp;terms.
           </p>
 
           <div className="mt-9 flex flex-wrap gap-3.5">
