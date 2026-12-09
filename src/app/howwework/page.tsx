@@ -1,3 +1,4 @@
+import { linkRampRateCertification } from "@/components/shared/RampRateCertification";
 import type { Metadata } from "next";
 import Link from "next/link";
 import CtaSection from "@/components/sections/CtaSection";
@@ -87,10 +88,10 @@ export default function HowWeWorkPage() {
           <div className="flex flex-wrap gap-2 mb-12">
             {badges.map((badge) => (
               <span
-                key={badge}
+                key={linkRampRateCertification(badge)}
                 className="font-mono text-[11px] font-semibold uppercase tracking-[0.15em] px-3 py-1.5 rounded-full border border-gold/30 bg-gold/8 text-amber"
               >
-                {badge}
+                {linkRampRateCertification(badge)}
               </span>
             ))}
           </div>
