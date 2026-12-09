@@ -171,7 +171,7 @@ async function BlogContent({
           <p className="font-body text-base sm:text-lg leading-relaxed max-w-2xl text-white/50">
             {activeCategoryObj
               ? `${count} post${count !== 1 ? "s" : ""} in this category`
-              : "Practical insights on technology, sourcing, cloud, and emerging technology."}
+              : "Field notes from the buyer’s side of the table. Start with the decision you’re trying to make."}
           </p>
         </div>
       </section>
