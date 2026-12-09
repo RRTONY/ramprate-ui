@@ -96,8 +96,9 @@ export default function IntakeForm() {
         attorney or legal aid promptly. This form does not alert anyone.
       </p>
       <p>
-        Fields marked * are required. The form builds a summary in your browser.
-        Share it only through a channel your RampRate contact has confirmed.
+        Short answers welcome. Fields marked * need an answer. Your browser puts
+        the summary together. Share it only through a channel your RampRate
+        contact has confirmed.
       </p>
       <fieldset disabled={!ready} className="space-y-5">
         {fields.map(({ label, type, required }) => (
