@@ -66,12 +66,12 @@ export default async function TalkToUsPage({
           <span className="font-mono inline-block text-xs font-bold tracking-[0.2em] uppercase text-gold mb-5">
             RampRate &middot; Engagement Intake
           </span>
-          <h1 className="font-display text-4xl sm:text-5xl md:text-6xl font-semibold leading-tight text-white mb-5">
-            Tell us where the deal keeps getting stuck.
+          <h1 className="text-balance font-display text-4xl sm:text-5xl md:text-6xl font-semibold leading-tight text-white mb-5">
+            Tell us where the deal keeps getting&nbsp;stuck.
           </h1>
-          <p className="font-body text-base sm:text-lg text-white/60 mb-6">
+          <p className="text-pretty font-body text-base sm:text-lg text-white/60 mb-6">
             Tell us what you&rsquo;re working on and who needs to be at the
-            table. A real person reads your answers.
+            table. A real person reads your&nbsp;answers.
           </p>
           <p className="font-mono text-xs text-gold/80 mb-1.5">
             $1B+ in contracts sourced and negotiated &middot; 40+ founders taken
