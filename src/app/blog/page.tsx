@@ -165,10 +165,10 @@ async function BlogContent({
           <span className="font-body text-xs font-semibold tracking-[0.2em] uppercase mb-4 block text-gold">
             {activeCategoryObj ? "Category" : "Insights"}
           </span>
-          <h1 className="font-display font-bold text-white mb-4 leading-tight text-[clamp(2.5rem,5vw,4rem)]">
+          <h1 className="text-balance font-display font-bold text-white mb-4 leading-tight text-[clamp(2.5rem,5vw,4rem)]">
             {activeCategoryObj ? activeCategoryObj.title : "Blog"}
           </h1>
-          <p className="font-body text-base sm:text-lg leading-relaxed max-w-2xl text-white/50">
+          <p className="text-pretty font-body text-base sm:text-lg leading-relaxed max-w-2xl text-white/50">
             {activeCategoryObj
               ? `${count} post${count !== 1 ? "s" : ""} in this category`
               : "Field notes from the buyer’s side of the table. Start with the decision you’re trying to make."}
