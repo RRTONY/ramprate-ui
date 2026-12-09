@@ -88,7 +88,7 @@ export default function HowWeWorkPage() {
           <div className="flex flex-wrap gap-2 mb-12">
             {badges.map((badge) => (
               <span
-                key={linkRampRateCertification(badge)}
+                key={badge}
                 className="font-mono text-[11px] font-semibold uppercase tracking-[0.15em] px-3 py-1.5 rounded-full border border-gold/30 bg-gold/8 text-amber"
               >
                 {linkRampRateCertification(badge)}
