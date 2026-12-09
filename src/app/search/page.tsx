@@ -137,6 +137,12 @@ export default async function SearchPage({
             )}
           </h1>
 
+          {!q && (
+            <p className="text-sm text-white/70 mb-5 text-pretty">
+              Start with a problem, a practice or a name you remember.
+            </p>
+          )}
+
           {/* Cap search input width so it doesn't stretch across the full 7xl on desktop */}
           <div className="max-w-2xl">
             <SearchInput initialQuery={q} />
