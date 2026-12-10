@@ -55,3 +55,6 @@ yarn.lock
 
 # personal Claude Code settings (the shared agents in .claude/agents/ ARE committed)
 /.claude/settings.local.json
+
+# Netlify local build output and CLI state (never commit)
+.netlify/
