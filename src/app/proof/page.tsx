@@ -43,149 +43,86 @@ const STATS = [
   { value: "Since 2000", label: "Trusted through multiple market cycles" },
   { value: "$10B+", label: "Decisions transacted" },
   { value: "50+", label: "Countries reached" },
-  {
-    value: "115.6",
-    growth: "+37.1%",
-    label: "Verified B Impact Score growth since 2022",
-  },
 ];
 
-const CASES = [
+type CaseLinkTarget = { href: string; label: string; external?: boolean };
+
+// The three most consequential recent cases, each answering the same four
+// questions (Tony's /proof brief, 2026-12-03). Wording stays inside what is
+// already public; nothing here claims a result that has not happened.
+const LEAD_CASES = [
   {
     num: "01",
     image: "/proof/case-meridian.webp",
     alt: "Wild mountain streams pass through a hand-built lock into one calm channel.",
     title: "Meridian: stabilizing a digital-asset enterprise under pressure",
-    link: null as { href: string; label: string; external?: boolean } | null,
-    desc: "A fast-moving critical situation crossed governance, token economics, compliance, institutional relationships and stakeholder trust. RampRate assembled the decision structure, exposed the failure modes and mapped the people capable of changing the outcome.",
-    tags: ["Confidential", "TORQUE", "Governance"],
-    status:
-      "Delivered: a 20-person decision-maker map and governance findings. Resolution work remains active; no settlement is claimed.",
+    link: null as CaseLinkTarget | null,
+    stage: "Active engagement",
+    problem:
+      "A fast-moving critical situation crossed governance, token economics, compliance, institutional relationships and stakeholder trust.",
+    did: "Assembled the decision structure, exposed the failure modes and mapped the people capable of changing the outcome.",
+    result:
+      "Delivered a 20-person decision-maker map and governance findings. Resolution work remains active; no settlement is claimed.",
+    confidential:
+      "Meridian is named; the people involved, the findings and any terms are not.",
   },
   {
     num: "02",
     image: "/proof/case-torque.webp",
     alt: "Frayed ropes enter a rope-making machine and emerge as one load-bearing line.",
     title: "TORQUE: turning a legal crisis into recovery architecture",
-    link: { href: "/torque", label: "TORQUE" },
-    desc: "A high-value dispute required more than litigation. It required the right counsel, financial analysis, claims strategy, evidence discipline and aligned incentives. RampRate turned a fragmented problem into an accountable recovery program with senior coordination across every specialty.",
-    tags: ["Confidential", "Critical issue management", "Recovery"],
-    status:
-      "Signed engagement: specialists and recovery economics are aligned. Recovery is pending; no cash outcome is claimed.",
+    link: { href: "/torque", label: "TORQUE" } as CaseLinkTarget | null,
+    stage: "Signed engagement",
+    problem:
+      "A high-value dispute needed more than litigation: the right counsel, financial analysis, claims strategy, evidence discipline and aligned incentives.",
+    did: "Turned a fragmented problem into an accountable recovery program, with senior coordination across every specialty.",
+    result:
+      "Specialists and recovery economics are aligned. Recovery is pending; no cash outcome is claimed.",
+    confidential: "The parties, the dispute and the amounts.",
   },
   {
     num: "03",
     image: "/proof/case-biochain.webp",
     alt: "A botanical source moves through a visible chain of inspection into a protected shipment.",
     title: "BioChain: building trust into regenerative-health supply chains",
-    link: { href: "/biochain", label: "BioChain" },
-    desc: "Peptides, APIs and clinical products move through fragmented markets where price is visible but provenance often is not. RampRate adapted its intelligence engine to qualification, documentation, chain of custody, cross-border supply and commercial fit.",
-    tags: [
-      "Live public practice",
-      "Supplier intelligence",
-      "Regenerative health",
-    ],
-    status:
-      "Live pilot: supplier qualification framework, international relationships and reseller pathway. Commercial results will follow verified transactions.",
+    link: { href: "/biochain", label: "BioChain" } as CaseLinkTarget | null,
+    stage: "Live pilot",
+    problem:
+      "Peptides, APIs and clinical products move through fragmented markets where price is visible but provenance often is not.",
+    did: "Adapted RampRate's intelligence engine to qualification, documentation, chain of custody, cross-border supply and commercial fit.",
+    result:
+      "A supplier qualification framework, international relationships and a reseller pathway are in place. Commercial results will follow verified transactions.",
+    confidential: "Supplier and buyer names.",
   },
+];
+
+// Further recent work, shorter: each still names its real stage.
+const MORE_CASES = [
   {
-    num: "04",
-    image: "/proof/case-xprize.webp",
-    alt: "Water is carefully distributed across seeds, prototypes and living projects on a worktable.",
     title: "XPRIZE and DEVxDAO: convening a grant collaboration",
-    link: { href: "/blog/devxdao-xprize-grant", label: "XPRIZE" },
-    desc: "A January 2023 collaboration brought DEVxDAO, XPRIZE and partners together around decentralized community governance. RampRate's published role was convening and coordinating partners, impact strategy and ecosystem development.",
-    tags: [
-      "Public relationship",
-      "Grant architecture",
-      "Decentralized governance",
-    ],
-    status:
-      "Public announcement: a grant in excess of €3 million was announced. The linked article documents RampRate's role; it does not establish that those funds were disbursed.",
+    link: {
+      href: "/blog/devxdao-xprize-grant",
+      label: "XPRIZE",
+    } as CaseLinkTarget | null,
+    stage: "Public announcement",
+    desc: "A January 2023 collaboration around decentralized community governance. RampRate's published role was convening and coordinating partners, impact strategy and ecosystem development. A grant in excess of €3 million was announced; the linked article documents RampRate's role, not that the funds were disbursed.",
   },
   {
-    num: "05",
-    image: "/proof/case-infrastructure.webp",
-    alt: "Engineers integrate a mature bridge span into a larger working rail network.",
     title:
       "Confidential infrastructure company: entering the enterprise market",
-    link: null,
-    desc: "RampRate advised a distributed infrastructure platform on enterprise positioning and relationships. The company was later acquired; the buyer, terms and our advisory scope remain confidential.",
-    tags: ["Confidential", "Acquired", "Enterprise activation"],
-    status:
-      "Completed: long-term advisory and relationship work. Subsequent acquisition is a company milestone, not an outcome we attribute to RampRate.",
+    link: null as CaseLinkTarget | null,
+    stage: "Completed advisory",
+    desc: "Long-term advice to a distributed infrastructure platform on enterprise positioning and relationships. The company was later acquired; the buyer, terms and our advisory scope remain confidential, and the acquisition is not an outcome we attribute to RampRate.",
   },
   {
-    num: "06",
-    image: "/proof/case-impactsoul.webp",
-    alt: "A circular watershed nourishes wetlands, orchards, workshops and homes before returning to the river.",
     title: "ImpactSoul: building a regenerative platform",
     link: {
       href: "https://impactsoul.is/",
       label: "ImpactSoul",
       external: true,
-    },
-    desc: "A public platform for asset design, community economics and regenerative capital. RampRate's relationship network helps connect prospective partners; individual project outcomes will be reported when verified.",
-    tags: [
-      "Live public platform",
-      "Regenerative capital",
-      "Asset-backed impact",
-    ],
-    status:
-      "Platform milestone: public site launched and partners assembled. This is a venture build, not a completed client outcome.",
-  },
-];
-
-const WORK_NOTES = [
-  {
-    title: "Advisory boards & partners",
-    desc: (
-      <>
-        Define missing expertise and decision rights, prepare advisors for the
-        opportunity, and follow through on roles and terms. For NOIA, RampRate
-        publicly reports four years of advisory and substantial board and
-        investor recruitment.{" "}
-        <Link href="/" className="underline underline-offset-2">
-          See the historical example
-        </Link>
-        .
-      </>
-    ),
-  },
-  {
-    title: "Disputes & governance",
-    desc: (
-      <>
-        In{" "}
-        <Link
-          href="/torque"
-          className="text-[oklch(0.43_0.14_298)] hover:text-[oklch(0.53_0.14_298)] underline underline-offset-2"
-        >
-          TORQUE
-        </Link>{" "}
-        work, map the parties and their incentives, assemble counsel and
-        specialists, organize evidence, and design a route to negotiation or
-        recovery. We do not present a pending resolution as a completed win.
-      </>
-    ),
-  },
-  {
-    title: "Go-to-market plans",
-    desc: (
-      <>
-        Test the proposition against customer and partner needs, prioritize
-        verticals and geographies, build a practical rollout plan, and stay
-        involved when the first conversation becomes a negotiation.{" "}
-        <Link
-          href="/biochain"
-          className="text-[oklch(0.43_0.14_298)] hover:text-[oklch(0.53_0.14_298)] underline underline-offset-2"
-        >
-          BioChain
-        </Link>{" "}
-        applies that discipline to qualified health supply and cross-border
-        commercial pathways.
-      </>
-    ),
+    } as CaseLinkTarget | null,
+    stage: "Platform build",
+    desc: "A public platform for asset design, community economics and regenerative capital. The site is live and partners are assembled. This is a venture build, not a completed client outcome; project outcomes will be reported when verified.",
   },
 ];
 
@@ -205,6 +142,11 @@ const LEGACY_RESULTS = [
   {
     value: "40% saved under urgency",
     desc: "Emergency supplier decision compressed by months while confidentiality and executive confidence held.",
+  },
+  {
+    value: "4 years with NOIA",
+    desc: "Advisory plus board and investor recruitment, as RampRate publicly reports.",
+    link: { href: "/", label: "See the example" },
   },
 ];
 
@@ -312,7 +254,7 @@ function CaseLink({
   link,
   children,
 }: {
-  link: { href: string; label: string; external?: boolean } | null;
+  link: CaseLinkTarget | null;
   children: string;
 }) {
   if (!link) return <>{children}</>;
@@ -362,6 +304,8 @@ export default function ProofPage() {
             alt="A glowing bridge spans a misty canyon between waterfalls and snow-capped mountains at dusk, reached by a winding lit path."
             fill
             priority
+            fetchPriority="high"
+            quality={45}
             sizes="100vw"
             className="object-cover object-right opacity-30"
           />
@@ -409,24 +353,18 @@ export default function ProofPage() {
         aria-label="RampRate at a glance"
         className="bg-[oklch(0.98_0.01_81)] border-b border-[oklch(0.88_0.01_117)]"
       >
-        <div className="max-w-[1180px] mx-auto grid grid-cols-2 sm:grid-cols-4">
+        <div className="max-w-[1180px] mx-auto grid grid-cols-3">
           {STATS.map((stat, i) => {
-            const rightAtMobile = i % 2 === 0; // not the last column of a 2-col row
-            const rightAtDesktop = i !== STATS.length - 1; // not the last of 4
+            const notLast = i !== STATS.length - 1;
             return (
               <div
                 key={stat.label}
-                className={`text-center px-3 py-6 border-b sm:border-b-0 border-[oklch(0.88_0.01_117)] ${
-                  rightAtMobile ? "border-r" : ""
-                } ${rightAtDesktop ? "sm:border-r" : ""}`}
+                className={`text-center px-2 sm:px-3 py-6 border-[oklch(0.88_0.01_117)] ${
+                  notLast ? "border-r" : ""
+                }`}
               >
-                <div className="text-xl sm:text-2xl font-bold text-[oklch(0.28_0.04_178)] font-display">
+                <div className="text-lg sm:text-2xl font-bold text-[oklch(0.28_0.04_178)] font-display">
                   {stat.value}
-                  {stat.growth && (
-                    <span className="ml-1.5 text-[oklch(0.43_0.14_298)] text-xs font-bold font-mono align-middle">
-                      {stat.growth}
-                    </span>
-                  )}
                 </div>
                 <div className="mt-2 text-xs text-[oklch(0.42_0.02_168)] font-body">
                   {stat.label}
@@ -453,85 +391,93 @@ export default function ProofPage() {
             <strong className="text-[oklch(0.24_0.02_172)]">
               Confidentiality protects our partners.
             </strong>{" "}
-            Each example names its actual stage: completed program, active
-            engagement, live pilot or platform build. A signed mandate is not a
-            recovered dollar.
+            Each example names its actual stage: completed advisory, active or
+            signed engagement, live pilot or platform build. A signed mandate is
+            not a recovered dollar.
           </p>
-          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-10">
-            {CASES.map((c, i) => (
+          <div className="grid lg:grid-cols-3 gap-x-8 gap-y-12">
+            {LEAD_CASES.map((c, i) => (
               <article
                 key={c.num}
-                className={
-                  i % 3 !== 0
+                className={`sm:grid sm:grid-cols-[38%_1fr] sm:gap-6 sm:items-start lg:block ${
+                  i !== 0
                     ? "lg:border-l lg:border-[oklch(0.88_0.01_117)] lg:pl-8"
                     : ""
-                }
+                }`}
               >
-                <div className="relative aspect-[16/10] mb-4 rounded-lg overflow-hidden bg-[oklch(0.28_0.04_178)]">
+                <div className="relative aspect-[16/10] mb-4 sm:mb-0 lg:mb-4 rounded-lg overflow-hidden bg-[oklch(0.28_0.04_178)]">
                   <Image
                     src={c.image}
                     alt={c.alt}
                     fill
-                    sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
+                    quality={60}
+                    sizes="(min-width: 1180px) 360px, (min-width: 1024px) 30vw, (min-width: 640px) 290px, 100vw"
                     className="object-cover"
                   />
                 </div>
-                <div className="flex gap-4">
-                  <span className="text-xs font-bold text-[oklch(0.43_0.14_298)] pt-1 shrink-0 font-mono">
-                    {c.num}
-                  </span>
-                  <div>
-                    <h3 className="text-xl sm:text-2xl font-bold leading-snug font-display text-[oklch(0.24_0.02_172)]">
-                      <CaseLink link={c.link}>{c.title}</CaseLink>
-                    </h3>
-                    <p className="mt-3 text-base leading-relaxed text-[oklch(0.42_0.02_168)] font-body">
-                      {c.desc}
-                    </p>
-                    <div className="flex flex-wrap gap-2 mt-4">
-                      {c.tags.map((tag) => (
-                        <span
-                          key={tag}
-                          className="px-2.5 py-1 bg-[oklch(0.94_0.02_303)] text-[oklch(0.43_0.14_298)] text-[11px] font-bold uppercase tracking-wide font-mono"
-                        >
-                          {tag}
-                        </span>
-                      ))}
-                    </div>
-                    <p className="mt-4 text-sm leading-relaxed font-semibold text-[oklch(0.24_0.02_172)] font-body">
-                      <span
-                        className="text-[oklch(0.69_0.15_160)] mr-2"
-                        aria-hidden="true"
-                      >
-                        ●
-                      </span>
-                      {c.status}
-                    </p>
+                <div>
+                  <div className="flex items-baseline gap-3">
+                    <span className="text-xs font-bold text-[oklch(0.43_0.14_298)] font-mono">
+                      {c.num}
+                    </span>
+                    <span className="px-2.5 py-1 bg-[oklch(0.94_0.02_303)] text-[oklch(0.43_0.14_298)] text-[11px] font-bold uppercase tracking-wide font-mono">
+                      {c.stage}
+                    </span>
                   </div>
+                  <h3 className="mt-3 text-xl sm:text-2xl font-bold leading-snug font-display text-[oklch(0.24_0.02_172)]">
+                    <CaseLink link={c.link}>{c.title}</CaseLink>
+                  </h3>
+                  <dl className="mt-4 space-y-3 text-[15px] leading-relaxed font-body">
+                    {(
+                      [
+                        ["The problem", c.problem],
+                        ["What RampRate did", c.did],
+                        ["Result to date", c.result],
+                        ["What stays confidential", c.confidential],
+                      ] as const
+                    ).map(([label, text]) => (
+                      <div key={label}>
+                        <dt className="text-xs font-bold uppercase tracking-wide text-[oklch(0.43_0.14_298)] font-mono">
+                          {label}
+                        </dt>
+                        <dd
+                          className={`mt-1 ${
+                            label === "Result to date"
+                              ? "font-semibold text-[oklch(0.24_0.02_172)]"
+                              : "text-[oklch(0.42_0.02_168)]"
+                          }`}
+                        >
+                          {text}
+                        </dd>
+                      </div>
+                    ))}
+                  </dl>
                 </div>
               </article>
             ))}
           </div>
 
-          {/* Work behind the headline */}
+          {/* Further recent work: shorter, same honesty about stage */}
           <div className="mt-14 pt-8 border-t-2 border-[oklch(0.28_0.04_178)]">
             <h3 className="text-2xl sm:text-3xl font-bold font-display text-[oklch(0.24_0.02_172)]">
-              What the work actually takes
+              More recent work
             </h3>
-            <p className="mt-3 max-w-2xl text-sm leading-relaxed text-[oklch(0.42_0.02_168)] font-body">
-              We diagnose the decision, bring the right expertise into the room,
-              and stay through the terms and follow-through.
-            </p>
             <div className="mt-6">
-              {WORK_NOTES.map((note) => (
+              {MORE_CASES.map((c) => (
                 <div
-                  key={note.title}
+                  key={c.title}
                   className="grid sm:grid-cols-[27%_1fr] gap-2 sm:gap-8 py-5 border-t border-[oklch(0.88_0.01_117)]"
                 >
-                  <h4 className="text-xs font-bold uppercase tracking-wide text-[oklch(0.43_0.14_298)] font-mono">
-                    {note.title}
-                  </h4>
-                  <p className="text-sm leading-relaxed text-[oklch(0.24_0.02_172)] font-body">
-                    {note.desc}
+                  <div>
+                    <h4 className="text-base font-bold leading-snug font-display text-[oklch(0.24_0.02_172)]">
+                      <CaseLink link={c.link}>{c.title}</CaseLink>
+                    </h4>
+                    <span className="mt-2 inline-block text-xs font-bold uppercase tracking-wide text-[oklch(0.43_0.14_298)] font-mono">
+                      {c.stage}
+                    </span>
+                  </div>
+                  <p className="text-sm leading-relaxed text-[oklch(0.42_0.02_168)] font-body">
+                    {c.desc}
                   </p>
                 </div>
               ))}
@@ -551,19 +497,31 @@ export default function ProofPage() {
             The recent work is credible because it sits on decades of measurable
             results inside complex enterprises.
           </p>
-          <div className="mt-8 grid sm:grid-cols-2 lg:grid-cols-4 border-t border-[oklch(0.88_0.01_117)]">
+          <div className="mt-8 grid sm:grid-cols-2 lg:grid-cols-5 border-t border-[oklch(0.88_0.01_117)]">
             {LEGACY_RESULTS.map((r, i) => (
               <div
                 key={r.value}
                 className={`pt-6 pb-2 border-[oklch(0.88_0.01_117)] ${
                   i % 2 !== 0 ? "sm:border-l sm:pl-6" : ""
-                } ${i !== 0 ? "lg:border-l lg:pl-6" : ""}`}
+                } ${i !== 0 ? "lg:border-l lg:pl-5" : ""}`}
               >
                 <div className="text-xl font-bold text-[oklch(0.24_0.02_172)] font-display">
                   {r.value}
                 </div>
                 <p className="mt-2 text-sm leading-relaxed text-[oklch(0.42_0.02_168)] font-body">
                   {r.desc}
+                  {r.link && (
+                    <>
+                      {" "}
+                      <Link
+                        href={r.link.href}
+                        className="text-[oklch(0.43_0.14_298)] hover:text-[oklch(0.53_0.14_298)] underline underline-offset-2"
+                      >
+                        {r.link.label}
+                      </Link>
+                      .
+                    </>
+                  )}
                 </p>
               </div>
             ))}
@@ -662,7 +620,7 @@ export default function ProofPage() {
                       {" · "}
                       <Link
                         href={v.link.href}
-                        className="text-[oklch(0.43_0.14_298)] hover:text-[oklch(0.53_0.14_298)] underline underline-offset-2"
+                        className="text-[oklch(0.43_0.14_298)] hover:text-[oklch(0.53_0.14_298)] underline underline-offset-2 inline-block py-2"
                       >
                         {v.link.label}
                       </Link>
