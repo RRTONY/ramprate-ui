@@ -70,16 +70,10 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     siteName: "RampRate",
-    title: "RampRate | Technology. Capital. Intelligence. Human Impact.",
-    description:
-      "RampRate: Certified B Corp advisory turning relationships into revenue via technology sourcing and product strategy — $10B+ managed since 2000.",
     images: ["/og.png"],
   },
   twitter: {
     card: "summary_large_image",
-    title: "RampRate | Technology. Capital. Intelligence. Human Impact.",
-    description:
-      "RampRate: Certified B Corp advisory turning relationships into revenue via technology sourcing and product strategy — $10B+ managed since 2000.",
     images: ["/og.png"],
   },
   robots: {
