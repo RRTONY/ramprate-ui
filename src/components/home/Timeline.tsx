@@ -1,3 +1,5 @@
+import { linkRampRateCertification } from "@/components/shared/RampRateCertification";
+
 type TimelineItem = { year: string; event: string };
 
 export default function Timeline({ timeline }: { timeline: TimelineItem[] }) {
@@ -25,7 +27,7 @@ export default function Timeline({ timeline }: { timeline: TimelineItem[] }) {
                   {item.year}
                 </span>
                 <p className="font-body mt-2 text-sm leading-relaxed text-ink-mid">
-                  {item.event}
+                  {linkRampRateCertification(item.event)}
                 </p>
               </div>
             ))}

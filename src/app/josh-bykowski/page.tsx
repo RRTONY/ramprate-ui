@@ -1,3 +1,4 @@
+import { RampRateCertificationLink } from "@/components/shared/RampRateCertification";
 import { isPortalUnlocked } from "@/lib/portal-auth";
 import PortalGate from "@/components/portal/PortalGate";
 
@@ -268,7 +269,8 @@ export default async function JoshBykowskiPage() {
             Tony Greenberg
           </div>
           <div className="text-xs font-bold uppercase tracking-widest mt-2 text-gray-600">
-            Founder &amp; CEO · RampRate · ImpactSoul B Corp · Santa Monica, CA
+            Founder &amp; CEO · RampRate (<RampRateCertificationLink />) ·
+            ImpactSoul · Santa Monica, CA
           </div>
         </div>
 

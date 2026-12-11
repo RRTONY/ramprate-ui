@@ -1,5 +1,7 @@
 "use client";
 
+import { linkRampRateCertification } from "@/components/shared/RampRateCertification";
+
 import { useState } from "react";
 import Link from "next/link";
 import { submitNetlifyForm } from "@/lib/netlify-form";
@@ -117,8 +119,8 @@ const valueProps = [
         <path d="M16 21V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v16" />
       </svg>
     ),
-    title: "B-Corp Values Alignment",
-    body: "RampRate is a certified B-Corp. We partner with attorneys who share a commitment to ethical, purpose-driven practice.",
+    title: "B Corp Values Alignment",
+    body: "RampRate is a Certified B Corp. We partner with attorneys who share a commitment to ethical, purpose-driven practice.",
   },
 ];
 
@@ -805,7 +807,7 @@ export default function AttorneyRFIPage() {
                             fontFamily: "var(--font-body)",
                           }}
                         >
-                          {vp.body}
+                          {linkRampRateCertification(vp.body)}
                         </div>
                       </div>
                     </div>

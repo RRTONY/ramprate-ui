@@ -1,3 +1,4 @@
+import { RampRateCertificationLink } from "@/components/shared/RampRateCertification";
 import type { Metadata, Viewport } from "next";
 import "./kumbaya.css";
 import { KumbayaStaticIntro } from "./KumbayaStaticIntro";
@@ -58,7 +59,8 @@ export default function KumbayaPage() {
         <KumbayaStaticIntro />
         <KumbayaForm />
         <div className="footer">
-          Kumbaya · The Shared Upside Protocol · RampRate × ImpactSoul · B Lab Certified
+          Kumbaya · The Shared Upside Protocol · RampRate (
+          <RampRateCertificationLink />) × ImpactSoul
         </div>
       </main>
     </div>

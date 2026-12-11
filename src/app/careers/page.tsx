@@ -1,3 +1,7 @@
+import {
+  RampRateCertificationLink,
+  linkRampRateCertification,
+} from "@/components/shared/RampRateCertification";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { getPageSeo, withSeoOverrides } from "@/lib/sanity/seo";
@@ -66,8 +70,8 @@ const whyCards = [
   {
     emoji: "🌐",
     title: "Real Global Impact",
-    body: "B Corp Certified from the start. We operate across 50+ countries with NGOs, enterprises, startups, and impact-driven founders reshaping the world.",
-    tag: "50+ COUNTRIES · B CORP",
+    body: "Certified B Corp since December 2022. We operate across 50+ countries with NGOs, enterprises, startups, and impact-driven founders reshaping the world.",
+    tag: "50+ COUNTRIES · CERTIFIED B CORP",
   },
   {
     emoji: "🔧",
@@ -118,7 +122,7 @@ const compareRows = [
   {
     dimension: "Impact & ethics",
     theRest: "Impact treated as an afterthought or a PR exercise.",
-    ramprate: "B Corp certified - impact is in our DNA",
+    ramprate: "Certified B Corp - impact is in our DNA",
   },
 ];
 
@@ -148,9 +152,11 @@ export default function CareersPage() {
               className={`${sectionLabel} inline-flex items-center gap-2 px-4 py-2 rounded-full border border-white/15 bg-white/4 text-white/60 whitespace-nowrap`}
             >
               <span className="w-1.5 h-1.5 shrink-0 rounded-full bg-(--gold)" />
-              <span className="sm:hidden">B Corp Certified · Careers</span>
+              <span className="sm:hidden">
+                <RampRateCertificationLink /> · Careers
+              </span>
               <span className="hidden sm:inline">
-                B Corp Certified &nbsp;·&nbsp; Careers at RampRate
+                <RampRateCertificationLink /> &nbsp;·&nbsp; Careers at RampRate
               </span>
             </p>
           </div>
@@ -189,11 +195,13 @@ export default function CareersPage() {
               "25 Years",
               "$10B+ in Decisions",
               "50+ Countries",
-              "B Corp Certified",
+              "Certified B Corp",
             ].map((stat, i, arr) => (
               <span key={stat} className="flex items-center gap-3 sm:gap-5">
                 <span className="w-1 h-1 shrink-0 rounded-full bg-(--gold) opacity-60" />
-                <span className={`${sectionLabel} text-white/30`}>{stat}</span>
+                <span className={`${sectionLabel} text-white/30`}>
+                  {linkRampRateCertification(stat)}
+                </span>
                 {i < arr.length - 1 && (
                   <span className="hidden sm:inline text-white/10 text-[10px] ml-2">
                     ·
@@ -275,10 +283,12 @@ export default function CareersPage() {
                   >
                     {card.title}
                   </h3>
-                  <p className={`${bodyText} text-white/50`}>{card.body}</p>
+                  <p className={`${bodyText} text-white/50`}>
+                    {linkRampRateCertification(card.body)}
+                  </p>
                 </div>
                 <p className="[font-family:var(--font-body)]! text-[10px] font-bold uppercase tracking-[0.14em] text-(--gold) mt-auto pt-3 border-t border-white/6">
-                  {card.tag}
+                  {linkRampRateCertification(card.tag)}
                 </p>
               </div>
             ))}
@@ -343,7 +353,8 @@ export default function CareersPage() {
                   A different operating model
                 </p>
                 <p className="text-xs text-(--text-mid) mt-1 leading-relaxed">
-                  25 years. B Corp. No layers. Outcomes only.
+                  25 years. <RampRateCertificationLink />. No layers. Outcomes
+                  only.
                 </p>
               </div>
               <ul className="px-7 py-6 space-y-5 flex-1">
@@ -359,7 +370,7 @@ export default function CareersPage() {
                         {row.dimension}
                       </p>
                       <p className="text-sm leading-relaxed font-semibold text-(--text-dark)">
-                        {row.ramprate}
+                        {linkRampRateCertification(row.ramprate)}
                       </p>
                     </div>
                   </li>

@@ -1,3 +1,4 @@
+import { RampRateCertificationLink } from "@/components/shared/RampRateCertification";
 import type { Metadata } from "next";
 import Link from "next/link";
 import JsonLd, { breadcrumbJsonLd } from "@/components/shared/JsonLd";
@@ -163,7 +164,7 @@ export default function TermsPage() {
               className="text-white/30 text-sm"
               style={{ fontFamily: "var(--font-body)" }}
             >
-              RampRate, Inc. · Los Angeles, CA · B Lab certified
+              RampRate, Inc. · Los Angeles, CA · <RampRateCertificationLink />
             </p>
             <Link
               href="/privacy"

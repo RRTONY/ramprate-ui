@@ -61,7 +61,7 @@ export const metadata: Metadata = {
     "enterprise IT sourcing",
     "data center procurement",
     "supplier negotiation",
-    "B Lab certified advisory",
+    "Certified B Corp advisory",
     "RampRate",
   ],
   icons: {

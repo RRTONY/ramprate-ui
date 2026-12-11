@@ -1,5 +1,10 @@
+import {
+  RampRateCertificationLink,
+  linkRampRateCertification,
+} from "@/components/shared/RampRateCertification";
 import Link from "next/link";
 import type { Metadata } from "next";
+import localFont from "next/font/local";
 import { getPageSeo, withSeoOverrides } from "@/lib/sanity/seo";
 import JsonLd, {
   serviceJsonLd,
@@ -45,284 +50,176 @@ export async function generateMetadata(): Promise<Metadata> {
   return withSeoOverrides(FALLBACK_METADATA, data?.seo);
 }
 
-const engageIcons = {
-  source: (
-    <svg
-      width="20"
-      height="20"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="var(--gold)"
-      strokeWidth="2"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-    >
-      <circle cx="11" cy="11" r="8" />
-      <path d="m21 21-4.35-4.35" />
-    </svg>
-  ),
-  coordinate: (
-    <svg
-      width="20"
-      height="20"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="var(--gold)"
-      strokeWidth="2"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-    >
-      <circle cx="6" cy="6" r="3" />
-      <circle cx="18" cy="18" r="3" />
-      <path d="M9 6h6a3 3 0 0 1 3 3v6" />
-    </svg>
-  ),
-  handle: (
-    <svg
-      width="20"
-      height="20"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="var(--gold)"
-      strokeWidth="2"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-    >
-      <path d="M2 12h5l2 3h6l2-3h5" />
-      <path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z" />
-    </svg>
-  ),
-};
+// Torque brand board fonts, self-hosted like Space Grotesk in the root layout
+// (Netlify builds have failed to fetch from Google Fonts).
+const fraunces = localFont({
+  src: [
+    { path: "./fonts/fraunces.woff2", weight: "100 900", style: "normal" },
+    {
+      path: "./fonts/fraunces-italic.woff2",
+      weight: "100 900",
+      style: "italic",
+    },
+  ],
+  variable: "--font-torque-display",
+  display: "swap",
+});
+
+const figtree = localFont({
+  src: "./fonts/figtree.woff2",
+  weight: "300 900",
+  variable: "--font-torque-body",
+  display: "swap",
+});
+
+// The Google Form that holds the acknowledgments and the matter intake.
+const CLIENT_FORM_URL =
+  "https://docs.google.com/forms/d/e/1FAIpQLSe0lrFLu3-uUy4OzXZ6kbY7TI-r9CYkvREHP6mSKUjz-jwfpg/viewform";
+
+const display = "font-[family-name:var(--font-torque-display)]";
+const eyebrowLight =
+  "text-xs font-semibold tracking-[0.22em] uppercase text-[oklch(0.48_0.12_43.6)]";
+const eyebrowDark =
+  "text-xs font-semibold tracking-[0.22em] uppercase text-[oklch(0.762_0.091_47.5)]";
+const h2Class = `${display} mt-3 text-3xl sm:text-4xl font-medium tracking-tight leading-[1.1]`;
+const primaryButton =
+  "inline-flex items-center justify-center rounded-full px-7 py-3.5 text-sm font-semibold border-b-[3px] border-[oklch(0.545_0.122_43.6)] transition-opacity hover:opacity-90";
+
+const team = [
+  {
+    name: "Anthony Greenberg",
+    role: "Chief Executive Officer",
+    slug: "tony-greenberg",
+  },
+  {
+    name: "Alex Veytsel",
+    role: "Chief Strategy Officer",
+    slug: "alex-veytsel",
+  },
+  { name: "Josh Bykowski", role: "General Counsel", slug: "josh-bykowski" },
+];
+
+const pillars = [
+  {
+    n: "01 · Find",
+    title: "The right specialists",
+    desc: "We source and vet the professionals your matter needs, and negotiate clear terms with them before they start.",
+  },
+  {
+    n: "02 · Coordinate",
+    title: "One strategy",
+    desc: "Everyone works from the same plan and the same file. You have one point of contact instead of five.",
+  },
+  {
+    n: "03 · Keep you clear",
+    title: "What happens next",
+    desc: "Every update tells you where things stand, what comes next, and whether anything needs you. Usually, nothing does.",
+  },
+];
 
 const situations = [
   {
-    tag: "SITUATION A",
-    title: "The Squeezed-Out Operator",
-    hook: "Timing is everything - and it's rarely yours.",
-    desc: "A business partner or co-founder gets pushed out of equity they earned, timed to land right before the value becomes obvious - a raise, a sale, a big contract. We source and negotiate the right counsel, manage that relationship and communication cadence, and keep your side of the file organized, while staying out of the privileged strategy conversations that belong to your attorney.",
-    structure: "Success fee - no recovery, no fee.",
-    icon: (
-      <svg
-        width="22"
-        height="22"
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="var(--gold)"
-        strokeWidth="2"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      >
-        <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
-        <circle cx="9" cy="7" r="4" />
-        <line x1="17" y1="8" x2="22" y2="13" />
-        <line x1="22" y1="8" x2="17" y2="13" />
-      </svg>
-    ),
+    k: "A",
+    title: "You were squeezed out",
+    desc: "A partner or co-founder has pushed you out of equity you earned, and the conversation has gone nowhere.",
   },
   {
-    tag: "SITUATION B",
-    title: "The Slow-Walked Creditor",
-    hook: "A clear claim, moving at someone else's pace.",
-    desc: "You're owed money on a claim that isn't legally complicated, but it's stalled, and you have no way to know if that pace is normal. We audit what your counsel has and hasn't done, apply pressure on timeline, and handle the parts of the file that don't require a law license, so you're not the one chasing.",
-    structure:
-      "Success-fee-adjacent - value is urgency and project management.",
-    icon: (
-      <svg
-        width="22"
-        height="22"
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="var(--gold)"
-        strokeWidth="2"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      >
-        <path d="M5 22h14" />
-        <path d="M5 2h14" />
-        <path d="M17 22v-4.17a2 2 0 0 0-.59-1.41L12 12l-4.41 4.42a2 2 0 0 0-.59 1.41V22" />
-        <path d="M7 2v4.17a2 2 0 0 0 .59 1.41L12 12l4.41-4.42A2 2 0 0 0 17 6.17V2" />
-      </svg>
-    ),
+    k: "B",
+    title: "You're owed, and it's stalled",
+    desc: "The claim is straightforward and documented. The money just isn't moving.",
   },
   {
-    tag: "SITUATION C",
-    title: "The Discovery Windfall",
-    hook: "New information changes everything.",
-    desc: "A near-final resolution gets reopened by something your own counsel didn't have, and doesn't have the infrastructure to pursue. We assemble and sequence the specialists a matter like this actually requires - additional counsel, forensic investigators - under one strategy, with strict rules about who knows what.",
-    structure:
-      "Retainer + tiered success fee - multi-track, upfront spend required.",
-    icon: (
-      <svg
-        width="22"
-        height="22"
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="var(--gold)"
-        strokeWidth="2"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      >
-        <circle cx="11" cy="11" r="8" />
-        <path d="m21 21-4.35-4.35" />
-        <path d="M11 8v3l2 2" />
-      </svg>
-    ),
+    k: "C",
+    title: "Something new came to light",
+    desc: "New information has surfaced about a matter that was settled or nearly settled, and you need to know what it changes.",
   },
   {
-    tag: "SITUATION D",
-    title: "The Protected Principal",
-    hook: "Protection in place before there's anything to fight.",
-    desc: "Nothing has gone wrong yet, and that's the point. An ongoing mandate to keep your existing position, name, and equity from being quietly eroded by counterparties who assume you won't notice. We vet new relationships before they're entered into and keep every agreement bearing your name accurate to the role you actually hold.",
-    structure:
-      "Standing retainer - the relationship to have before a dispute starts.",
-    icon: (
-      <svg
-        width="22"
-        height="22"
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="var(--gold)"
-        strokeWidth="2"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      >
-        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
-        <path d="m9 12 2 2 4-4" />
-      </svg>
-    ),
+    k: "D",
+    title: "You want protection before a dispute",
+    desc: "Nothing is wrong yet. You want a steady team watching your position so it stays that way.",
   },
   {
-    tag: "SITUATION E",
-    title: "The Mixed-Ledger Principal",
-    hook: "Sorting out a portfolio that cuts both ways.",
-    desc: "A large, disorganized set of holdings - some of it owed to you, some of it owed by you. We conduct a full, honest inventory, including the possibility that a position resolves against you, and run remediation under a locked baseline with an independent party confirming what's actually delivered.",
-    structure: "Upfront commitment + escrow, with a neutral certifier.",
-    icon: (
-      <svg
-        width="22"
-        height="22"
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="var(--gold)"
-        strokeWidth="2"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      >
-        <line x1="12" y1="3" x2="12" y2="21" />
-        <path d="M5 7h5l-2.5 7a2.5 2.5 0 0 1-5 0z" />
-        <path d="M14 7h5l-2.5 7a2.5 2.5 0 0 1-5 0z" />
-        <path d="M7 7h10" />
-        <path d="M12 3 9 7h6z" />
-      </svg>
-    ),
+    k: "E",
+    title: "Your affairs are tangled",
+    desc: "Assets and obligations are spread across entities, advisors and places, and no one has the whole picture.",
   },
 ];
 
-const engagementModels = [
+const steps = [
   {
-    title: "Success Fee",
-    desc: "For documented claims against a solvent, identifiable counterparty. No fee if there's no recovery.",
-    icon: (
-      <svg
-        width="22"
-        height="22"
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="var(--gold)"
-        strokeWidth="2"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      >
-        <line x1="19" y1="5" x2="5" y2="19" />
-        <circle cx="6.5" cy="6.5" r="2.5" />
-        <circle cx="17.5" cy="17.5" r="2.5" />
-      </svg>
-    ),
+    title: "Become a client",
+    desc: "One short form. First, read and accept our acknowledgments. It takes about two minutes.",
   },
   {
-    title: "Retainer + Success Fee",
-    desc: "When investigative or forensic spend is needed before recovery, or the matter runs across multiple fronts.",
-    icon: (
-      <svg
-        width="22"
-        height="22"
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="var(--gold)"
-        strokeWidth="2"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      >
-        <polygon points="12 2 2 7 12 12 22 7 12 2" />
-        <polyline points="2 17 12 22 22 17" />
-        <polyline points="2 12 12 17 22 12" />
-      </svg>
-    ),
+    title: "Tell us the outline",
+    desc: "On the same form, a short, high-level summary of your matter. No documents, and nothing you've discussed with your lawyer.",
   },
   {
-    title: "Upfront + Escrow + Certifier",
-    desc: "For complex portfolio or reputational remediation, with an independent party certifying delivery against a locked baseline.",
-    icon: (
-      <svg
-        width="22"
-        height="22"
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="var(--gold)"
-        strokeWidth="2"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      >
-        <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
-        <path d="M7 11V7a5 5 0 0 1 10 0v4" />
-      </svg>
-    ),
-  },
-];
-
-const differenceRows = [
-  {
-    without:
-      "Finding and vetting the right specialist - attorney, investigator, forensic accountant - on your own, with no way to check their track record.",
-    with: "The right specialist identified, referenced, and terms negotiated before your first meeting.",
+    title: "We check fit",
+    desc: "We run a conflict check and review whether we can help. You'll hear from us within two business days.",
   },
   {
-    without:
-      "Your specialist spends billable hours learning your situation from scratch.",
-    with: "A complete, organized case file is ready before their clock starts.",
-  },
-  {
-    without:
-      "Strategy starts weeks in; momentum is lost before the first real move.",
-    with: "Execution begins on day one.",
-  },
-  {
-    without: "An open-ended retainer: “we'll see where this goes.”",
-    with: "A written scope of work: defined deliverables, timeline, and fee structure agreed upfront.",
+    title: "A written proposal",
+    desc: "If it's a fit, you get scope, team and fees in writing. Nothing starts, and no money moves, until you sign.",
   },
 ];
 
 const boundaries = [
-  "Anything that requires a professional license - drafting legal filings, appearing in court, or issuing a legal, financial, or investment opinion you'd rely on. We identify and manage the licensed professional the situation calls for; we don't take their place.",
-  "Holding client funds or acting as fiduciary custodian of assets in dispute.",
-  "Broker-dealer-adjacent structuring or anything resembling securities intermediation.",
-  "Purely verbal, undocumented claims against a counterparty with no identifiable assets.",
+  "Give legal, tax, accounting or investment advice",
+  "Do licensed work ourselves, such as investigation",
+  "Hold client funds or act as a custodian",
+  "Structure securities or investments",
+  "Handle criminal defense or immigration matters",
+  "Promise or predict any outcome",
 ];
 
-const team = [
-  { name: "Anthony Greenberg", role: "CEO", slug: "tony-greenberg" },
-  { name: "Alex Veytsel", role: "CSO", slug: "alex-veytsel" },
-  { name: "Josh Bykowski", role: "General Counsel", slug: "josh-bykowski" },
-];
+function TorqueMark({ className }: { className?: string }) {
+  return (
+    <svg viewBox="26 26 628 558" className={className} aria-hidden="true">
+      <path
+        fill="currentColor"
+        fillRule="evenodd"
+        d="M256.5,579.2C150.9,572.3 62.8,498.6 37.6,395.9C25.8,347.7 29.6,288.8 48.0,236.6C82.7,138.3 164.2,64.1 265.5,38.6C312.7,26.8 367.1,26.8 414.5,38.7C523.7,66.0 609.9,150.5 638.9,259.0C645.1,282.5 649.5,313.9 648.8,330.5L648.5,338.5L614.9,338.7L581.3,338.8L580.7,326.7C574.2,198.6 468.3,98.0 340.0,98.0C210.3,98.0 104.3,200.1 99.3,329.7C94.2,462.7 229.1,551.4 347.5,492.9C393.7,470.0 425.7,430.0 438.4,379.1C449.8,333.5 440.9,294.0 412.9,266.1C362.4,215.5 277.0,230.4 246.6,295.1C237.7,313.9 234.3,339.0 239.0,351.2C241.6,358.3 248.2,365.7 255.2,369.5C263.6,374.1 276.5,374.4 285.2,370.2C299.0,363.5 303.9,355.9 305.9,337.7C307.6,323.3 313.3,314.6 325.3,308.3C333.0,304.2 347.0,304.2 354.7,308.3C371.3,317.0 376.8,331.5 372.6,355.7C359.1,433.6 268.1,468.3 206.7,419.0C172.4,391.5 160.6,348.2 173.6,296.9C193.8,216.4 269.7,161.7 352.4,168.0C449.6,175.4 519.7,258.9 511.1,357.0C501.7,463.4 429.0,548.4 326.5,573.0C306.7,577.8 275.9,580.5 256.5,579.2Z"
+      />
+      <rect
+        x="581"
+        y="339"
+        width="68"
+        height="91"
+        className="fill-[oklch(0.545_0.122_43.6)]"
+      />
+    </svg>
+  );
+}
+
+function BecomeAClient({ tone }: { tone: "light" | "dark" }) {
+  return (
+    <a
+      href={CLIENT_FORM_URL}
+      target="_blank"
+      rel="noopener noreferrer"
+      className={`${primaryButton} ${
+        tone === "light"
+          ? "bg-[oklch(0.959_0.014_84.6)] text-[oklch(0.283_0.02_180.1)]"
+          : "bg-[oklch(0.283_0.02_180.1)] text-[oklch(0.959_0.014_84.6)]"
+      }`}
+    >
+      Become a client
+      <span className="sr-only"> (opens a Google Form in a new tab)</span>
+    </a>
+  );
+}
 
 export default function TorquePage() {
   return (
-    <main>
+    <main
+      className={`${fraunces.variable} ${figtree.variable} font-[family-name:var(--font-torque-body)] bg-[oklch(0.959_0.014_84.6)] text-[oklch(0.283_0.02_180.1)]`}
+    >
       <JsonLd
         data={serviceJsonLd({
           name: "RampRate Torque",
           description:
-            "Sources, vets, and coordinates the legal and financial specialists high-stakes disputes require - equity disputes, stalled claims, discovery windfalls, asset protection, and portfolio remediation.",
+            "Sources, vets, and coordinates the specialists high-stakes matters require - partner and equity disputes, stalled claims, new information, protection before a dispute, and tangled portfolios.",
           url: "https://ramprate.com/torque",
           serviceType: "Critical Issue Management and specialist coordination",
         })}
@@ -330,10 +227,7 @@ export default function TorquePage() {
       <JsonLd
         data={breadcrumbJsonLd([
           { name: "Home", url: "https://ramprate.com" },
-          {
-            name: "Torque",
-            url: "https://ramprate.com/torque",
-          },
+          { name: "Torque", url: "https://ramprate.com/torque" },
         ])}
       />
       {team.map((t) => (
@@ -346,768 +240,286 @@ export default function TorquePage() {
           })}
         />
       ))}
+
       {/* Hero */}
-      <section
-        className="relative pt-36 pb-20 overflow-hidden"
-        style={{
-          background:
-            "linear-gradient(160deg, var(--warm-light) 0%, var(--warm-bg) 100%)",
-        }}
-      >
-        <div className="glass-orb glass-orb-amber w-[420px] h-[420px] -top-40 -right-40" />
-        <div className="glass-orb glass-orb-rust w-[260px] h-[260px] bottom-0 -left-32" />
-        {/* Subtle torque-wrench motif: a wrench applying rotational force to a
-            bolt - the literal mechanic behind "the force that gets a stuck
-            matter moving." Decorative, low-opacity, hidden below md so it
-            never competes with the copy on small screens. */}
-        <svg
-          className="absolute right-0 top-1/2 -translate-y-1/2 w-[420px] lg:w-[560px] opacity-[0.07] pointer-events-none select-none hidden md:block"
-          viewBox="0 0 400 400"
-          fill="none"
-          aria-hidden="true"
-        >
-          <polygon
-            points="200,118 242,144 242,196 200,222 158,196 158,144"
-            stroke="var(--rust)"
-            strokeWidth="3"
-          />
-          <circle
-            cx="200"
-            cy="170"
-            r="92"
-            stroke="var(--rust)"
-            strokeWidth="3"
-          />
-          <path
-            d="M292 170 H372"
-            stroke="var(--rust)"
-            strokeWidth="3"
-            strokeLinecap="round"
-          />
-          <path
-            d="M352 150 L372 170 L352 190"
-            stroke="var(--rust)"
-            strokeWidth="3"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          />
-          <path
-            d="M258 86 A 124 124 0 0 1 322 202"
-            stroke="var(--gold)"
-            strokeWidth="3"
-            strokeLinecap="round"
-          />
-          <path
-            d="M310 187 L322 202 L338 191"
-            stroke="var(--gold)"
-            strokeWidth="3"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          />
-        </svg>
-        <div className="relative z-10 max-w-7xl mx-auto px-5 sm:px-8">
-          <div className="max-w-3xl">
-            <span
-              className="text-xs font-semibold tracking-[0.2em] uppercase mb-4 block"
-              style={{
-                color: "oklch(0.52 0.12 70)",
-                fontFamily: "var(--font-body)",
-              }}
-            >
-              Torque - RampRate
+      <section className="relative overflow-hidden bg-[oklch(0.283_0.02_180.1)] pt-40 pb-20 sm:pt-44 sm:pb-24 text-[oklch(0.959_0.014_84.6)]">
+        <TorqueMark className="pointer-events-none absolute -right-24 -bottom-24 hidden w-[520px] text-[oklch(0.959_0.014_84.6)] opacity-[0.06] md:block" />
+        <div className="relative z-10 mx-auto max-w-6xl px-5 sm:px-8">
+          <div className="flex items-center gap-3">
+            <span className="flex h-12 w-12 items-center justify-center rounded-xl bg-[oklch(0.959_0.014_84.6)]">
+              <TorqueMark className="w-8 text-[oklch(0.283_0.02_180.1)]" />
             </span>
-            <h1
-              className="mb-6 leading-tight"
-              style={{ color: "var(--text-dark)" }}
-            >
-              <span
-                className="text-5xl sm:text-6xl lg:text-7xl font-bold"
-                style={{ fontFamily: "var(--font-wordmark)" }}
-              >
+            <span className="leading-none">
+              <span className={`${display} block text-2xl font-semibold`}>
                 Torque
               </span>
-              <span
-                className="text-2xl sm:text-3xl lg:text-4xl font-bold"
-                style={{ fontFamily: "var(--font-display)" }}
-              >
-                , by RampRate.
+              <span className="mt-1 block text-[10px] font-semibold tracking-[0.3em] text-[oklch(0.691_0.052_133.2)]">
+                BY RAMPRATE
               </span>
-              <span
-                className="block mt-3 text-3xl sm:text-4xl lg:text-5xl font-bold"
-                style={{ fontFamily: "var(--font-display)" }}
+            </span>
+          </div>
+          <h1
+            className={`${display} mt-10 max-w-4xl text-[clamp(2.5rem,6vw,4.75rem)] font-medium leading-[1.04] tracking-tight`}
+          >
+            We take the weight.
+            <span className="block italic font-normal text-[oklch(0.691_0.052_133.2)]">
+              You take the afternoon off.
+            </span>
+          </h1>
+          <p className="mt-8 max-w-2xl text-lg leading-relaxed text-[oklch(0.959_0.014_84.6)]/85">
+            When a matter is stuck, it tends to land on your desk and stay
+            there. Torque finds the right specialists, keeps them working to one
+            plan, and tells you what happens next, so you don&apos;t have to
+            chase anyone.
+          </p>
+          <div className="mt-10 flex flex-wrap gap-4">
+            <BecomeAClient tone="light" />
+            <a
+              href="#how-it-works"
+              className="inline-flex items-center justify-center rounded-full border border-[oklch(0.959_0.014_84.6)]/40 px-7 py-3.5 text-sm font-semibold transition-colors hover:bg-white/10"
+            >
+              How it works
+            </a>
+          </div>
+          <dl className="mt-16 grid gap-8 border-t border-white/15 pt-8 sm:grid-cols-3">
+            {[
+              {
+                value: "25 years",
+                label: "advising leaders through high-stakes moments",
+              },
+              { value: "$10B+", label: "in decisions transacted" },
+              {
+                value: "Certified B Corp",
+                label: "verified social and environmental performance",
+              },
+            ].map((s) => (
+              <div key={s.value}>
+                <dt className={`${display} text-3xl font-medium`}>
+                  {linkRampRateCertification(s.value)}
+                </dt>
+                <dd className="mt-1 text-sm text-[oklch(0.959_0.014_84.6)]/70">
+                  {s.label}
+                </dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+      </section>
+
+      {/* What we do */}
+      <section className="py-20 sm:py-28">
+        <div className="mx-auto max-w-6xl px-5 sm:px-8">
+          <p className={eyebrowLight}>What we do</p>
+          <h2 className={h2Class}>One plan, one file, one team behind you.</h2>
+          <p className="mt-6 max-w-2xl text-lg leading-relaxed text-[oklch(0.44_0.013_182.4)]">
+            Torque is not a law firm, and we don&apos;t replace your lawyer,
+            accountant or investigator. We work alongside them. Our job is to
+            make sure the right people are on your matter and pulling the same
+            way.
+          </p>
+          <div className="mt-12 grid gap-5 md:grid-cols-3">
+            {pillars.map((p) => (
+              <div
+                key={p.n}
+                className="rounded-2xl border border-[oklch(0.896_0.024_85.8)] bg-[oklch(0.98_0.009_84.6)] p-7"
               >
-                The Force That{" "}
-                <span style={{ color: "oklch(0.52 0.12 70)" }}>
-                  Gets a Stuck Matter Moving.
+                <p className={eyebrowLight}>{p.n}</p>
+                <h3 className={`${display} mt-3 text-xl font-medium`}>
+                  {p.title}
+                </h3>
+                <p className="mt-2 leading-relaxed text-[oklch(0.44_0.013_182.4)]">
+                  {p.desc}
+                </p>
+              </div>
+            ))}
+          </div>
+
+          <p className={`${eyebrowLight} mt-20`}>How we sound</p>
+          <h2 className={h2Class}>Gentle with you. Firm with them.</h2>
+          <div className="mt-10 grid gap-5 md:grid-cols-2">
+            <figure className="rounded-2xl border border-[oklch(0.896_0.024_85.8)] bg-[oklch(0.98_0.009_84.6)] p-8">
+              <p className="text-xs font-semibold tracking-[0.22em] uppercase text-[oklch(0.476_0.054_137.5)]">
+                How we speak to you
+              </p>
+              <blockquote className={`${display} mt-4 text-xl leading-snug`}>
+                &ldquo;We&apos;ve got this. You&apos;ll hear from us Friday, and
+                nothing needs your attention before then.&rdquo;
+              </blockquote>
+              <figcaption className="mt-4 text-sm text-[oklch(0.44_0.013_182.4)]">
+                Warm, plain, unhurried. Always says what happens next.
+              </figcaption>
+            </figure>
+            <figure className="rounded-2xl bg-[oklch(0.283_0.02_180.1)] p-8 text-[oklch(0.959_0.014_84.6)]">
+              <p className={eyebrowDark}>How we speak to the other side</p>
+              <blockquote className={`${display} mt-4 text-xl leading-snug`}>
+                &ldquo;The documents are enclosed. We expect a response by 5
+                p.m. on the 14th.&rdquo;
+              </blockquote>
+              <figcaption className="mt-4 text-sm text-[oklch(0.959_0.014_84.6)]/75">
+                Formal, precise, brief. Firm through preparation, never volume.
+              </figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      {/* Where we help */}
+      <section className="bg-[oklch(0.917_0.021_85.9)] py-20 sm:py-28">
+        <div className="mx-auto max-w-4xl px-5 sm:px-8">
+          <p className={eyebrowLight}>Where we help</p>
+          <h2 className={h2Class}>Five situations we see most.</h2>
+          <ul className="mt-10 divide-y divide-[oklch(0.283_0.02_180.1)]/15 border-y border-[oklch(0.283_0.02_180.1)]/15">
+            {situations.map((s) => (
+              <li
+                key={s.k}
+                className="grid grid-cols-[2.5rem_1fr] gap-x-4 py-6"
+              >
+                <span
+                  className={`${display} text-2xl text-[oklch(0.476_0.054_137.5)]`}
+                  aria-hidden="true"
+                >
+                  {s.k}
                 </span>
-              </span>
-            </h1>
-            <p
-              className="text-lg leading-relaxed mb-6"
-              style={{
-                color: "var(--text-mid)",
-                fontFamily: "var(--font-body)",
-              }}
-            >
-              When a matter is stuck, Torque sources and coordinates the
-              specialists a critical issue requires, aligned to one strategy and
-              moving at the pace the situation demands.
-            </p>
-            <p
-              className="text-base leading-relaxed mb-10"
-              style={{
-                color: "oklch(0.5 0.02 50)",
-                fontFamily: "var(--font-body)",
-              }}
-            >
-              For 25 years, RampRate has been the fixer enterprises call when a
-              deal, a supplier relationship, or a critical decision needs
-              outside leverage to move. Torque brings that same sourcing
-              discipline to Critical Issue Management, finding and aligning the
-              right specialists under one coordinated strategy.
-            </p>
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-              {[
-                { value: "25 Years", label: "of enterprise decisions" },
-                { value: "$10B+", label: "in decisions transacted" },
-                { value: "B Corp", label: "Certified · Highest standards" },
-              ].map((stat) => (
-                <div key={stat.label} className="glass-card-warm p-4">
-                  <div
-                    className="text-xl font-bold mb-1"
-                    style={{
-                      color: "oklch(0.4 0.12 70)",
-                      fontFamily: "var(--font-display)",
-                    }}
-                  >
-                    {stat.value}
-                  </div>
-                  <div
-                    className="text-xs"
-                    style={{
-                      color: "var(--text-mid)",
-                      fontFamily: "var(--font-body)",
-                    }}
-                  >
-                    {stat.label}
-                  </div>
+                <div>
+                  <h3 className={`${display} text-xl font-medium`}>
+                    {s.title}
+                  </h3>
+                  <p className="mt-1 leading-relaxed text-[oklch(0.44_0.013_182.4)]">
+                    {s.desc}
+                  </p>
                 </div>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      {/* How it works */}
+      <section id="how-it-works" className="scroll-mt-32 py-20 sm:py-28">
+        <div className="mx-auto max-w-6xl px-5 sm:px-8">
+          <p className={eyebrowLight}>How it works</p>
+          <h2 className={h2Class}>
+            Four steps, and you always know which one you&apos;re on.
+          </h2>
+          <ol className="mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
+            {steps.map((s, i) => (
+              <li
+                key={s.title}
+                className={`border-t-[3px] pt-5 ${
+                  i === 0
+                    ? "border-[oklch(0.545_0.122_43.6)]"
+                    : "border-[oklch(0.691_0.052_133.2)]"
+                }`}
+              >
+                <span
+                  className={`${display} text-4xl text-[oklch(0.476_0.054_137.5)]`}
+                >
+                  {i + 1}
+                </span>
+                <h3 className={`${display} mt-2 text-lg font-medium`}>
+                  {s.title}
+                </h3>
+                <p className="mt-2 text-sm leading-relaxed text-[oklch(0.44_0.013_182.4)]">
+                  {s.desc}
+                </p>
+              </li>
+            ))}
+          </ol>
+          <div className="mt-12">
+            <BecomeAClient tone="dark" />
+          </div>
+        </div>
+      </section>
+
+      {/* Where we draw the line + B Lab + team */}
+      <section className="border-t border-[oklch(0.896_0.024_85.8)] py-20 sm:py-28">
+        <div className="mx-auto max-w-6xl px-5 sm:px-8">
+          <p className={eyebrowLight}>Where we draw the line</p>
+          <h2 className={h2Class}>What Torque doesn&apos;t do.</h2>
+          <ul className="mt-10 grid gap-x-10 gap-y-4 sm:grid-cols-2">
+            {boundaries.map((b) => (
+              <li key={b} className="flex items-start gap-3">
+                <span
+                  className="mt-2 h-2.5 w-2.5 shrink-0 bg-[oklch(0.545_0.122_43.6)]"
+                  aria-hidden="true"
+                />
+                <span className="leading-relaxed">{b}</span>
+              </li>
+            ))}
+          </ul>
+
+          <div className="mt-16 grid gap-6 border-t border-[oklch(0.896_0.024_85.8)] pt-10 md:grid-cols-3">
+            <div>
+              <p className={eyebrowLight}>
+                <RampRateCertificationLink />
+              </p>
+              <h3 className={`${display} mt-3 text-xl font-medium`}>
+                Held to a public standard.
+              </h3>
+            </div>
+            <p className="leading-relaxed text-[oklch(0.44_0.013_182.4)] md:col-span-2">
+              RampRate A Team, Inc. is a <RampRateCertificationLink />, verified
+              for its social and environmental performance, accountability and
+              transparency.
+            </p>
+          </div>
+
+          <div className="mt-16">
+            <p className={eyebrowLight}>Who you&apos;ll work with</p>
+            <div className="mt-6 grid gap-6 sm:grid-cols-3">
+              {team.map((t) => (
+                <Link
+                  key={t.slug}
+                  href={`/about#${t.slug}`}
+                  className="group border-l-[3px] border-[oklch(0.691_0.052_133.2)] pl-4"
+                >
+                  <span
+                    className={`${display} block text-lg font-medium group-hover:underline`}
+                  >
+                    {t.name}
+                  </span>
+                  <span className="text-sm text-[oklch(0.44_0.013_182.4)]">
+                    {t.role}
+                  </span>
+                </Link>
               ))}
             </div>
           </div>
         </div>
       </section>
 
-      {/* Who We Are */}
-      <section className="relative section-warm overflow-hidden py-20 sm:py-28">
-        <div className="glass-orb glass-orb-amber w-[300px] h-[300px] -bottom-32 -right-32" />
-        <div className="glass-orb glass-orb-rust w-[180px] h-[180px] top-10 -left-20" />
-        <div className="relative z-10 max-w-5xl mx-auto px-5 sm:px-8">
-          <span
-            className="text-xs font-semibold tracking-[0.2em] uppercase"
-            style={{
-              color: "oklch(0.52 0.12 70)",
-              fontFamily: "var(--font-body)",
-            }}
-          >
-            Who We Are
-          </span>
+      {/* Closing call to action */}
+      <section className="px-5 pb-20 sm:px-8 sm:pb-28">
+        <div className="relative mx-auto max-w-6xl overflow-hidden rounded-3xl bg-[oklch(0.283_0.02_180.1)] px-8 py-14 text-[oklch(0.959_0.014_84.6)] sm:px-14">
+          <TorqueMark className="pointer-events-none absolute -top-16 -right-16 w-72 text-[oklch(0.959_0.014_84.6)] opacity-[0.08]" />
           <h2
-            className="mt-4 text-3xl sm:text-4xl font-bold tracking-tight"
-            style={{ fontFamily: "var(--font-display)" }}
+            className={`${display} relative text-3xl sm:text-4xl font-medium`}
           >
-            A Different Kind of Leverage.
+            Ready when you are.
           </h2>
-          <p
-            className="mt-8 text-base leading-relaxed"
-            style={{
-              color: "oklch(0.4 0.02 50)",
-              fontFamily: "var(--font-body)",
-            }}
-          >
-            A B Corp certified advisory firm built on 25 years of experience and
-            more than $10 billion in enterprise decisions. We partner with
-            leaders to navigate the moments that matter most - bringing the
-            expertise, relationships, and strategic range to move from
-            uncertainty to decisive action.
+          <p className="relative mt-4 max-w-xl text-lg text-[oklch(0.959_0.014_84.6)]/85">
+            One form, about twelve minutes. We&apos;ll take it from there, and
+            we&apos;ll tell you what happens next.
+          </p>
+          <div className="relative mt-8">
+            <BecomeAClient tone="light" />
+          </div>
+          <p className="relative mt-8 max-w-2xl text-sm text-[oklch(0.959_0.014_84.6)]/75">
+            Have a court date or deadline? Don&apos;t wait for us. Contact a
+            licensed lawyer or your court&apos;s self-help center now.
           </p>
         </div>
-      </section>
-
-      {/* How We Engage */}
-      <section className="relative section-light overflow-hidden py-20 sm:py-28">
-        <div className="glass-orb glass-orb-amber w-[280px] h-[280px] -bottom-32 -left-32" />
-        <div className="glass-orb glass-orb-rust w-[160px] h-[160px] top-20 -right-20" />
-        <div className="relative z-10 max-w-6xl mx-auto px-5 sm:px-8">
-          <span
-            className="text-xs font-semibold tracking-[0.2em] uppercase"
-            style={{
-              color: "oklch(0.52 0.12 70)",
-              fontFamily: "var(--font-body)",
-            }}
-          >
-            How We Engage
-          </span>
-          <h2
-            className="mt-4 text-2xl sm:text-3xl font-bold tracking-tight italic max-w-3xl"
-            style={{ fontFamily: "var(--font-display)" }}
-          >
-            We are not your lawyer, your accountant, your publicist, or your
-            investigator. But we work with all of them.
-          </h2>
-          <div className="mt-10 grid lg:grid-cols-2 gap-10 items-start">
-            <p
-              className="text-base leading-relaxed"
-              style={{
-                color: "oklch(0.45 0.02 50)",
-                fontFamily: "var(--font-body)",
-              }}
-            >
-              Finding the right specialists - quickly, at better terms than
-              you&apos;d negotiate alone - is a core part of what we do. Most
-              people managing a critical issue find themselves handling a roster
-              of specialists who are each excellent in their lane but not
-              talking to each other, or realize too late that they need
-              specialists they don&apos;t have a way to find. We close both
-              gaps: we source and negotiate the specialists your situation
-              requires, coordinate them against a single strategy, and manage
-              everything else on the file, creating clarity at every stage so
-              your attention stays where it belongs.
-            </p>
-            <div
-              className="rounded-xl p-7 border border-black/5"
-              style={{ background: "oklch(0.97 0.01 80)" }}
-            >
-              <p
-                className="text-lg font-semibold italic mb-6"
-                style={{
-                  fontFamily: "var(--font-display)",
-                  color: "oklch(0.2 0.02 50)",
-                }}
-              >
-                You should not have to be the one holding this together.
-              </p>
-              <ul className="space-y-4">
-                {[
-                  {
-                    icon: engageIcons.source,
-                    label: "Source & negotiate specialists",
-                  },
-                  {
-                    icon: engageIcons.coordinate,
-                    label: "Coordinate them against one strategy",
-                  },
-                  {
-                    icon: engageIcons.handle,
-                    label: "Create clarity so you know what happens next",
-                  },
-                ].map((item) => (
-                  <li key={item.label} className="flex items-center gap-3">
-                    <span
-                      className="w-9 h-9 rounded-lg flex items-center justify-center shrink-0"
-                      style={{ background: "oklch(0.72 0.15 75 / 0.12)" }}
-                    >
-                      {item.icon}
-                    </span>
-                    <span
-                      className="text-sm font-medium"
-                      style={{
-                        fontFamily: "var(--font-body)",
-                        color: "oklch(0.25 0.02 50)",
-                      }}
-                    >
-                      {item.label}
-                    </span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Client Situations We Take On */}
-      <section className="relative section-warm overflow-hidden py-20 sm:py-28">
-        <div className="glass-orb glass-orb-amber w-[300px] h-[300px] -top-32 -right-32" />
-        <div className="glass-orb glass-orb-rust w-[180px] h-[180px] bottom-10 -left-20" />
-        <div className="relative z-10 max-w-5xl mx-auto px-5 sm:px-8">
-          <div className="text-center mb-14">
-            <span
-              className="text-xs font-semibold tracking-[0.2em] uppercase"
-              style={{
-                color: "oklch(0.52 0.12 70)",
-                fontFamily: "var(--font-body)",
-              }}
-            >
-              Client Situations We Take On
-            </span>
-            <h2
-              className="mt-4 text-3xl sm:text-4xl font-bold tracking-tight"
-              style={{ fontFamily: "var(--font-display)" }}
-            >
-              Five Recurring Situations.{" "}
-              <span style={{ color: "oklch(0.52 0.12 70)" }}>
-                See Where You Fit.
-              </span>
-            </h2>
-          </div>
-          <div className="space-y-6">
-            {situations.map((s) => (
-              <div
-                key={s.title}
-                className="rounded-xl p-7 sm:p-8 border border-black/5 bg-white"
-              >
-                <div className="flex items-start gap-5">
-                  <div
-                    className="w-12 h-12 rounded-lg flex items-center justify-center shrink-0"
-                    style={{ background: "oklch(0.72 0.15 75 / 0.12)" }}
-                  >
-                    {s.icon}
-                  </div>
-                  <div>
-                    <span
-                      className="text-[11px] font-bold tracking-[0.15em] uppercase"
-                      style={{
-                        color: "oklch(0.52 0.12 70)",
-                        fontFamily: "var(--font-mono)",
-                      }}
-                    >
-                      {s.tag}
-                    </span>
-                    <h3
-                      className="text-xl font-bold mt-1 mb-3"
-                      style={{ fontFamily: "var(--font-display)" }}
-                    >
-                      {s.title}
-                    </h3>
-                    <p
-                      className="text-base italic mb-3"
-                      style={{
-                        color: "oklch(0.35 0.02 50)",
-                        fontFamily: "var(--font-display)",
-                      }}
-                    >
-                      {s.hook}
-                    </p>
-                    <p
-                      className="text-sm leading-relaxed mb-4"
-                      style={{
-                        color: "oklch(0.45 0.02 50)",
-                        fontFamily: "var(--font-body)",
-                      }}
-                    >
-                      {s.desc}
-                    </p>
-                    <div
-                      className="inline-flex items-center gap-2 text-xs font-semibold px-3 py-1.5 rounded-full"
-                      style={{
-                        background: "oklch(0.72 0.15 75 / 0.1)",
-                        color: "oklch(0.4 0.12 70)",
-                        fontFamily: "var(--font-body)",
-                      }}
-                    >
-                      Typical Structure: {s.structure}
-                    </div>
-                  </div>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Three Ways We Engage */}
-      <section className="relative section-dark overflow-hidden py-20 sm:py-28">
-        <div className="glass-orb glass-orb-amber w-[350px] h-[350px] -top-40 -right-40" />
-        <div className="glass-orb glass-orb-rust w-[200px] h-[200px] bottom-20 -left-20" />
-        <div className="relative z-10 max-w-6xl mx-auto px-5 sm:px-8">
-          <span
-            className="text-xs font-semibold tracking-[0.2em] uppercase"
-            style={{ color: "var(--gold)", fontFamily: "var(--font-body)" }}
-          >
-            Three Ways We Engage
-          </span>
-          <h2
-            className="mt-4 text-3xl sm:text-4xl font-bold text-white"
-            style={{ fontFamily: "var(--font-display)" }}
-          >
-            We&apos;ll Tell You Upfront Which One Fits.
-          </h2>
-          <div className="mt-12 grid sm:grid-cols-3 gap-6">
-            {engagementModels.map((m) => (
-              <div
-                key={m.title}
-                className="rounded-xl p-6 border border-white/10"
-                style={{ background: "rgba(255,255,255,0.05)" }}
-              >
-                <div
-                  className="w-11 h-11 rounded-lg flex items-center justify-center mb-5"
-                  style={{ background: "rgba(212,168,67,0.12)" }}
-                >
-                  {m.icon}
-                </div>
-                <h3
-                  className="text-base font-bold text-white mb-2"
-                  style={{ fontFamily: "var(--font-display)" }}
-                >
-                  {m.title}
-                </h3>
-                <p
-                  className="text-sm text-white/60 leading-relaxed"
-                  style={{ fontFamily: "var(--font-body)" }}
-                >
-                  {m.desc}
-                </p>
-              </div>
-            ))}
-          </div>
-          <p
-            className="mt-10 text-sm italic text-white/50 text-center"
-            style={{ fontFamily: "var(--font-body)" }}
-          >
-            Terms are agreed in writing before any money moves. No ambiguity, no
-            moving goalposts.
-          </p>
-        </div>
-      </section>
-
-      {/* The Difference It Makes */}
-      <section className="relative section-light overflow-hidden py-20 sm:py-28">
-        <div className="glass-orb glass-orb-amber w-[280px] h-[280px] -bottom-32 -left-32" />
-        <div className="glass-orb glass-orb-rust w-[160px] h-[160px] top-20 -right-20" />
-        <div className="relative z-10 max-w-5xl mx-auto px-5 sm:px-8">
-          <div className="text-center mb-14">
-            <span
-              className="text-xs font-semibold tracking-[0.2em] uppercase"
-              style={{
-                color: "oklch(0.52 0.12 70)",
-                fontFamily: "var(--font-body)",
-              }}
-            >
-              The Difference It Makes
-            </span>
-            <h2
-              className="mt-4 text-3xl sm:text-4xl font-bold tracking-tight"
-              style={{ fontFamily: "var(--font-display)" }}
-            >
-              Without RampRate, and With.
-            </h2>
-          </div>
-
-          <div className="overflow-x-auto">
-            <table className="w-full text-left border-collapse min-w-[560px]">
-              <thead>
-                <tr>
-                  <th
-                    className="pb-4 text-xs uppercase tracking-[0.15em] font-semibold border-b border-black/10"
-                    style={{
-                      fontFamily: "var(--font-body)",
-                      color: "oklch(0.45 0.02 50)",
-                    }}
-                  >
-                    Without RampRate
-                  </th>
-                  <th
-                    className="pb-4 pl-6 text-xs uppercase tracking-[0.15em] font-bold border-b-2"
-                    style={{
-                      fontFamily: "var(--font-body)",
-                      color: "oklch(0.52 0.12 70)",
-                      borderColor: "oklch(0.52 0.12 70)",
-                    }}
-                  >
-                    With RampRate
-                  </th>
-                </tr>
-              </thead>
-              <tbody>
-                {differenceRows.map((row, i) => (
-                  <tr key={i} className="border-b border-black/5">
-                    <td
-                      className="py-5 pr-6 text-sm align-top"
-                      style={{
-                        fontFamily: "var(--font-body)",
-                        color: "oklch(0.45 0.02 50)",
-                      }}
-                    >
-                      {row.without}
-                    </td>
-                    <td
-                      className="py-5 pl-6 text-sm font-semibold align-top"
-                      style={{
-                        fontFamily: "var(--font-body)",
-                        color: "oklch(0.2 0.02 50)",
-                      }}
-                    >
-                      {row.with}
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        </div>
-      </section>
-
-      {/* B Corp */}
-      <section className="relative section-warm overflow-hidden py-16 sm:py-20">
-        <div className="glass-orb glass-orb-amber w-[300px] h-[300px] -bottom-32 -right-32" />
-        <div className="glass-orb glass-orb-rust w-[180px] h-[180px] top-10 -left-20" />
-        <div className="relative z-10 max-w-5xl mx-auto px-5 sm:px-8">
-          <div className="bg-white rounded-2xl p-8 sm:p-10 shadow-sm border border-black/5 flex flex-col sm:flex-row items-center gap-8">
-            <div
-              className="w-20 h-20 shrink-0 rounded-full border-4 flex items-center justify-center"
-              style={{ borderColor: "var(--gold)" }}
-            >
-              <span
-                className="text-3xl font-bold"
-                style={{
-                  color: "var(--gold)",
-                  fontFamily: "var(--font-display)",
-                }}
-              >
-                B
-              </span>
-            </div>
-            <div>
-              <h3
-                className="text-xl font-bold mb-2"
-                style={{ fontFamily: "var(--font-display)" }}
-              >
-                B Lab certified
-              </h3>
-              <p
-                className="text-sm leading-relaxed"
-                style={{
-                  color: "oklch(0.45 0.02 50)",
-                  fontFamily: "var(--font-body)",
-                }}
-              >
-                RampRate is B Lab certified, meeting the highest standards
-                of verified social and environmental performance, public
-                transparency, and legal accountability. We don&apos;t just
-                advise on impact - we live it. Every engagement reflects our
-                commitment to doing business the right way.
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Where We Draw the Line */}
-      <section className="relative section-light overflow-hidden py-20 sm:py-28">
-        <div className="glass-orb glass-orb-amber w-[280px] h-[280px] -bottom-32 -left-32" />
-        <div className="glass-orb glass-orb-rust w-[160px] h-[160px] top-20 -right-20" />
-        <div className="relative z-10 max-w-4xl mx-auto px-5 sm:px-8">
-          <span
-            className="text-xs font-semibold tracking-[0.2em] uppercase"
-            style={{
-              color: "oklch(0.52 0.12 70)",
-              fontFamily: "var(--font-body)",
-            }}
-          >
-            Where We Draw the Line
-          </span>
-          <h2
-            className="mt-4 text-3xl sm:text-4xl font-bold tracking-tight"
-            style={{ fontFamily: "var(--font-display)" }}
-          >
-            Knowing What We Don&apos;t Do.
-          </h2>
-          <p
-            className="mt-4 text-base leading-relaxed"
-            style={{
-              color: "oklch(0.45 0.02 50)",
-              fontFamily: "var(--font-body)",
-            }}
-          >
-            Knowing what we don&apos;t do is part of what makes the rest of it
-            work.
-          </p>
-          <ul className="mt-10 space-y-5">
-            {boundaries.map((b, i) => (
-              <li key={i} className="flex items-start gap-4">
-                <span
-                  className="w-8 h-8 rounded-full flex items-center justify-center shrink-0 mt-0.5"
-                  style={{ background: "oklch(0.72 0.15 75 / 0.12)" }}
-                >
-                  <svg
-                    width="16"
-                    height="16"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="oklch(0.52 0.12 70)"
-                    strokeWidth="2"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                  >
-                    <circle cx="12" cy="12" r="10" />
-                    <line x1="4.93" y1="4.93" x2="19.07" y2="19.07" />
-                  </svg>
-                </span>
-                <p
-                  className="text-sm leading-relaxed"
-                  style={{
-                    color: "oklch(0.4 0.02 50)",
-                    fontFamily: "var(--font-body)",
-                  }}
-                >
-                  {b}
-                </p>
-              </li>
-            ))}
-          </ul>
-          <p
-            className="mt-10 pt-8 border-t border-black/10 text-xs leading-relaxed"
-            style={{
-              color: "oklch(0.55 0.02 50)",
-              fontFamily: "var(--font-body)",
-            }}
-          >
-            Torque, a RampRate service, is not a law firm, broker-dealer, or
-            investment adviser, and nothing on this page constitutes legal,
-            financial, or investment advice. Engaging Torque does not create an
-            attorney-client, fiduciary, or advisory relationship between you and
-            RampRate. Any licensed professionals we identify, negotiate with, or
-            coordinate act independently and are responsible for their own
-            advice, services, and professional obligations to you. Past results
-            referenced by any specialist we coordinate with are not a guarantee
-            of any future outcome. Please consult a qualified, licensed
-            professional about your specific situation before making any
-            decision.
-          </p>
-        </div>
-      </section>
-
-      {/* Next Steps + Team */}
-      <section className="relative section-dark overflow-hidden py-20 sm:py-28">
-        <div className="glass-orb glass-orb-amber w-[350px] h-[350px] -top-40 -right-40" />
-        <div className="glass-orb glass-orb-rust w-[200px] h-[200px] bottom-20 -left-20" />
-        <div className="relative z-10 max-w-5xl mx-auto px-5 sm:px-8">
-          <span
-            className="text-xs font-semibold tracking-[0.2em] uppercase"
-            style={{ color: "var(--gold)", fontFamily: "var(--font-body)" }}
-          >
-            Next Steps
-          </span>
-          <h2
-            className="mt-4 text-3xl sm:text-4xl font-bold text-white max-w-2xl"
-            style={{ fontFamily: "var(--font-display)" }}
-          >
-            If This Resonates, the Next Step Is Simple.
-          </h2>
-          <p
-            className="mt-6 text-base text-white/60 leading-relaxed max-w-2xl"
-            style={{ fontFamily: "var(--font-body)" }}
-          >
-            We connect to confirm mutual fit, and from there we draft a proposal
-            outlining the scope of engagement and commercial terms. Everything
-            moves at your pace.
-          </p>
-          <div className="mt-10 flex flex-wrap gap-8 sm:gap-14">
-            {["Connect", "Confirm Fit", "Draft Proposal"].map((step, i) => (
-              <div key={step} className="flex items-center gap-3">
-                <span
-                  className="w-9 h-9 rounded-full flex items-center justify-center text-sm font-bold shrink-0"
-                  style={{
-                    background: "var(--gold)",
-                    color: "var(--dark)",
-                    fontFamily: "var(--font-display)",
-                  }}
-                >
-                  {i + 1}
-                </span>
-                <span
-                  className="text-sm font-medium text-white/80"
-                  style={{ fontFamily: "var(--font-body)" }}
-                >
-                  {step}
-                </span>
-              </div>
-            ))}
-          </div>
-          <div className="mt-14 pt-10 border-t border-white/10 flex flex-wrap gap-x-14 gap-y-6">
-            {team.map((t) => (
-              <Link key={t.name} href={`/about#${t.slug}`} className="group">
-                <div
-                  className="text-sm font-bold text-white group-hover:text-(--gold) transition-colors"
-                  style={{ fontFamily: "var(--font-display)" }}
-                >
-                  {t.name}
-                </div>
-                <div
-                  className="text-xs mt-1"
-                  style={{
-                    color: "var(--gold-light)",
-                    fontFamily: "var(--font-body)",
-                  }}
-                >
-                  {t.role}
-                </div>
-              </Link>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* CTA */}
-      <section
-        className="py-16 sm:py-20"
-        style={{ background: "oklch(0.52 0.12 70)" }}
-      >
-        <div className="max-w-4xl mx-auto px-5 sm:px-8 text-center">
-          <h2
-            className="text-3xl sm:text-4xl font-bold text-white mb-4"
-            style={{ fontFamily: "var(--font-display)" }}
-          >
-            Ready to Move From Uncertainty to Decisive Action?
-          </h2>
-          <p
-            className="text-white/80 text-base sm:text-lg leading-relaxed mb-8 max-w-2xl mx-auto"
-            style={{ fontFamily: "var(--font-body)" }}
-          >
-            Confidential by default. No fee moves without agreed terms in
-            writing.
-          </p>
-          <div className="flex flex-wrap justify-center gap-4">
-            <Link
-              href="/contact"
-              className="inline-flex items-center gap-2 px-7 py-3.5 rounded-md text-sm font-semibold bg-white hover:bg-white/90 transition-all shadow-lg"
-              style={{
-                color: "oklch(0.35 0.1 70)",
-                fontFamily: "var(--font-body)",
-              }}
-            >
-              Start a Conversation
-              <svg
-                width="16"
-                height="16"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2"
-              >
-                <path d="M5 12h14M12 5l7 7-7 7" />
-              </svg>
-            </Link>
-            <Link
-              href="/process"
-              className="inline-flex items-center gap-2 px-7 py-3.5 rounded-md text-sm font-semibold border-2 border-white/30 text-white hover:bg-white/10 transition-all"
-              style={{ fontFamily: "var(--font-body)" }}
-            >
-              How We Work
-              <svg
-                width="16"
-                height="16"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2"
-              >
-                <path d="M5 12h14M12 5l7 7-7 7" />
-              </svg>
-            </Link>
-          </div>
-        </div>
+        <p className="mx-auto mt-10 max-w-6xl text-xs leading-relaxed text-[oklch(0.44_0.013_182.4)]">
+          Torque is a service of RampRate A Team, Inc. RampRate is not a law
+          firm, broker-dealer or investment adviser, and nothing on this page is
+          legal, financial or investment advice. Contacting Torque, completing
+          our forms or speaking with us does not create an attorney-client,
+          fiduciary or advisory relationship. Information you share with Torque
+          is not protected by attorney-client privilege. Professionals we
+          introduce act independently under their own engagement terms. Past
+          results do not guarantee future outcomes. Consult a licensed
+          professional about your situation.
+        </p>
       </section>
     </main>
   );

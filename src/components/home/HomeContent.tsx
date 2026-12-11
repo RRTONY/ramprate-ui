@@ -28,7 +28,7 @@ const engagements = [
     label: "Paramount",
     stats: "16 years of eliminating risk",
     detail:
-      "From the Viacom/CBS split in 2005 to reuniting in 2020, we were there. From March Madness in 2006 to the Super Bowl in 2019, groundbreaking events ran through us. When failure isn't an option, we're on call.",
+      "From the Viacom/CBS split to their December 2019 merger, we were there. From March Madness in 2006 to the Super Bowl in 2019, groundbreaking events ran through us. When failure isn't an option, we're on call.",
     accent: "oklch(0.6 0.14 40)",
   },
   {
@@ -102,7 +102,7 @@ const timeline = [
     event:
       "Peak crypto advisory demand. Guided 12+ token launches through regulatory minefields.",
   },
-  { year: "2018", event: "B Lab Certified. Syzygy Impact division launched." },
+  { year: "2018", event: "Syzygy Impact division launched." },
   {
     year: "2019",
     event:
@@ -117,7 +117,10 @@ const timeline = [
     event:
       "Deep advisory across stablecoin, custody, and tokenized fund infrastructure.",
   },
-  { year: "2022", event: "$3M+ grant funding managed for XPRIZE." },
+  {
+    year: "2022",
+    event: "$3M+ grant funding managed for XPRIZE. Became a Certified B Corp.",
+  },
   {
     year: "2023",
     event: "ImpactSoul incubated. Consciousness-aligned capital framework.",
@@ -223,23 +226,21 @@ export default function HomeContent() {
   return (
     <div className="min-h-screen bg-warm-light">
       {/* ═══ HERO ═══ */}
-      <section className="relative min-h-[700px] sm:min-h-[760px] flex flex-col overflow-hidden bg-warm-bg">
-        <div className="absolute inset-0">
+      <section className="relative flex flex-col overflow-hidden bg-warm-bg [color-scheme:only_light] lg:min-h-[700px] xl:min-h-[760px]">
+        <div className="relative mt-20 aspect-[3/2] lg:absolute lg:inset-0 lg:mt-0 lg:aspect-auto">
           <Image
             src="/home/homepage-sunset.jpg"
             alt="A diverse group approaches a warmly lit glass building under a colorful sunset, with stronger golden illumination near the entrance."
             fill
             priority
             sizes="100vw"
-            className="object-cover object-right"
+            className="object-contain lg:object-cover lg:object-right"
           />
-          <div className="absolute inset-0 bg-gradient-to-r from-warm-bg via-warm-bg/95 to-warm-bg/15" />
-          <div className="absolute inset-0 bg-gradient-to-t from-warm-bg/50 via-transparent to-warm-bg/10" />
         </div>
 
         <div className="relative z-10 flex-1 flex items-center">
-          <div className="max-w-7xl mx-auto px-5 sm:px-8 w-full pt-32 pb-20">
-            <div className="max-w-2xl">
+          <div className="max-w-7xl mx-auto px-5 sm:px-8 w-full pt-10 pb-14 lg:pt-32 lg:pb-20">
+            <div className="max-w-2xl lg:w-[48%] lg:max-w-[34rem] lg:bg-warm-bg lg:px-7 lg:py-7 xl:px-8">
               <div className="mb-8">
                 <span className="inline-flex items-center gap-2.5 py-1 border-b border-ink/25">
                   <span className="w-1.5 h-1.5 rounded-full bg-gold" />
@@ -250,14 +251,14 @@ export default function HomeContent() {
                       rel="noreferrer"
                       className="hover:text-rust transition-colors"
                     >
-                      B Lab Certified
+                      Certified B Corp
                     </a>{" "}
-                    · Since 2000
+                    · Founded in 2000
                   </span>
                 </span>
               </div>
 
-              <h1 className="font-display font-medium text-ink leading-[1.12] tracking-[-0.025em] text-balance text-[clamp(3rem,7vw,5.1rem)]">
+              <h1 className="font-display font-medium text-ink leading-[1.12] tracking-[-0.025em] text-balance text-[clamp(3rem,7vw,5.1rem)] lg:text-[clamp(2.85rem,4.35vw,4.25rem)]">
                 Where Relationships
                 <br />
                 Become{" "}
@@ -268,10 +269,12 @@ export default function HomeContent() {
                 Technology. Capital. Intelligence. Human Impact.
               </p>
 
-              <p className="font-body mt-6 text-lg sm:text-xl leading-[1.75] max-w-xl text-ink text-pretty">
-                We help founders grow their businesses and enterprise teams make
-                better technology decisions. Our work spans product strategy,
-                supplier selection, and contract negotiation.
+              <p className="font-body mt-8 text-lg sm:text-xl leading-[1.75] max-w-xl text-ink text-pretty">
+                AI has the phone number and email address. We know who’ll pick
+                up, what they’ll say no to, and what gets the deal done. That’s
+                how we help founders shape products that sell and enterprises
+                choose the right tech partners and negotiate contracts both
+                sides want to keep.
               </p>
 
               <div className="mt-10 flex flex-wrap gap-4">
@@ -293,7 +296,7 @@ export default function HomeContent() {
         </div>
 
         <div className="relative z-10 pb-10 flex justify-center">
-          <div className="flex flex-col items-center gap-2 text-ink-mid">
+          <div className="flex flex-col items-center gap-2 text-ink-mid lg:bg-warm-bg lg:px-4 lg:py-2">
             <span className="font-mono text-[10px] tracking-[0.3em] uppercase block">
               Scroll
             </span>

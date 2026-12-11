@@ -1,3 +1,4 @@
+import { linkRampRateCertification } from "@/components/shared/RampRateCertification";
 import Link from "next/link";
 import Image from "next/image";
 import GuideMission from "@/components/practice/GuideMission";
@@ -63,11 +64,11 @@ const practices: { slug: PracticeSlug; stats: string[] }[] = [
   { slug: "biochain", stats: [] },
   {
     slug: "impactsoul",
-    stats: ["B Lab certified", "$3M+ Grants", "Regenerative Focus"],
+    stats: ["Certified B Corp", "$3M+ Grants", "Regenerative Focus"],
   },
   {
     slug: "torque",
-    stats: ["25 Years", "$10B+ Transacted", "B Lab certified"],
+    stats: ["25 Years", "$10B+ Transacted", "Certified B Corp"],
   },
 ];
 
@@ -190,7 +191,7 @@ export default function ExpertisePage() {
                             key={stat}
                             className="font-mono rounded-full border border-black/10 px-3 py-1.5 text-xs text-ink"
                           >
-                            {stat}
+                            {linkRampRateCertification(stat)}
                           </li>
                         ))}
                       </ul>
