@@ -23,7 +23,6 @@ import Image from "next/image";
 import { localBlogThumbnail } from "@/lib/blog-thumbnails";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
-import CtaSection from "@/components/sections/CtaSection";
 
 type RelatedPost = {
   _id: string;
@@ -258,6 +257,30 @@ export default async function BlogPostPage({
           </div>
         )}
 
+        <aside
+          aria-labelledby="article-cta-heading"
+          className="mt-14 rounded-lg border border-white/10 p-8 sm:p-10"
+        >
+          <h2
+            id="article-cta-heading"
+            className="font-display font-bold text-white leading-snug text-[clamp(1.5rem,3vw,2rem)] mb-3"
+          >
+            Your next renewal is already on the calendar.
+          </h2>
+          <p className="font-body text-white/80 mb-8 max-w-xl text-balance">
+            Tell us which contract is coming up and we will tell you where the
+            leverage is.
+          </p>
+          <div className="flex flex-col sm:flex-row gap-4">
+            <Link
+              href={`/contact?from=${encodeURIComponent(post.title)}`}
+              className="font-body inline-flex items-center justify-center px-8 py-4 rounded-md text-sm font-bold bg-rust text-white transition-opacity hover:opacity-90"
+            >
+              Get in touch
+            </Link>
+          </div>
+        </aside>
+
         <ShareLinks
           url={`https://ramprate.com/blog/${slug}`}
           title={post.title}
@@ -307,13 +330,6 @@ export default async function BlogPostPage({
           </section>
         )}
       </article>
-
-      <CtaSection
-        heading="Ready to Talk?"
-        body="The first conversation is always free. Let's see if RampRate is the right fit for what you're building."
-        buttonText="Start a Conversation"
-        buttonLink="/contact"
-      />
     </div>
   );
 }
