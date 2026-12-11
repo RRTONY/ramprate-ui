@@ -267,7 +267,7 @@ export default async function BlogPostPage({
           >
             Your next renewal is already on the calendar.
           </h2>
-          <p className="font-body text-white/80 mb-8 max-w-xl">
+          <p className="font-body text-white/80 mb-8 max-w-xl text-balance">
             Tell us which contract is coming up and we will tell you where the
             leverage is.
           </p>
