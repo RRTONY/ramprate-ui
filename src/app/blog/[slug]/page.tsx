@@ -23,7 +23,6 @@ import Image from "next/image";
 import { localBlogThumbnail } from "@/lib/blog-thumbnails";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
-import CtaSection from "@/components/sections/CtaSection";
 
 type RelatedPost = {
   _id: string;
@@ -270,18 +269,12 @@ export default async function BlogPostPage({
           </h2>
           <p className="font-body text-white/80 mb-8 max-w-xl">
             Tell us which contract is coming up and we will tell you where the
-            leverage is. The first conversation is free.
+            leverage is.
           </p>
           <div className="flex flex-col sm:flex-row gap-4">
             <Link
               href={`/contact?from=${encodeURIComponent(post.title)}`}
-              className="font-body inline-flex items-center justify-center px-8 py-4 rounded-md text-sm font-bold transition-opacity hover:opacity-90 bg-rust text-white"
-            >
-              Book a call
-            </Link>
-            <Link
-              href={`/contact?from=${encodeURIComponent(post.title)}`}
-              className="font-body inline-flex items-center justify-center px-8 py-4 rounded-md text-sm font-bold border border-white/30 text-white transition-colors hover:border-white"
+              className="font-body inline-flex items-center justify-center px-8 py-4 rounded-md text-sm font-bold bg-rust text-white transition-opacity hover:opacity-90"
             >
               Get in touch
             </Link>
@@ -337,13 +330,6 @@ export default async function BlogPostPage({
           </section>
         )}
       </article>
-
-      <CtaSection
-        heading="Ready to Talk?"
-        body="The first conversation is always free. Let's see if RampRate is the right fit for what you're building."
-        buttonText="Start a Conversation"
-        buttonLink="/contact"
-      />
     </div>
   );
 }
