@@ -6,7 +6,7 @@
 - Independent IT and data center sourcing advisory - benchmarking pricing against 150K+ real transaction data points
 - Cloud, GPU compute, colocation, network, and edge infrastructure sourcing
 - Supplier contract and SLA negotiation, MSA review, mid-contract renegotiation
-- Growth strategy, capital and fundraising advisory, impact/ESG consulting, Stratum (Web3 and blockchain advisory) and executive private advisory (crisis management, reputation, board advisory)
+- Growth strategy, Web3/blockchain advisory, impact/ESG consulting, and executive private advisory (crisis management, reputation, board advisory)
 
 ## Key pages
 - [Home](https://ramprate.com): Overview of RampRate's advisory practices and track record
