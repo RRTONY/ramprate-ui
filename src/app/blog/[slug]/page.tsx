@@ -258,6 +258,36 @@ export default async function BlogPostPage({
           </div>
         )}
 
+        <aside
+          aria-labelledby="article-cta-heading"
+          className="mt-14 rounded-lg border border-white/10 p-8 sm:p-10"
+        >
+          <h2
+            id="article-cta-heading"
+            className="font-display font-bold text-white leading-snug text-[clamp(1.5rem,3vw,2rem)] mb-3"
+          >
+            Your next renewal is already on the calendar.
+          </h2>
+          <p className="font-body text-white/80 mb-8 max-w-xl">
+            Tell us which contract is coming up and we will tell you where the
+            leverage is. The first conversation is free.
+          </p>
+          <div className="flex flex-col sm:flex-row gap-4">
+            <Link
+              href={`/contact?from=${encodeURIComponent(post.title)}`}
+              className="font-body inline-flex items-center justify-center px-8 py-4 rounded-md text-sm font-bold transition-opacity hover:opacity-90 bg-rust text-white"
+            >
+              Book a call
+            </Link>
+            <Link
+              href={`/contact?from=${encodeURIComponent(post.title)}`}
+              className="font-body inline-flex items-center justify-center px-8 py-4 rounded-md text-sm font-bold border border-white/30 text-white transition-colors hover:border-white"
+            >
+              Get in touch
+            </Link>
+          </div>
+        </aside>
+
         <ShareLinks
           url={`https://ramprate.com/blog/${slug}`}
           title={post.title}
