@@ -1,6 +1,6 @@
 # RampRate
 
-> RampRate is a Certified B Corp and global advisory firm at the intersection of AI infrastructure, enterprise sourcing, capital, growth and human impact (founded 2000). Technology. Capital. Intelligence. Human Impact. Turning complexity into opportunity. 24+ years of independent advisory, $10B+ in enterprise decisions transacted across 350+ suppliers and 80 countries.
+> RampRate is a Certified B Corp and IT infrastructure and sourcing advisory firm (founded 2000) that helps enterprises optimize technology sourcing, cut costs, negotiate supplier contracts and SLAs, and drive measurable impact. Technology. Capital. Intelligence. Human Impact. 24+ years of independent advisory, $10B+ in enterprise decisions transacted across 350+ suppliers and 80 countries.
 
 ## What RampRate does
 - Independent IT and data center sourcing advisory - benchmarking pricing against 150K+ real transaction data points

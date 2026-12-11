@@ -55,7 +55,7 @@ export const metadata: Metadata = {
     template: "%s | RampRate",
   },
   description:
-    "Certified B Corp. Global advisory firm at the intersection of AI infrastructure, enterprise sourcing, capital, growth and human impact. Turning complexity into opportunity.",
+    "RampRate: Certified B Corp advisory turning relationships into revenue via technology sourcing and product strategy, $10B+ managed since 2000.",
   keywords: [
     "technology advisory",
     "enterprise IT sourcing",
@@ -72,14 +72,14 @@ export const metadata: Metadata = {
     siteName: "RampRate",
     title: "RampRate | Technology. Capital. Intelligence. Human Impact.",
     description:
-      "Certified B Corp. Global advisory firm at the intersection of AI infrastructure, enterprise sourcing, capital, growth and human impact. Turning complexity into opportunity.",
+      "RampRate: Certified B Corp advisory turning relationships into revenue via technology sourcing and product strategy, $10B+ managed since 2000.",
     images: ["/og.png"],
   },
   twitter: {
     card: "summary_large_image",
     title: "RampRate | Technology. Capital. Intelligence. Human Impact.",
     description:
-      "Certified B Corp. Global advisory firm at the intersection of AI infrastructure, enterprise sourcing, capital, growth and human impact. Turning complexity into opportunity.",
+      "RampRate: Certified B Corp advisory turning relationships into revenue via technology sourcing and product strategy, $10B+ managed since 2000.",
     images: ["/og.png"],
   },
   robots: {
@@ -168,7 +168,7 @@ export default async function RootLayout({
             logoWidth,
             logoHeight,
             description:
-              "Certified B Corp. Global advisory firm at the intersection of AI infrastructure, enterprise sourcing, capital, growth and human impact. Turning complexity into opportunity.",
+              "RampRate is a Certified B Corp and technology advisory firm helping enterprises optimize technology sourcing, reduce costs, and drive impact.",
             address: settings?.address,
             phone: settings?.phone,
             email: settings?.email,
